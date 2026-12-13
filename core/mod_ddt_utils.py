@@ -7,12 +7,13 @@ import mod_db_manager
 
 from operator import itemgetter
 from copy import deepcopy
+from functools import cmp_to_key
 
 if mod_globals.os != 'android':
     import serial
 
 try:
-    import cPickle as pickle
+    import pickle as pickle
 except:
     import pickle
 
@@ -48,7 +49,7 @@ class settings():
             self.save()
 
         f = open('../settings.p', 'rb')
-        tmp_dict = pickle.load(f)
+        tmp_dict = pickle.load(f, encoding='latin1')
         f.close()
         self.__dict__.update(tmp_dict)
 
@@ -61,20 +62,20 @@ def multikeysort(items, columns):
     comparers = [ ((itemgetter(col[1:].strip()), -1) if col.startswith('-') else (itemgetter(col.strip()), 1)) for col in columns]
     def comparer(left, right):
         for fn, mult in comparers:
-            result = cmp(fn(left), fn(right))
+            result = (fn(left) > fn(right)) - (fn(left) < fn(right))
             if result:
                 return mult * result
         else:
             return 0
-    return sorted(items, cmp=comparer)
+    return sorted(items, key=cmp_to_key(comparer))
 
 def getPortList():
     ret = []
     iterator = sorted(list(serial.tools.list_ports.comports()))
     for port, desc, hwid in iterator:
         try:
-            de = unicode(desc.encode("ascii", "ignore"))
-            ret.append(port + u';' + de)
+            de = str(desc.encode("ascii", "ignore"))
+            ret.append(port + ';' + de)
         except:
             ret.append(port + ';')
     if '192.168.0.10:35000;WiFi' not in ret:
@@ -84,18 +85,18 @@ def getPortList():
 def loadECUlist():
 
     # make or load eculist
-    print "Loading eculist"
+    print("Loading eculist")
     eculistcache = os.path.join(mod_globals.cache_dir, "ddt_eculist.p")
 
     if os.path.isfile(eculistcache):  # if cache exists
-        eculist = pickle.load(open(eculistcache, "rb"))  # load it #dbaccess
+        eculist = pickle.load(open(eculistcache, "rb"), encoding='latin1')  # load it #dbaccess
     else:
 
         # open xml
         eculistfilename = 'ecus/eculist.xml'
         #if not os.path.isfile(eculistfilename):
         if not mod_db_manager.file_in_ddt(eculistfilename):
-            print "No such file: "+eculistfilename
+            print("No such file: "+eculistfilename)
             return None
 
         ns = {'ns0': 'http://www-diag.renault.com/2002/ECU',
@@ -238,7 +239,7 @@ class ddtAddressing():
                 fun['longname'] = {}
                 if Names:
                     for Name in Names:
-                        fun['longname'][Name.attrib.values()[0]] = Name.text
+                        fun['longname'][list(Name.attrib.values())[0]] = Name.text
 
                 XId = fu.findall('ns0:XId',ns)
                 fun['XId'] = ''

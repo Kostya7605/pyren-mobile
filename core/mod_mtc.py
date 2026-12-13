@@ -64,7 +64,7 @@ def acf_buildFull( platf ):
   plDIR = "../BVMEXTRACTION/"+platf.upper()
 
   if not os.path.exists(plDIR):
-      print "ERROR: Can't find the BVMEXTRACTION db"
+      print("ERROR: Can't find the BVMEXTRACTION db")
       return
 
   mtc = {}
@@ -91,7 +91,7 @@ def acf_buildFull( platf ):
           continue
       VIN1 = dir
       cdir = os.path.join(plDIR, dir)
-      print cdir
+      print(cdir)
       for root, dirs, files in os.walk(cdir):
         for file in files:
           zfname = file.split('.')[0]
@@ -102,7 +102,7 @@ def acf_buildFull( platf ):
             flist = zip.namelist()
             for i in flist:
               VIN2 = i.split('.')[0]
-              print '   '+VIN2
+              print('   '+VIN2)
               zf=zip.open(i)
               vin3list=zf.read()
               zf.close()
@@ -120,7 +120,7 @@ def acf_buildFull( platf ):
                   outl = data+'#'+VIN+'#'+' '.join(vr[1:])+'#'+' '.join(mtc[int(vr[1])])+'#'+'_'.join(ref[int(vr[2])])
                   all_vin.write(outl+'\n')
   all_vin.close()
-  print "\n\n File: "+plDIR+"/all_vin.csv is build\n\n"
+  print("\n\n File: "+plDIR+"/all_vin.csv is build\n\n")
 
 def acf_getMTC( VIN, preferFile=False ):
   ''' getting MTC data from BVMEXTRACTION'''
@@ -150,15 +150,15 @@ def acf_getMTC( VIN, preferFile=False ):
     if preferFile:
       vindata, mtcdata, refdata, platform  = acf_loadMTCfromFile( mtc_dir )
       return vindata, mtcdata, refdata, platform  
-    print '\n'+'#'*35
+    print('\n'+'#'*35)
     choice = Choice(['File','DataBase'], "From where read MTC : ")
-    print '\n'+'#'*35
+    print('\n'+'#'*35)
     if choice[1]=='1':
-      print 'Loading data from file'
+      print('Loading data from file')
       vindata, mtcdata, refdata, platform  = acf_loadMTCfromFile( mtc_dir )
       return vindata, mtcdata, refdata, platform
   
-  print 'Loading data from database'
+  print('Loading data from database')
       
   for root, dirs, files in os.walk("../BVMEXTRACTION"):
     for dir in dirs:
@@ -192,7 +192,7 @@ def acf_getMTC( VIN, preferFile=False ):
     if vindata!='': break
   
   if vindata=='' or vindir=='':
-    print "\n\nVIN has not found in databse\n\n"
+    print("\n\nVIN has not found in databse\n\n")
     exit()
   vindir = vindir[:-3]
   platform = vindir[-4:-1]
@@ -217,7 +217,7 @@ def acf_getMTC( VIN, preferFile=False ):
       if l.startswith(vindata.split(';')[2]):
         refdata = l
   except:
-    print "\n\nREF.dat is absent!!!\n\n"
+    print("\n\nREF.dat is absent!!!\n\n")
  
   mtcdata = mtcdata[len(vindata.split(';')[1])+1:].strip()
   if mtcdata.endswith('.'): 
@@ -261,7 +261,7 @@ def acf_MTC_and( expr, mtc ):
   result = True
 
   and_list = expr.split('/')
-  and_list = map(lambda x:x.strip(),and_list)
+  and_list = [x.strip() for x in and_list]
   
   for ande in and_list:
     interm_res = acf_MTC_finde( ande, mtc )
@@ -278,7 +278,7 @@ def acf_MTC_or(expr, mtc):
   result = False
 
   or_list = expr.split(',')
-  or_list = map(lambda x: x.strip(), or_list)
+  or_list = [x.strip() for x in or_list]
 
   for ore in or_list:
     interm_res = acf_MTC_finde(ore, mtc)
@@ -298,7 +298,7 @@ def acf_MTC_compare(expr, mtc):
   result = True
 
   and_list = expr.split('/')
-  and_list = map(lambda x: x.strip(), and_list)
+  and_list = [x.strip() for x in and_list]
 
   for ande in and_list:
     if ',' in ande:
@@ -318,7 +318,7 @@ def acf_MTC_compare_old( expr, mtc ):
   result = False
 
   or_list = expr.split(',')
-  or_list = map(lambda x:x.strip(),or_list)
+  or_list = [x.strip() for x in or_list]
 
   for ore in or_list:
     if '/' in ore:

@@ -25,7 +25,7 @@ if mod_globals.os == 'nt':
     try:
       import colorama
     except ImportError:
-      print "\n\n\n\t\t\tGive me access to the Internet for download modules\n\n\n"
+      print("\n\n\n\t\t\tGive me access to the Internet for download modules\n\n\n")
       sys.exit()
   colorama.init()
 else:
@@ -46,8 +46,8 @@ if mod_globals.os != 'android':
     from serial.tools  import list_ports
     #import ply
   except ImportError:
-    print "\n\n\n\tPleas install additional modules"
-    print "\t\t>sudo easy_install pyserial"
+    print("\n\n\n\tPleas install additional modules")
+    print("\t\t>sudo easy_install pyserial")
     #print "\t\t>sudo easy_install ply"
     sys.exit()
     
@@ -219,11 +219,11 @@ def optParser():
   if not options.port and mod_globals.os != 'android':
     parser.print_help()
     iterator = sorted(list(list_ports.comports()))
-    print ""
-    print "Available COM ports:"
+    print("")
+    print("Available COM ports:")
     for port, desc, hwid in iterator:
-      print "%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid)
-    print ""
+      print("%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid))
+    print("")
     exit(2)
   else:
     mod_globals.opt_port      = options.port
@@ -257,7 +257,7 @@ def optParser():
       mod_globals.opt_dev       = False
       mod_globals.opt_devses    = '1086'   
     else:
-      print "Development MODE"
+      print("Development MODE")
       mod_globals.opt_dev       = True
       mod_globals.opt_devses    = options.dev
     
@@ -268,14 +268,14 @@ def main():
   mod_utils.chkDirTree()
   mod_db_manager.find_DBs()
 
-  print 'Opening ELM'
+  print('Opening ELM')
   elm = ELM( mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )
 
   #change serial port baud rate 
   if mod_globals.opt_speed<mod_globals.opt_rate and not mod_globals.opt_demo:
     elm.port.soft_boudrate( mod_globals.opt_rate )
      
-  print 'Loading ECUs list'
+  print('Loading ECUs list')
   se  = ScanEcus(elm)                    #Prepare list of all ecus
 
   SEFname = "savedEcus.p"
@@ -292,7 +292,7 @@ def main():
         se.read_Uces_file( all = True )
     se.detectedEcus = []
     for i in mod_globals.opt_ecuid.split(','):
-      if  i in se.allecus.keys():
+      if  i in list(se.allecus.keys()):
         se.allecus[i]['ecuname']=i
         se.allecus[i]['idf']=se.allecus[i]['ModelId'][2:4]
         if se.allecus[i]['idf']!='':
@@ -312,12 +312,12 @@ def main():
  
   mod_globals.vin = getVIN(se.detectedEcus, elm, getFirst=True)
 
-  print "Loading language "
+  print("Loading language ")
   sys.stdout.flush()
   # loading language data
   lang = optfile("Location/DiagOnCAN_" + mod_globals.opt_lang + ".bqm", True)
   mod_globals.language_dict = lang.dict
-  print "Done"
+  print("Done")
 
   mod_ddt_utils.searchddtroot()
 
@@ -331,7 +331,7 @@ def main():
     ecucashfile = "./cache/"+choosen_ecu['ModelId']+'_'+mod_globals.opt_lang+".p"
     
     if os.path.isfile(ecucashfile):                         #if cache exists
-      ecu = pickle.load( open( ecucashfile, "rb" ) )        #load it
+      ecu = pickle.load(open( ecucashfile, "rb" ), encoding='latin1')        #load it
     else:
       if len(choosen_ecu['ecuname'])!=5:
           continue
@@ -341,10 +341,10 @@ def main():
     ecu.initELM( elm )                                      #init ELM for chosen ECU
     
     if mod_globals.opt_demo:
-      print "Loading dump"
+      print("Loading dump")
       ecu.loadDump()
     elif mod_globals.opt_dump:
-      print "Saving dump"
+      print("Saving dump")
       ecu.saveDump()
       
     ecu.show_screens()                                      #show ECU screens

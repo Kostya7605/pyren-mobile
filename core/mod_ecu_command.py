@@ -31,19 +31,19 @@ def runCommand( command, ecu, elm, param = '', cmdt = 'HEX' ):
   # check conditions
   
   if len(command.scenario):
-    print "It is scenarium. I do not support them!!!\n"
+    print("It is scenarium. I do not support them!!!\n")
     return
 
-  if len(command.inputlist.keys()):  isInputList = 1
+  if len(list(command.inputlist.keys())):  isInputList = 1
   for si in command.serviceID:
     isService = 1
     service = ecu.Services[si]
     if len(service.params):  isParam += len(service.params)
       
   if len(command.datarefs):
-    print
-    print "#"*26," Current values ","#"*26
-    print ""
+    print()
+    print("#"*26," Current values ","#"*26)
+    print("")
     strlst = []
     elm.clear_cache()
     for dr in command.datarefs:
@@ -55,14 +55,14 @@ def runCommand( command, ecu, elm, param = '', cmdt = 'HEX' ):
         datastr, help, csvd = get_parameter( ecu.Parameters[dr.name], ecu.Mnemonics, ecu.Services, ecu.elm, ecu.calc )
       if dr.type=='Identification':
         datastr, help = get_identification( ecu.Identifications[dr.name], ecu.Mnemonics, ecu.Services, ecu.elm, ecu.calc )       
-      print pyren_encode( datastr )
-    print ""
-    print "#"*70
-    print ""
+      print(pyren_encode( datastr ))
+    print("")
+    print("#"*70)
+    print("")
   
   chosenParameter = ''
-  if isInputList and param not in command.inputlist.keys() :
-    print "Not valid parameter. It isn't in inputList"
+  if isInputList and param not in list(command.inputlist.keys()) :
+    print("Not valid parameter. It isn't in inputList")
     return
   
   summary = ''
@@ -96,13 +96,13 @@ def runCommand( command, ecu, elm, param = '', cmdt = 'HEX' ):
               chosenParameter = '0'*(parsize*2 - len(chosenParameter)) + chosenParameter
     if len(service.params)==1:
       ostr = "cmd:"+service.startReq+chosenParameter
-      print pyren_encode("%-35s "%(ostr)),
+      print(pyren_encode("%-35s "%(ostr)), end=' ')
       resp = executeService( service, elm, command.caracter, chosenParameter, False )
     elif len(service.params)==0:
       ostr = "cmd:"+service.startReq,
-      print pyren_encode("%-35s "%(ostr)),
+      print(pyren_encode("%-35s "%(ostr)), end=' ')
       resp = executeService( service, elm, command.caracter, "", False )
-    print "rsp:", resp
+    print("rsp:", resp)
     summary = summary + resp + '\n'
     
   return summary
@@ -116,7 +116,7 @@ def getDataId( req, ecu, elm ):
   dataid = req[2:]
   
   #check if req not in DataIds 
-  if dataid not in ecu.DataIds.keys():
+  if dataid not in list(ecu.DataIds.keys()):
     return '', ''
     
   # try to get current value of data
@@ -130,7 +130,7 @@ def getDataId( req, ecu, elm ):
     
   data = rsp.replace('62'+dataid,'')
   
-  datalen = int(ecu.DataIds[dataid].dataBitLength) / 4
+  datalen = int(ecu.DataIds[dataid].dataBitLength) // 4
   
   #check response length
   if len(data)<datalen:
@@ -140,7 +140,7 @@ def getDataId( req, ecu, elm ):
  
 def packData( ecu, mnemo, dataid, data, value ):
   di = ecu.DataIds[dataid]
-  if mnemo not in di.mnemolocations.keys():
+  if mnemo not in list(di.mnemolocations.keys()):
     return value
   pr = di.mnemolocations[mnemo]
   mn = ecu.Mnemonics[mnemo]
@@ -149,7 +149,7 @@ def packData( ecu, mnemo, dataid, data, value ):
   sb    = int(pr.startByte) - 1 
   bits  = int(mn.bitsLength)
   sbit  = int(pr.startBit)
-  bytes = (bits+sbit-1)/8 + 1
+  bytes = (bits+sbit-1) // 8 + 1
   if littleEndian:
     lshift = sbit
   else:
@@ -206,32 +206,32 @@ def executeCommand( command, ecu, elm, path ):
   data      = ''
   dataid    = ''  
 
-  print pyren_encode(path)
+  print(pyren_encode(path))
   
-  print
-  print "#"*29," Command parameters ","#"*29
-  print
-  print "Prerequisite :",pyren_encode(command.prerequisite)
-  print 
-  print "name         :",command.name
-  print "codeMR       :",command.codeMR 
-  print "label        :",pyren_encode(command.label)  
-  print "type         :",command.type   
-  print "scenario     :",command.scenario
-  print "inputlist    +"
+  print()
+  print("#"*29," Command parameters ","#"*29)
+  print()
+  print("Prerequisite :",pyren_encode(command.prerequisite))
+  print() 
+  print("name         :",command.name)
+  print("codeMR       :",command.codeMR) 
+  print("label        :",pyren_encode(command.label))  
+  print("type         :",command.type)   
+  print("scenario     :",command.scenario)
+  print("inputlist    +")
   for ilk in sorted(command.inputlist.keys()):
     isInputList = 1
-    print pyren_encode("              : (%-5s) %s" % (ilk, command.inputlist[ilk]))    
-  print "serviceID    +"
+    print(pyren_encode("              : (%-5s) %s" % (ilk, command.inputlist[ilk])))    
+  print("serviceID    +")
   for si in command.serviceID:
     isService = 1
     service = ecu.Services[si]
     if len(service.params)==0:
-      print pyren_encode("              : (%-5s) %s" % (si, service.startReq))
+      print(pyren_encode("              : (%-5s) %s" % (si, service.startReq)))
     else:
       dataid, data = getDataId( service.startReq, ecu, elm )
       isParam += len(service.params)
-      print pyren_encode("              : (%-5s) %s <Params>" % (si, service.startReq))
+      print(pyren_encode("              : (%-5s) %s <Params>" % (si, service.startReq)))
       
   # check conditions
   
@@ -244,24 +244,24 @@ def executeCommand( command, ecu, elm, path ):
 
   cmdt = ''
   if (isParam-isInputList)!=0:
-    print "\nThere are parameters. \n"
-    cmdt = raw_input('Press ENTER to exit or type [HEX, DEC, ASCII, VIN]: ')
+    print("\nThere are parameters. \n")
+    cmdt = input('Press ENTER to exit or type [HEX, DEC, ASCII, VIN]: ')
     cmdt = cmdt.upper()
     if cmdt!='HEX' and cmdt!='DEC' and cmdt!='ASCII' and cmdt!='VIN': 
       return
     
   if isService==0:
-    print "\nNothing to send!!!\n"
-    ch = raw_input('Press ENTER to exit ')
+    print("\nNothing to send!!!\n")
+    ch = input('Press ENTER to exit ')
     return
         
   # show datarefs if exist
   
   mnemo = ''
   if len(command.datarefs):
-    print
-    print "#"*26," Current values ","#"*26
-    print ""
+    print()
+    print("#"*26," Current values ","#"*26)
+    print("")
     strlst = []
     elm.clear_cache()
     for dr in command.datarefs:
@@ -276,19 +276,19 @@ def executeCommand( command, ecu, elm, path ):
       if dr.type=='Identification':
         datastr, help = get_identification( ecu.Identifications[dr.name], ecu.Mnemonics, ecu.Services, ecu.elm, ecu.calc )       
         mnemo = ecu.Identifications[dr.name].mnemolist[0]
-      print pyren_encode( datastr )
-    print ""
-    print "#"*70
-    print ""
+      print(pyren_encode( datastr ))
+    print("")
+    print("#"*70)
+    print("")
   
-  ch = raw_input('Are you ready to execute the command? <yes/no>:')
+  ch = input('Are you ready to execute the command? <yes/no>:')
   if ch.lower()!='yes': return
   
   chosenParameter = ""
   if isInputList:
-    print
-    print "#"*25," Make your choice ","#"*25
-    print ""
+    print()
+    print("#"*25," Make your choice ","#"*25)
+    print("")
     menu = {}
     menu = dict(command.inputlist)
     menu["<EXIT>"] = "Exit from command execution"
@@ -296,30 +296,30 @@ def executeCommand( command, ecu, elm, path ):
     if choice[0]=="<EXIT>": return
     chosenParameter = choice[0]
     
-    print
+    print()
     ps = "##### Your choice is ("+chosenParameter+") "+command.inputlist[chosenParameter]
-    print pyren_encode( ps ), '#'*(70-len(ps))
-    print
+    print(pyren_encode( ps ), '#'*(70-len(ps)))
+    print()
 
-  if len(dataid) and dataid in ecu.DataIds.keys() and len(mnemo) and mnemo in ecu.Mnemonics.keys() and len(chosenParameter)>0:
+  if len(dataid) and dataid in list(ecu.DataIds.keys()) and len(mnemo) and mnemo in list(ecu.Mnemonics.keys()) and len(chosenParameter)>0:
     chosenParameter = packData( ecu, mnemo, dataid, data, chosenParameter )
 
     for si in command.serviceID:
       service = ecu.Services[si]
       if len(service.params)==1:
         ostr = "cmd:"+service.startReq+chosenParameter
-        print pyren_encode("%-35s \n"%(ostr)),
+        print(pyren_encode("%-35s \n"%(ostr)), end=' ')
       elif len(service.params)==0:
         ostr = "cmd:"+service.startReq,
-        print pyren_encode("%-35s \n"%(ostr)),
+        print(pyren_encode("%-35s \n"%(ostr)), end=' ')
 
-    ch = raw_input('\nDo you agree? <yes/no>:')
+    ch = input('\nDo you agree? <yes/no>:')
     if ch.lower()!='yes': return
     
   
-  print
-  print "#"*29," Execution ","#"*29
-  print
+  print()
+  print("#"*29," Execution ","#"*29)
+  print()
   for si in command.serviceID:
     service = ecu.Services[si]
     if len(service.params)==1 and chosenParameter=='':
@@ -327,9 +327,9 @@ def executeCommand( command, ecu, elm, path ):
         parsize = int(service.params[0]['size'])
       else:
         parsize = 0
-      print 'Parametr type:',service.params[0]['type'], ' size:',service.params[0]['size']
+      print('Parametr type:',service.params[0]['type'], ' size:',service.params[0]['size'])
       while True:
-        ch = raw_input(cmdt+':')
+        ch = input(cmdt+':')
         ch = ch.strip().upper() 
         if cmdt=='HEX' and all(c in string.hexdigits for c in ch) and len(ch)%2==0:
           if parsize>0 and len(ch)!=parsize*2: continue
@@ -341,7 +341,7 @@ def executeCommand( command, ecu, elm, path ):
         if cmdt=='DEC' and all (c in string.digits for c in ch):
           chosenParameter = StringToIntToHex( ch )
           if parsize > 0 and len(chosenParameter) > parsize * 2:
-            print 'Too long value'
+            print('Too long value')
             continue
           if parsize > 0 and len(chosenParameter)<parsize*2:
               chosenParameter = '0'*(parsize*2 - len(chosenParameter)) + chosenParameter
@@ -349,30 +349,30 @@ def executeCommand( command, ecu, elm, path ):
         if cmdt=='ASCII':
           chosenParameter = ASCIITOHEX( ch )
           if parsize > 0 and len(chosenParameter) > parsize * 2:
-            print 'Too long value'
+            print('Too long value')
             continue
           if parsize > 0 and len(chosenParameter)<parsize*2:
               chosenParameter = '0'*(parsize*2 - len(chosenParameter)) + chosenParameter
           break
     if len(service.params)==1:
       ostr = "cmd:"+service.startReq+chosenParameter
-      print pyren_encode("%-35s "%(ostr)),
+      print(pyren_encode("%-35s "%(ostr)), end=' ')
       resp = executeService( service, elm, command.caracter, chosenParameter, False )
     elif len(service.params)==0:
       ostr = "cmd:"+service.startReq,
-      print pyren_encode("%-35s "%(ostr)),
+      print(pyren_encode("%-35s "%(ostr)), end=' ')
       resp = executeService( service, elm, command.caracter, "", False )
-    print "rsp:", resp
+    print("rsp:", resp)
 
-  print
-  print "#"*31," Done ","#"*31
-  print
+  print()
+  print("#"*31," Done ","#"*31)
+  print()
   
   try:
-    ch = raw_input('Press ENTER to exit ')
+    ch = input('Press ENTER to exit ')
   except (KeyboardInterrupt, SystemExit):
-    print
-    print 
+    print()
+    print() 
     sys.exit()
    
 
@@ -409,7 +409,7 @@ class ecu_command:
     defaultText = Label.item(0).getAttribute("defaultText")
     self.label = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.label = tran[codetext]
       elif defaultText:
         self.label = defaultText
@@ -420,7 +420,7 @@ class ecu_command:
       defaultText = Prereq.item(0).getAttribute("defaultText")
       self.prerequisite = ""
       if codetext:
-        if codetext in tran.keys():
+        if codetext in list(tran.keys()):
           self.prerequisite = tran[codetext]
         elif defaultText:
           self.prerequisite = defaultText
@@ -455,7 +455,7 @@ class ecu_command:
             defaultText = cil.getAttribute("defaultText")
             itext = ""
             if codetext:
-              if codetext in tran.keys():
+              if codetext in list(tran.keys()):
                 itext = tran[codetext]
               elif defaultText:
                 itext = defaultText
@@ -473,13 +473,13 @@ class ecu_command:
             defaultText = co.getAttribute("defaultText")
             itext = ""
             if codetext:
-              if codetext in tran.keys():
+              if codetext in list(tran.keys()):
                 itext = tran[codetext]
               elif defaultText:
                 itext = defaultText
               self.caracter[ivalue]=itext
 
-    if "Command\\"+self.name not in opt.keys(): return
+    if "Command\\"+self.name not in list(opt.keys()): return
     xmlstr = opt["Command\\"+self.name]
     odom = xml.dom.minidom.parseString( xmlstr.encode( "utf-8" ) )
     odoc = odom.documentElement

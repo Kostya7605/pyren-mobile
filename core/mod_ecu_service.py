@@ -107,18 +107,18 @@ def executeService( service, elm, status = [], param = "", cache = False ):
     return first_rsp
   
   #if rsp in service.responces.keys():
-  for rspk in service.responces.keys():
+  for rspk in list(service.responces.keys()):
     if rsp.startswith( rspk ):
-      if rsp in service.responces.keys() and \
-         service.responces[rsp].status in status.keys():
+      if rsp in list(service.responces.keys()) and \
+         service.responces[rsp].status in list(status.keys()):
         #print '\r',' '*80,"\rStatus:",pyren_encode(status[service.responces[rsp].status]),
-        print "\nStatus:",pyren_encode(status[service.responces[rsp].status]),
+        print("\nStatus:",pyren_encode(status[service.responces[rsp].status]), end=' ')
       sys.stdout.flush()
       break
     
   #if rsp not in service.startRepeatInProgres.keys():
   flag = True;
-  for rspk in service.startRepeatInProgres.keys():
+  for rspk in list(service.startRepeatInProgres.keys()):
     if rsp.startswith( rspk ):
       flag = False;
       break
@@ -138,18 +138,18 @@ def executeService( service, elm, status = [], param = "", cache = False ):
     rsp = rspStrip( rsp, commandToSend )
   
     #if rsp in service.responces.keys():
-    for rspk in service.responces.keys():
+    for rspk in list(service.responces.keys()):
       if rsp.startswith( rspk ):
-        if rsp in service.responces.keys() and \
-           service.responces[rsp].status in status.keys():
+        if rsp in list(service.responces.keys()) and \
+           service.responces[rsp].status in list(status.keys()):
           #print '\r',' '*80,"\rStatus:",pyren_encode(status[service.responces[rsp].status]), count,
-          print "\nStatus:",pyren_encode(status[service.responces[rsp].status]),
+          print("\nStatus:",pyren_encode(status[service.responces[rsp].status]), end=' ')
         sys.stdout.flush()
         break
     
     #if rsp not in service.repeatRepeatInProgres.keys():
     flag = True;
-    for rspk in service.repeatRepeatInProgres.keys():
+    for rspk in list(service.repeatRepeatInProgres.keys()):
       if rsp.startswith( rspk ):
         flag = False;
         break
@@ -157,7 +157,7 @@ def executeService( service, elm, status = [], param = "", cache = False ):
       #print
       return first_rsp
   
-  print "\nSomething went wrong. Counter reached maximum value.\n"
+  print("\nSomething went wrong. Counter reached maximum value.\n")
   return ""  
 
 def prepareComplexRequest(request, screenDataIds):
@@ -185,7 +185,7 @@ def parseComplexResponse(elm, positiveRsp, response, sentDataIds):
   for i in range(sentDataIdsLength):
     dataId = response[posInResp:posInResp + 2 * byteLength]
     posInResp += 2 * byteLength
-    didDataLength = int(sentDataIds[i].dataBitLength)/8
+    didDataLength = int(sentDataIds[i].dataBitLength) // 8
     didData = response[posInResp: posInResp + didDataLength * byteLength]
     posInResp += didDataLength * byteLength
     if i == 0:
@@ -298,7 +298,7 @@ class ecu_services:
  
   def __init__(self, service_list, mdoc, opt, tran ):
     
-    for k in opt.keys():
+    for k in list(opt.keys()):
       if "Service" in k:
         xmlstr = opt[k]
         odom = xml.dom.minidom.parseString( xmlstr.encode( "utf-8" ) )

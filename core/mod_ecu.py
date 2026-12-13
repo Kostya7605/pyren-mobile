@@ -95,39 +95,39 @@ class ECU:
     self.Mnemonics       = {}
     self.DataIds         = {}
     
-    print 'Deflen:',len(self.Defaults)
+    print('Deflen:',len(self.Defaults))
 
-    print "ECU type: ", cecu['stdType']
+    print("ECU type: ", cecu['stdType'])
  
     mdom = xml.dom.minidom.parse(mod_db_manager.get_file_from_clip(self.path+self.ecudata['ModelId'].strip()[:-3]+'xml'))
     mdoc = mdom.documentElement
   
-    print "Loading screens "
+    print("Loading screens ")
     self.screens = []
     sc_class = ecu_screens( self.screens, mdoc, tran )
 
-    print "Loading optimyzer"
+    print("Loading optimyzer")
     self.defaults = []
     opt_file = optfile(self.path+self.ecudata['OptimizerId'].strip()[:-3]+'xml')
        
-    print "Loading defaults"
+    print("Loading defaults")
     df_class = ecu_defaults       ( self.Defaults,        mdoc, opt_file.dict, tran )
-    print "Loading parameters"
+    print("Loading parameters")
     pr_class = ecu_parameters     ( self.Parameters,      mdoc, opt_file.dict, tran )
-    print "Loading states"
+    print("Loading states")
     st_class = ecu_states         ( self.States,          mdoc, opt_file.dict, tran )
-    print "Loading identifications"
+    print("Loading identifications")
     id_class = ecu_identifications( self.Identifications, mdoc, opt_file.dict, tran )
-    print "Loading commands"
+    print("Loading commands")
     cm_class = ecu_commands       ( self.Commands,        mdoc, opt_file.dict, tran )
-    print "Loading services"
+    print("Loading services")
     sv_class = ecu_services       ( self.Services,        mdoc, opt_file.dict, tran )
-    print "Loading mnemonics"
+    print("Loading mnemonics")
     mm_class = ecu_mnemonics      ( self.Mnemonics,       mdoc, opt_file.dict, tran )
-    print "Loading DTC commands"
+    print("Loading DTC commands")
     self.getDTCmnemo, self.resetDTCcommand = df_class.getDTCCommands( mdoc, opt_file.dict, cecu['stdType'] )
-    if "DataIds" in opt_file.dict.keys():
-      print "Loading DataIds"     
+    if "DataIds" in list(opt_file.dict.keys()):
+      print("Loading DataIds")     
       xmlstr = opt_file.dict["DataIds"]
       ddom = xml.dom.minidom.parseString( xmlstr.encode( "utf-8" ) )
       ddoc = ddom.documentElement
@@ -135,10 +135,10 @@ class ECU:
       
   def initELM(self, elm):
 
-    print "Loading PLY "
+    print("Loading PLY ")
     self.calc = Calc()
     
-    print "Init ELM"
+    print("Init ELM")
 
     self.elm = elm
 
@@ -155,7 +155,7 @@ class ECU:
       if self.ecudata['pin'].lower()=='can' and self.DataIds and mod_globals.opt_performance:
         self.elm.checkModulePerformaceLevel(self.DataIds)
 
-    print "Done"  
+    print("Done")  
     
     global ecudump
     ecudump = {}
@@ -168,11 +168,11 @@ class ECU:
     
     self.elm.clear_cache()
 
-    im = ' from ' + str(len(self.Services.keys()))
+    im = ' from ' + str(len(list(self.Services.keys())))
     i = 0
-    for service in self.Services.values():
+    for service in list(self.Services.values()):
       i = i + 1
-      print '\r\t\t\t\r', str(i)+im,
+      print('\r\t\t\t\r', str(i)+im, end=' ')
       sys.stdout.flush()
       if service.startReq[:2] in AllowedList+['17','19']:
         if service.startReq[:2] == '19' and service.startReq[:4] != '1902':
@@ -218,56 +218,56 @@ class ECU:
     #self.elm.setDump( ecudump )
     
   def get_st( self, name ):
-    if name not in self.States.keys():
-      for i in self.States.keys():
+    if name not in list(self.States.keys()):
+      for i in list(self.States.keys()):
         if name==self.States[i].agcdRef:
           name = i
           break
-    if name not in self.States.keys():
+    if name not in list(self.States.keys()):
        return 'none','unknown state'      
     self.elm.clear_cache()
     datastr, help, csvd = get_state( self.States[name], self.Mnemonics, self.Services, self.elm, self.calc )
     return csvd, datastr
 
   def get_ref_st( self, name ):
-    if name not in self.States.keys():
-      for i in self.States.keys():
+    if name not in list(self.States.keys()):
+      for i in list(self.States.keys()):
         if name==self.States[i].agcdRef:
           name = i
           break
-    if name not in self.States.keys():
+    if name not in list(self.States.keys()):
        return None
     return self.States[name]     
       
   def get_pr( self, name ):
-    if name not in self.Parameters.keys():
-      for i in self.Parameters.keys():
+    if name not in list(self.Parameters.keys()):
+      for i in list(self.Parameters.keys()):
         if name==self.Parameters[i].agcdRef:
           name = i
           break
-    if name not in self.Parameters.keys():
+    if name not in list(self.Parameters.keys()):
       return 'none','unknown parameter'      
     self.elm.clear_cache()
     datastr, help, csvd = get_parameter( self.Parameters[name], self.Mnemonics, self.Services, self.elm, self.calc )
     return csvd, datastr
       
   def get_ref_pr( self, name ):
-    if name not in self.Parameters.keys():
-      for i in self.Parameters.keys():
+    if name not in list(self.Parameters.keys()):
+      for i in list(self.Parameters.keys()):
         if name==self.Parameters[i].agcdRef:
           name = i
           break
-    if name not in self.Parameters.keys():
+    if name not in list(self.Parameters.keys()):
       return None      
     return self.Parameters[name]
       
   def get_id( self, name, raw = False):
-    if name not in self.Identifications.keys():
-      for i in self.Identifications.keys():
+    if name not in list(self.Identifications.keys()):
+      for i in list(self.Identifications.keys()):
         if name==self.Identifications[i].codeMR:
           name = i
           break
-    if name not in self.Identifications.keys():
+    if name not in list(self.Identifications.keys()):
       return 'none','unknown identification'      
     if raw:
       return get_identification( self.Identifications[name], self.Mnemonics, self.Services, self.elm, self.calc, raw)
@@ -276,12 +276,12 @@ class ECU:
     return csvd, datastr
 
   def get_ref_id( self, name ):
-    if name not in self.Identifications.keys():
-      for i in self.Identifications.keys():
+    if name not in list(self.Identifications.keys()):
+      for i in list(self.Identifications.keys()):
         if name==self.Identifications[i].codeMR:
           name = i
           break
-    if name not in self.Identifications.keys():
+    if name not in list(self.Identifications.keys()):
       return None      
     return self.Identifications[name]
 
@@ -295,24 +295,24 @@ class ECU:
     return 'none','unknown name' 
     
   def run_cmd( self, name, param = '', partype = 'HEX' ):
-    if name not in self.Commands.keys():
-      for i in self.Commands.keys():
+    if name not in list(self.Commands.keys()):
+      for i in list(self.Commands.keys()):
         if name==self.Commands[i].codeMR:
           name = i
           break
-    if name not in self.Commands.keys():
+    if name not in list(self.Commands.keys()):
       return 'none'      
     self.elm.clear_cache()
     resp = runCommand( self.Commands[name], self, self.elm, param, partype )
     return resp
       
   def get_ref_cmd( self, name ):
-    if name not in self.Commands.keys():
-      for i in self.Commands.keys():
+    if name not in list(self.Commands.keys()):
+      for i in list(self.Commands.keys()):
         if name==self.Commands[i].codeMR:
           name = i
           break
-    if name not in self.Commands.keys():
+    if name not in list(self.Commands.keys()):
       return None      
     return self.Commands[name]
       
@@ -321,7 +321,7 @@ class ECU:
       clearScreen()
       header =  "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'
       header = header + "Screen : "+path 
-      print pyren_encode( header )   
+      print(pyren_encode( header ))   
       menu = []
       cmds = []
       for dr in datarefs:
@@ -393,7 +393,7 @@ class ECU:
       # prepare to csv save
       self.minimumrefreshrate = 0
       csvline = "sep=\\t\n"
-      csvline += u"Time"
+      csvline += "Time"
       nparams = 0
       for dr in datarefs:
         if dr.type=='State':
@@ -442,9 +442,9 @@ class ECU:
     #6. On exit generate csv log file from the responseHistory
     
     if mod_globals.opt_csv_only:
-      print "Data is sending directly to csv-file"
-      print ""
-      print "Press any key to exit"
+      print("Data is sending directly to csv-file")
+      print("")
+      print("Press any key to exit")
 
     page = 0
 
@@ -533,7 +533,7 @@ class ECU:
       
         H = 25
         
-        pages = len(strlst)/H
+        pages = len(strlst) // H
         for l in strlst[page*H:(page+1)*H]:
           newScreen = newScreen + pyren_encode( l ) + '  \n'
         if not path[:3] == 'FAV':
@@ -544,7 +544,7 @@ class ECU:
         else:
           newScreen = newScreen+'\n'+"Press ENTER to add or delete parameter or any other key to exit" 
 
-        print newScreen,
+        print(newScreen, end=' ')
         sys.stdout.flush ()
         
         # check refresh rate
@@ -624,7 +624,7 @@ class ECU:
       firstRequest = '22' + self.elm.currentScreenDataIds[0][0].id
       complexRequest, sentDataIdentifires = prepareComplexRequest(firstRequest, self.elm.currentScreenDataIds)
       requests[complexRequest] = complexRequest
-    for req in self.elm.rsp_cache.keys(): #Get all the 21 requests
+    for req in list(self.elm.rsp_cache.keys()): #Get all the 21 requests
       if req.startswith('21'):
         requests[req] = req
     
@@ -632,10 +632,10 @@ class ECU:
 
   def createFile(self, responseHistory, displayedDataIds, csvline, csvf, datarefs):
     clearScreen()
-    print 'Generating a file. Please wait...'
+    print('Generating a file. Please wait...')
     
-    for reqTime, reqCache in responseHistory.iteritems():
-      for req, rsp in reqCache.iteritems():
+    for reqTime, reqCache in responseHistory.items():
+      for req, rsp in reqCache.items():
         if req.startswith('22') and len(req) > 6:
           for reqDids in displayedDataIds:
             if reqDids[0].id == req[2:6]:
@@ -664,7 +664,7 @@ class ECU:
   def add_favourite(self):
     H = 25
     if len(favouriteScreen.datarefs) < H:
-      userDataStr = raw_input("\nEnter parameter that you want to monitor: ").upper()
+      userDataStr = input("\nEnter parameter that you want to monitor: ").upper()
       for userData in userDataStr.split(','):
         userData = userData.strip()
         if userData == "CLEAR":
@@ -675,7 +675,7 @@ class ECU:
             if pr == dr.name:
               favouriteScreen.datarefs.remove(dr)
     else:
-      raw_input("\nYou have reached parameters limit. Removing last parameter.")
+      input("\nYou have reached parameters limit. Removing last parameter.")
       favouriteScreen.datarefs.pop()
     clearScreen()
 
@@ -701,7 +701,7 @@ class ECU:
 
   def add_elem(self, elem):
     if elem[:2] == "PR":
-      for pr in self.Parameters.keys():
+      for pr in list(self.Parameters.keys()):
         if self.Parameters[pr].agcdRef == elem:
           if not any(pr == dr.name for dr in favouriteScreen.datarefs):
             favouriteScreen.datarefs.append(ecu_screen_dataref("",pr,"Parameter"))
@@ -709,7 +709,7 @@ class ECU:
           else:
             return pr
     elif elem[:2] =="ET":
-      for st in self.States.keys():
+      for st in list(self.States.keys()):
         if self.States[st].agcdRef == elem:
           if not any(st == dr.name for dr in favouriteScreen.datarefs):
             favouriteScreen.datarefs.append(ecu_screen_dataref("",st,"State"))
@@ -717,7 +717,7 @@ class ECU:
           else:
             return st
     elif elem[:2] =="ID":
-      for idk in self.Identifications.keys():
+      for idk in list(self.Identifications.keys()):
         if self.Identifications[idk].agcdRef == elem:
           if not any(idk == dr.name for dr in favouriteScreen.datarefs):
             favouriteScreen.datarefs.append(ecu_screen_dataref("",idk,"Identification"))
@@ -731,15 +731,15 @@ class ECU:
     fl = open("./cache/favlist_"+self.ecudata['ecuname']+".txt", "w")
     for dr in favouriteScreen.datarefs:
       if dr.name.startswith('P'):
-        for pr in self.Parameters.keys():
+        for pr in list(self.Parameters.keys()):
           if dr.name == pr:
             fl.write(self.Parameters[pr].agcdRef + "\n")
       if dr.name.startswith('E'):
-        for st in self.States.keys():
+        for st in list(self.States.keys()):
           if dr.name == st:
             fl.write(self.States[st].agcdRef + "\n")
       if dr.name.startswith('I'):
-        for idk in self.Identifications.keys():
+        for idk in list(self.Identifications.keys()):
           if dr.name == idk:
             fl.write(self.Identifications[idk].agcdRef + "\n")
     fl.close() 
@@ -749,7 +749,7 @@ class ECU:
       clearScreen()
       header = "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'
       header = header + "Screen : "+path+" -> "+subfunction.text 
-      print pyren_encode( header )
+      print(pyren_encode( header ))
          
       menu = []
       if len(subfunction.datarefs)!=0 and len(subfunction.datarefs)>0:
@@ -763,11 +763,11 @@ class ECU:
       clearScreen()
       header =  "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'
       header = header + "Screen : "+path+" -> "+function.text
-      print pyren_encode( header ) 
+      print(pyren_encode( header )) 
          
       menu = []
       if len(function.datarefs)!=0 and len(function.subfunctions)!=0:
-        print "Warning: both datarefs and functions not empty"
+        print("Warning: both datarefs and functions not empty")
       if len(function.subfunctions)!=0:
         for sfu in function.subfunctions:
           menu.append(sfu.text)
@@ -784,11 +784,11 @@ class ECU:
       clearScreen()
       header = "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'
       header = header + "Screen : "+screen.name    
-      print pyren_encode( header ) 
+      print(pyren_encode( header )) 
       
       menu = []
       if len(screen.datarefs)!=0 and len(screen.functions)!=0:
-        print "Warning: both datarefs and functions not empty"
+        print("Warning: both datarefs and functions not empty")
       if len(screen.functions)!=0:
         for fu in screen.functions:
           menu.append(fu.text)
@@ -806,7 +806,7 @@ class ECU:
       clearScreen()
       header =  "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'
       header = header + "Screen : " + path 
-      print pyren_encode( header ) 
+      print(pyren_encode( header )) 
           
       menu = []
       
@@ -817,7 +817,7 @@ class ECU:
   
       dtcs, defstr, hlpstr = get_default_std_a( self.Defaults, self.Mnemonics, self.Services, self.elm, self.calc, self.getDTCmnemo )
       
-      listkeys = defstr.keys()
+      listkeys = list(defstr.keys())
       for d in listkeys:
         menu.append(defstr[d])
 
@@ -827,7 +827,7 @@ class ECU:
   
       if choice[0]=="<Up>": return
       if choice[0]=="<Clear>": 
-        print "Executing command ", self.resetDTCcommand
+        print("Executing command ", self.resetDTCcommand)
         executeCommand( self.Commands[self.resetDTCcommand], self, self.elm, header )
         return
       
@@ -856,7 +856,7 @@ class ECU:
       clearScreen()
       header = "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'
       header = header + "Screen : " + path
-      print pyren_encode( header ) 
+      print(pyren_encode( header )) 
            
       menu = []
       
@@ -867,7 +867,7 @@ class ECU:
   
       dtcs, defstr, hlpstr = get_default_std_b( self.Defaults, self.Mnemonics, self.Services, self.elm, self.calc, self.getDTCmnemo )
       
-      listkeys = defstr.keys()
+      listkeys = list(defstr.keys())
       for d in listkeys:
         menu.append(defstr[d])
          
@@ -877,7 +877,7 @@ class ECU:
   
       if choice[0]=="<Up>": return
       if choice[0]=="<Clear>": 
-        print "Executing command ", self.resetDTCcommand
+        print("Executing command ", self.resetDTCcommand)
         executeCommand( self.Commands[self.resetDTCcommand], self, self.elm, header )
         return
           
@@ -910,7 +910,7 @@ class ECU:
       clearScreen()
       header =  "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'      
       header = header + "Screen : " + path
-      print pyren_encode( header ) 
+      print(pyren_encode( header )) 
            
       menu = []
       
@@ -930,7 +930,7 @@ class ECU:
   
       if choice[0]=="<Up>": return
       if choice[0]=="<Clear>": 
-        print "Executing command ", self.resetDTCcommand
+        print("Executing command ", self.resetDTCcommand)
         #header = "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'+ \
         #     "Screen : "+path
         executeCommand( self.Commands[self.resetDTCcommand], self, self.elm, header )
@@ -948,7 +948,7 @@ class ECU:
     while(1):
       clearScreen()
       header = "ECU : "+self.ecudata['ecuname']+'  '+self.ecudata['doc']+'\n'
-      print pyren_encode( header ) 
+      print(pyren_encode( header )) 
 
       menu = []
       for l in self.screens:
@@ -1005,7 +1005,7 @@ class ECU:
         for pr in self.Parameters:
           if not self.Parameters[pr].agcdRef.endswith('FF'):
             tempDict[pr] = self.Parameters[pr].codeMR
-        sortedParams = sorted(tempDict.items(), key=lambda x:int(x[1][2:]))
+        sortedParams = sorted(list(tempDict.items()), key=lambda x:int(x[1][2:]))
         for pr in sortedParams:
           if self.Parameters[pr[0]].mnemolist:
             if self.Mnemonics[self.Parameters[pr[0]].mnemolist[0]].serviceID:
@@ -1020,7 +1020,7 @@ class ECU:
         for st in self.States:
           if not self.States[st].agcdRef.endswith('FF') and self.States[st].agcdRef.startswith('ET'):
             tempDict[st] = self.States[st].codeMR
-        sortedStates = sorted(tempDict.items(), key=lambda x:[int(t) if t.isdigit() else t.lower() for t in re.split('(\d+)', x[1])])
+        sortedStates = sorted(list(tempDict.items()), key=lambda x:[int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', x[1])])
         for st in sortedStates:
           if self.States[st[0]].mnemolist:
             if self.Mnemonics[self.States[st[0]].mnemolist[0]].serviceID:
@@ -1123,7 +1123,7 @@ class ECU:
     
     for req in cache:
       if req.startswith('22'):
-        if req[2:] in dataids.keys():
+        if req[2:] in list(dataids.keys()):
           if req not in self.elm.notSupportedCommands:
             dataIdsList.append(dataids[req[2:]])
 
@@ -1136,7 +1136,7 @@ class ECU:
 
 def bukva( bt, l, sign = False ):
   S1 = chr((bt-l) % 26 + ord('A'))
-  ex = int(bt-l) / 26
+  ex = int(bt-l) // 26
   if ex:
     S2 = chr((ex-1) % 26 + ord('A'))
     S1 = S2 + S1
@@ -1146,11 +1146,11 @@ def bukva( bt, l, sign = False ):
 
 def gen_equ( m ):
 
-  l = len(m.request)/2+1  
+  l = len(m.request) // 2+1  
   sb = int(m.startByte)
   bits   = int(m.bitsLength)
   sbit   = int(m.startBit)
-  bytes  = (bits+sbit-1)/8+1
+  bytes  = (bits+sbit-1) // 8+1
   rshift = ((bytes+1)*8 - (bits+sbit))%8
   mask = str(2**bits-1)
   
@@ -1272,17 +1272,17 @@ def main():
       pass
       
   if mod_globals.os == 'android':    
-    ecuid = raw_input('Enetr  ECU ID:')
-    lanid = raw_input('Language [RU]:')
+    ecuid = input('Enetr  ECU ID:')
+    lanid = input('Language [RU]:')
     if len(lanid)<2: lanid = 'RU'
     sys.argv.append(ecuid)
     sys.argv.append(lanid)
     sys.argv.append('TORQ')    
     
   if len(sys.argv)<3:
-    print "Usage: mod_ecu.py <ID> <language> [torq] [nochk]"
-    print "Example:"
-    print "   mod_ecu.py 10016 RU "
+    print("Usage: mod_ecu.py <ID> <language> [torq] [nochk]")
+    print("Example:")
+    print("   mod_ecu.py 10016 RU ")
     sys.exit(0)
   
   ecuid = sys.argv[1]
@@ -1302,10 +1302,10 @@ def main():
   Services        = {}
   Mnemonics       = {}
   
-  print "Loading language "
+  print("Loading language ")
   sys.stdout.flush()                                         
   lang = optfile("Location/DiagOnCAN_"+lanid+".bqm",True)
-  print "Done"
+  print("Done")
   sys.stdout.flush()                                         
   
   fgfile = "EcuRenault/Sessions/FG"+ecuid+".xml"
@@ -1314,22 +1314,22 @@ def main():
   mdom = xml.dom.minidom.parse(mod_db_manager.get_file_from_clip(fgfile))
   mdoc = mdom.documentElement
   
-  print "Loading optimyzer"
+  print("Loading optimyzer")
   sys.stdout.flush()                                         
   #opt_file = optfile(mod_db_manager.get_file_from_clip(sgfile))
   opt_file = optfile(sgfile)
 
-  print "Loading defaults"
+  print("Loading defaults")
   df_class = ecu_defaults       ( Defaults,        mdoc, opt_file.dict, lang.dict )
-  print "Loading parameters"
+  print("Loading parameters")
   pr_class = ecu_parameters     ( Parameters,      mdoc, opt_file.dict, lang.dict )
-  print "Loading states"
+  print("Loading states")
   st_class = ecu_states         ( States,          mdoc, opt_file.dict, lang.dict )
-  print "Loading identifications"
+  print("Loading identifications")
   id_class = ecu_identifications( Identifications, mdoc, opt_file.dict, lang.dict )
-  print "Loading commands"
+  print("Loading commands")
   cm_class = ecu_commands       ( Commands,        mdoc, opt_file.dict, lang.dict )
-  print "Loading mnemonics"
+  print("Loading mnemonics")
   mm_class = ecu_mnemonics      ( Mnemonics,       mdoc, opt_file.dict, lang.dict )
   
   #for p in Parameters.values():
@@ -1340,35 +1340,35 @@ def main():
   #  print m
   
   if len(sys.argv)==3:
-    print 
-    print "Defaults"
-    print 
+    print() 
+    print("Defaults")
+    print() 
     for i in sorted(Defaults.keys()):
-      print pyren_encode( Defaults[i].name+"["+i+"] "+Defaults[i].label )
+      print(pyren_encode( Defaults[i].name+"["+i+"] "+Defaults[i].label ))
   
-    print 
-    print "Parameters"
-    print 
+    print() 
+    print("Parameters")
+    print() 
     for i in sorted(Parameters.keys()):
-      print pyren_encode( Parameters[i].codeMR+"["+i+"] "+Parameters[i].label )
+      print(pyren_encode( Parameters[i].codeMR+"["+i+"] "+Parameters[i].label ))
   
-    print 
-    print "States"
-    print 
+    print() 
+    print("States")
+    print() 
     for i in sorted(States.keys()):
-      print pyren_encode( States[i].codeMR+"["+i+"] "+States[i].label )
+      print(pyren_encode( States[i].codeMR+"["+i+"] "+States[i].label ))
   
-    print 
-    print "Identifications"
-    print 
+    print() 
+    print("Identifications")
+    print() 
     for i in sorted(Identifications.keys()):
-      print pyren_encode( Identifications[i].codeMR+"["+i+"] "+Identifications[i].label )
+      print(pyren_encode( Identifications[i].codeMR+"["+i+"] "+Identifications[i].label ))
   
-    print 
-    print "Commands"
-    print 
+    print() 
+    print("Commands")
+    print() 
     for i in sorted(Commands.keys()):
-      print pyren_encode( Commands[i].codeMR+"["+i+"] "+Commands[i].label )
+      print(pyren_encode( Commands[i].codeMR+"["+i+"] "+Commands[i].label ))
       
     sys.exit(0)
     
@@ -1468,9 +1468,9 @@ def main():
 
   cf.close()
   
-  print
-  print "File:", filename, "created"
-  print 
+  print()
+  print("File:", filename, "created")
+  print() 
 
   # fastinit, slowinit, protocol, candst
   can250init =  "ATAL\\nATSH"+ddd+"\\nATCRA"+sss+"\\nATFCSH"+ddd+"\\nATFCSD300000\\nATFCSM1\\nATSP8\\n"+startDiagReq
@@ -1479,20 +1479,20 @@ def main():
   fast10init   =  "ATSH81"+F2A[family]+"F1\\nATSW96\\nATIB10\\nATSP5\\nATFI\\n"+startDiagReq
 
   if len(candst)>1:
-    print "Init string for CAN 500:"
-    print can500init
-    print
-    print "Init string for CAN 250:"
-    print can250init
-    print
+    print("Init string for CAN 500:")
+    print(can500init)
+    print()
+    print("Init string for CAN 250:")
+    print(can250init)
+    print()
   if len(fastinit)>1:
-    print "Init string for Engine K-line (FAST INIT):"
-    print fast10init
-    print
+    print("Init string for Engine K-line (FAST INIT):")
+    print(fast10init)
+    print()
   if len(slowinit)>1:
-    print "Init string for Engine K-line (SLOW INIT):"
-    print slow05init
-    print
+    print("Init string for Engine K-line (SLOW INIT):")
+    print(slow05init)
+    print()
     
   # make profile for torque  
   profilename = str(int(time.time()))+'.tdv'
@@ -1508,8 +1508,8 @@ def main():
   prn.write( 'volumetricEfficiency=85.0\n'.encode('utf-8') )
   prn.write( 'weight=1400.0\n'.encode('utf-8') )
   prn.write( 'odoMeter=0.0\n'.encode('utf-8') )
-  prn.write( 'adapterName=OBDII [00\:00\:00\:00\:00\:0]\n'.encode('utf-8') )
-  prn.write( 'adapter=00\:00\:00\:00\:00\:00\n'.encode('utf-8') )
+  prn.write( r'adapterName=OBDII [00\:00\:00\:00\:00\:0]\n'.encode('utf-8') )
+  prn.write( r'adapter=00\:00\:00\:00\:00\:00\n'.encode('utf-8') )
   prn.write( 'boostAdjust=0.0\n'.encode('utf-8') )
   prn.write( 'mpgAdjust=1.0\n'.encode('utf-8') )
   prn.write( 'fuelCost=0.18000000715255737\n'.encode('utf-8') )
@@ -1533,9 +1533,9 @@ def main():
     prn.write( 'preferredProtocol=5\n'.encode('utf-8') )
   prn.close()
 
-  print
-  print "Torque profile:", profilename, "created"
-  print 
+  print()
+  print("Torque profile:", profilename, "created")
+  print() 
   
 if __name__ == "__main__":
   main()  

@@ -34,7 +34,7 @@ def get_parameter( pr, mn, se, elm, calc, dataids = {} ):
   
   if '.' in str(pr.value):
     pr.value = "%10.2f"%float(pr.value)
-  csv_data = unicode(pr.value)
+  csv_data = str(pr.value)
     
   tmpmin = str(pr.min)
   tmpmax = str(pr.max)
@@ -105,7 +105,7 @@ class ecu_parameter:
     defaultText = Label.item(0).getAttribute("defaultText")
     self.label = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.label = tran[codetext]
       elif defaultText:
         self.label = defaultText
@@ -116,7 +116,7 @@ class ecu_parameter:
       defaultText = Unit.item(0).getAttribute("defaultText")
       self.unit = ""
       if codetext:
-        if codetext in tran.keys():
+        if codetext in list(tran.keys()):
           self.unit = tran[codetext]
         elif defaultText:
           self.unit = defaultText
@@ -153,7 +153,7 @@ class ecu_parameter:
                 codetext = la.getAttribute("codetext")
                 defaultText = la.getAttribute("defaultText")
                 if codetext:
-                  if codetext in tran.keys():
+                  if codetext in list(tran.keys()):
                     line = line + tran[codetext]
                   elif defaultText:
                     line = line + defaultText

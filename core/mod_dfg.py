@@ -98,7 +98,7 @@ class class_dfg:
     try:
       DOMTree = xml.dom.minidom.parse(mod_db_manager.get_file_from_clip(self.dfgFile))
     except:
-      print "ERROR loading dfg-file"
+      print("ERROR loading dfg-file")
       #if 'DFG_135' in self.dfgFile:
       #  self.dfgFile = self.dfgFile.replace('DFG_135', 'DFG_147')
 
@@ -198,10 +198,10 @@ class class_dfg:
       path = '/'
       header =  self.tcom + ' : ' +  self.defaultText + '\n'
       header = header + "Path : "+path
-      print header 
+      print(header) 
       menu = {}
-      for dk in self.domain.keys():
-        if self.domain[dk]['codetext'] in mod_globals.language_dict.keys():
+      for dk in list(self.domain.keys()):
+        if self.domain[dk]['codetext'] in list(mod_globals.language_dict.keys()):
           menu[dk] = pyren_encode( mod_globals.language_dict[self.domain[dk]['codetext']] )
         else:
           menu[dk] = pyren_encode( self.domain[dk]['defaultText'] )
@@ -216,10 +216,10 @@ class class_dfg:
         clearScreen()
         header =  self.tcom + ' : ' +  self.defaultText + '\n'
         header = header + self.domain[dk]['id_ppc'] + " : "+path 
-        print header 
+        print(header) 
         menu = {}
-        for fk in self.domain[dk]['function'].keys():
-          if self.domain[dk]['function'][fk]['codetext'] in mod_globals.language_dict.keys():
+        for fk in list(self.domain[dk]['function'].keys()):
+          if self.domain[dk]['function'][fk]['codetext'] in list(mod_globals.language_dict.keys()):
             menu[fk] = pyren_encode( mod_globals.language_dict[self.domain[dk]['function'][fk]['codetext']] )
           else:
             menu[fk] = pyren_encode( self.domain[dk]['function'][fk]['codetext'] )
@@ -234,10 +234,10 @@ class class_dfg:
           clearScreen()
           header =  self.tcom + ' : ' +  self.defaultText + '\n'
           header = header + self.domain[dk]['function'][fk]['id_ppc'] + " : "+path 
-          print header 
+          print(header) 
           menu = {}
-          for ek in self.domain[dk]['function'][fk]['feature'].keys():
-            if self.domain[dk]['function'][fk]['feature'][ek]['codetext'] in mod_globals.language_dict.keys():
+          for ek in list(self.domain[dk]['function'][fk]['feature'].keys()):
+            if self.domain[dk]['function'][fk]['feature'][ek]['codetext'] in list(mod_globals.language_dict.keys()):
               menu[ek] = pyren_encode( mod_globals.language_dict[self.domain[dk]['function'][fk]['feature'][ek]['codetext']] )
             else:
               menu[ek] = pyren_encode( self.domain[dk]['function'][fk]['feature'][ek]['codetext'] )
@@ -248,6 +248,6 @@ class class_dfg:
           ek = choice[0]
     
           clearScreen()
-          print self.domain[dk]['function'][fk]['feature'][ek]['id_ppc']
+          print(self.domain[dk]['function'][fk]['feature'][ek]['id_ppc'])
           
-          ch = raw_input()
+          ch = input()

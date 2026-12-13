@@ -46,11 +46,11 @@ def run( elm, ecu, command, data ):
   ScmParam = OrderedDict()
 
   def get_message( msg, encode = True ):
-    if msg in ScmParam.keys():
+    if msg in list(ScmParam.keys()):
       value = ScmParam[msg]
     else:
       value = msg
-    if value.isdigit() and value in mod_globals.language_dict.keys():
+    if value.isdigit() and value in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[value])
       else:
@@ -58,7 +58,7 @@ def run( elm, ecu, command, data ):
     return value
 
   def get_message_by_id( id, encode = True ):
-    if id.isdigit() and id in mod_globals.language_dict.keys():
+    if id.isdigit() and id in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[id])
       else:
@@ -206,30 +206,30 @@ def run( elm, ecu, command, data ):
     clearScreen()
     if tariningCmdResp not in resp and not mod_globals.opt_demo:
       nrCode = resp[resp.find('NR') - 3: resp.find('NR')]
-      print
+      print()
       if 'NR' in resp:
-        print negrsp[resp[resp.find('NR') - 3: resp.find('NR')]]
-        print ''
+        print(negrsp[resp[resp.find('NR') - 3: resp.find('NR')]])
+        print('')
       else:
-        print negrsp['FF']
-      print
-      raw_input('Press any key to exit')
+        print(negrsp['FF'])
+      print()
+      input('Press any key to exit')
       return False
     else:
       return True
   
   def writeCodes(codes):
-    ch = raw_input(confirmCodes + ' <YES/NO>: ')
+    ch = input(confirmCodes + ' <YES/NO>: ')
     while (ch.upper()!='YES') and (ch.upper()!='NO'):
-      ch = raw_input(confirmCodes + ' <YES/NO>: ')
+      ch = input(confirmCodes + ' <YES/NO>: ')
     if ch.upper()!='YES':
-      print
+      print()
       return
-    print
-    print '*'*80
+    print()
+    print('*'*80)
     rsp = ecu.run_cmd('VP003', codes)
-    print '*'*80
-    print
+    print('*'*80)
+    print()
 
   def generateScreen(title, codes):
     screen = ''
@@ -259,26 +259,26 @@ def run( elm, ecu, command, data ):
     valveLabelsDict["exit"] = '<exit>'
     
     clearScreen()
-    print screen
-    print
-    choice = Choice(valveLabelsDict.values(), get_message_by_id('14127').replace('.',':'))
+    print(screen)
+    print()
+    choice = Choice(list(valveLabelsDict.values()), get_message_by_id('14127').replace('.',':'))
 
     clearScreen()
-    print screen
-    print
-    for key, value in valveLabelsDict.iteritems():
+    print(screen)
+    print()
+    for key, value in valveLabelsDict.items():
       if choice[0] =='<exit>': return
       if value == choice[0]:
         selectedValve = valveLabelsDict[key]
         selectedValveKey = key
       
-    userCode = raw_input(pyren_encode(selectedValve) + ': ').upper()
+    userCode = input(pyren_encode(selectedValve) + ': ').upper()
     while not len(userCode) == 6 or not all(c in string.hexdigits for c in userCode):
       if not len(userCode) == 6:
-        print 'Valve code should be 6 characters long.'
+        print('Valve code should be 6 characters long.')
       else:
-        print 'Illegal characters in the valve code'
-      userCode = raw_input(pyren_encode(selectedValve) + ': ').upper()
+        print('Illegal characters in the valve code')
+      userCode = input(pyren_encode(selectedValve) + ': ').upper()
 
     paramToSend = ''
     if summerTyresSet:
@@ -295,10 +295,10 @@ def run( elm, ecu, command, data ):
           paramToSend +=  winterTyreCodes[code]
 
     clearScreen()
-    print screen
-    print
-    print pyren_encode(tyreCodesTable[selectedValveKey]), userCode
-    print
+    print(screen)
+    print()
+    print(pyren_encode(tyreCodesTable[selectedValveKey]), userCode)
+    print()
     writeCodes(paramToSend)
 
   def writeFourValves():
@@ -306,28 +306,28 @@ def run( elm, ecu, command, data ):
     screen = generateScreen(fourValveText, [])
 
     clearScreen()
-    print screen
-    ch = raw_input(confirm + ' <YES/NO>: ')
+    print(screen)
+    ch = input(confirm + ' <YES/NO>: ')
     while (ch.upper()!='YES') and (ch.upper()!='NO'):
-      ch = raw_input(confirm + ' <YES/NO>: ')
+      ch = input(confirm + ' <YES/NO>: ')
     if ch.upper()!='YES':
-      print
+      print()
       return
     
     clearScreen()
-    print screen
+    print(screen)
     for num in range(len(tyresLabels)):
-      userCode = raw_input(tyresLabels[num] + ': ').upper()
+      userCode = input(tyresLabels[num] + ': ').upper()
       while not len(userCode) == 6 or not all(c in string.hexdigits for c in userCode):
         if not len(userCode) == 6:
-          print 'Valve code should be 6 characters long.'
+          print('Valve code should be 6 characters long.')
         else:
-          print 'Illegal characters in the valve code'
-        userCode = raw_input(tyresLabels[num] + ': ').upper()
+          print('Illegal characters in the valve code')
+        userCode = input(tyresLabels[num] + ': ').upper()
       userCodes.append(userCode)
       clearScreen()
       screen = generateScreen(fourValveText, userCodes)
-      print screen
+      print(screen)
     
     paramToSend = ''
     for code in userCodes:
@@ -348,24 +348,24 @@ def run( elm, ecu, command, data ):
         oldScreen = oldScreen + pyren_encode(lines) + '\n'
       
       clearScreen()
-      print oldScreen
+      print(oldScreen)
       try:
-        print stateLabel + ': ' + searchInProgress[len(readCodes)]
+        print(stateLabel + ': ' + searchInProgress[len(readCodes)])
       except:
-        raw_input('More than 4 tyres codes, aborting.')
+        input('More than 4 tyres codes, aborting.')
         return
-      print
-      print '*'*80
+      print()
+      print('*'*80)
 
       if pyren_encode(value2) == pyren_encode(mod_globals.language_dict[ScmParam['StateNO']]) and len(readCodes) < 4:
-        print "%-50s %-20s"%(readCodeMessage, pyren_encode(readCode))
-        print
-        print "No codes read"
+        print("%-50s %-20s"%(readCodeMessage, pyren_encode(readCode)))
+        print()
+        print("No codes read")
       elif pyren_encode(value2) == pyren_encode(mod_globals.language_dict[ScmParam['StateYES']]) and len(readCodes) < 4:
-        print "%-50s %-20s"%(readCodeMessage, pyren_encode(readCode))
-        print
+        print("%-50s %-20s"%(readCodeMessage, pyren_encode(readCode)))
+        print()
 
-        if readCode != '000000' and readCode not in readCodes.keys():
+        if readCode != '000000' and readCode not in list(readCodes.keys()):
           if not readCode in tyreCodes:
             lastCodeStatus = codeRed
           elif readCode == currentTyreSet[len(readCodes)]:
@@ -374,16 +374,16 @@ def run( elm, ecu, command, data ):
             lastCodeStatus = codeOrange
           readCodes[readCode] = readCode
         
-        print lastCodeStatus
-        print
+        print(lastCodeStatus)
+        print()
         
         for code in range(len(readCodes)):
-          print "%-60s %-8s"%(searchFinished[code], pyren_encode(readCodes[readCodes.keys()[code]]))
+          print("%-60s %-8s"%(searchFinished[code], pyren_encode(readCodes[list(readCodes.keys())[code]])))
       
-      print '*'*80
-      print
-      print 'Press any key to exit'
-      print
+      print('*'*80)
+      print()
+      print('Press any key to exit')
+      print()
       time.sleep(int(ScmParam['Tempo2']) / 1000)
       tc = time.time()
       if (tc - tb) > int(ScmParam['Tempo1']) / 1000:
@@ -395,20 +395,20 @@ def run( elm, ecu, command, data ):
       if kb.kbhit():
         return
 
-    print finishedInfo
-    print
+    print(finishedInfo)
+    print()
     paramToSend = ''
-    for code in readCodes.keys():
+    for code in list(readCodes.keys()):
       paramToSend += code
     if "ERROR" in paramToSend:
-      raw_input("Data downloading went wrong. Aborting.")
+      input("Data downloading went wrong. Aborting.")
       return
     writeCodes(paramToSend)
 
-  print get_message_by_id('19830')
-  print
-  choice = Choice(buttons.values(), "Choose :")
-  for key, value in buttons.iteritems():
+  print(get_message_by_id('19830'))
+  print()
+  choice = Choice(list(buttons.values()), "Choose :")
+  for key, value in buttons.items():
     if choice[0] =='<exit>': return
     if value == choice[0]:
       if key == 1:
@@ -417,5 +417,5 @@ def run( elm, ecu, command, data ):
         writeFourValves()
       elif key == 3:
         valvesTraining()
-      raw_input('Press any key to exit')
+      input('Press any key to exit')
       return

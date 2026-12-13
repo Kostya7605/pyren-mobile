@@ -23,20 +23,20 @@ import mod_elm
 
 try:
     # Python2
-    import Tkinter as tk
-    import ttk
-    import tkFont
-    import tkMessageBox
-    import tkFileDialog
-    import tkSimpleDialog
+    import tkinter as tk
+    import tkinter.ttk
+    import tkinter.font
+    import tkinter.messagebox
+    import tkinter.filedialog
+    import tkinter.simpledialog
 
 except ImportError:
     # Python3
     import tkinter as tk
     import tkinter.ttk as ttk
-    import tkFont
-    import tkMessageBox
-    import tkFileDialog
+    import tkinter.font
+    import tkinter.messagebox
+    import tkinter.filedialog
 
 from mod_ddt_ecu import DDTECU
 from mod_ddt_screen import DDTScreen
@@ -76,8 +76,8 @@ if mod_globals.os != 'android':
         from serial.tools import list_ports
         # import ply
     except ImportError:
-        print "\n\n\n\tPleas install additional modules"
-        print "\t\t>sudo easy_install pyserial"
+        print("\n\n\n\tPleas install additional modules")
+        print("\t\t>sudo easy_install pyserial")
         sys.exit()
 
 from mod_elm import ELM
@@ -94,13 +94,13 @@ class DDT():
         self.cecu = cecu
 
         clearScreen()
-        print "Starting DDT process"
+        print("Starting DDT process")
 
         # make or load ddt ecu
         decucashfile = "./cache/ddt_" + cecu['ModelId'] + ".p"
 
         if os.path.isfile(decucashfile) and mod_globals.opt_ddtxml == '':  # if cache exists and no xml defined
-            self.decu = pickle.load(open(decucashfile, "rb"))  # load it
+            self.decu = pickle.load(open(decucashfile, "rb"), encoding='latin1')  # load it
         else:  # else
             self.decu = DDTECU(self.cecu)  # init class
             self.decu.setELM(self.elm)  # define ELM for it
@@ -128,15 +128,15 @@ class DDT():
                     break
 
         if not mod_globals.opt_demo and not dumpIs and not mod_globals.opt_dump:
-            answer = raw_input('Save dump ? [y/n] : ')
+            answer = input('Save dump ? [y/n] : ')
             if 'N' in answer.upper():
                 dumpIs = True
 
         if mod_globals.opt_demo:
-            print "Loading dump"
+            print("Loading dump")
             self.decu.loadDump()
         elif mod_globals.opt_dump or not dumpIs:
-            print "Saving dump"
+            print("Saving dump")
             self.decu.saveDump()
 
         # Load XML
@@ -145,7 +145,7 @@ class DDT():
             self.decu.ecufname = 'ecus/'+tmp_f_name
 
         if not mod_db_manager.file_in_ddt(self.decu.ecufname):
-            print "No such file: ", self.decu.ecufname
+            print("No such file: ", self.decu.ecufname)
             return None
 
         ns = {'ns0': 'http://www-diag.renault.com/2002/ECU',
@@ -155,7 +155,7 @@ class DDT():
         xdoc = tree.getroot()
 
         # Show screen
-        print "Show screen"
+        print("Show screen")
         scr = DDTScreen(self.decu.ecufname, xdoc, self.decu)
 
         del scr
@@ -250,11 +250,11 @@ def optParser():
     if not options.port and mod_globals.os != 'android':
         parser.print_help()
         iterator = sorted(list(list_ports.comports()))
-        print ""
-        print "Available COM ports:"
+        print("")
+        print("Available COM ports:")
         for port, desc, hwid in iterator:
-            print "%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode("windows-1251"), hwid)
-        print ""
+            print("%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode("windows-1251"), hwid))
+        print("")
         exit(2)
     else:
         mod_globals.opt_port = options.port
@@ -287,7 +287,7 @@ class DDTLauncher():
 
         self.root = tk.Tk()
         self.root.title("mod_ddt Launcher")
-        self.style = ttk.Style ()
+        self.style = tkinter.ttk.Style ()
         self.style.theme_use ('classic')
 
         self.var_dump = tk.BooleanVar()
@@ -346,10 +346,10 @@ class DDTLauncher():
         self.filtbutton = tk.Button(self.tf, text="Filter", command=self.fltBtnClick, **btn_style)
         self.filtbutton.grid(row=0, column=1, **optsGrid)
 
-        self.ptree = ttk.Treeview(self.tf, columns = ['name','segment'], height=10)
+        self.ptree = tkinter.ttk.Treeview(self.tf, columns = ['name','segment'], height=10)
         self.ptree.grid(row=1, column=0, columnspan = 2, **optsGrid)
 
-        self.vsb = ttk.Scrollbar(self.root, orient="vertical", command=self.ptree.yview)
+        self.vsb = tkinter.ttk.Scrollbar(self.root, orient="vertical", command=self.ptree.yview)
         self.vsb.grid(row=0, column=1, **optsGrid)
         self.ptree.configure(yscrollcommand=self.vsb.set)
 
@@ -440,13 +440,13 @@ class DDTLauncher():
         self.port_lbl = tk.Label(self.set_fr, text='ELM:', background="#d9d9d9")
         self.port_lbl.grid(row=0, column=0, **optsGrid_e)
 
-        self.portList = ttk.Combobox(self.set_fr)
+        self.portList = tkinter.ttk.Combobox(self.set_fr)
         self.portList.grid(row=0, column=1, **optsGrid)
         self.portList.configure(values=self.var_portList)
         self.portList.configure(textvariable=self.var_port)
         self.portList.configure(takefocus="")
 
-        self.speedList = ttk.Combobox(self.set_fr, width=6)
+        self.speedList = tkinter.ttk.Combobox(self.set_fr, width=6)
         self.speedList.grid(row=0, column=2, **optsGrid_w)
         self.speedList.configure(values=self.var_speedList)
         self.speedList.configure(textvariable=self.var_speed)
@@ -492,7 +492,7 @@ class DDTLauncher():
         self.btn_save_car = tk.Button(self.mf, text="Save car", command=self.SaveBtnClick, **btn_style)
         self.btn_save_car.grid(row=7, column=3, **optsGrid)
 
-        self.progress = ttk.Progressbar(self.mf, mode="determinate")
+        self.progress = tkinter.ttk.Progressbar(self.mf, mode="determinate")
         self.progress.grid(row=8, column=0, columnspan=4, **optsGrid)
 
         self.df = tk.Frame(self.root, background='#d9d9d9')
@@ -502,10 +502,10 @@ class DDTLauncher():
         self.df.columnconfigure(0, weight=1)
         self.df.columnconfigure(1)
 
-        self.ecutree = ttk.Treeview(self.df, columns = ['ISO8','XId','RId','Prot','Type','Name','XML','dump'], height=20)
+        self.ecutree = tkinter.ttk.Treeview(self.df, columns = ['ISO8','XId','RId','Prot','Type','Name','XML','dump'], height=20)
         self.ecutree.grid(row=0, column=0, **optsGrid)
 
-        self.vsb1 = ttk.Scrollbar(self.df, orient="vertical", command=self.ecutree.yview)
+        self.vsb1 = tkinter.ttk.Scrollbar(self.df, orient="vertical", command=self.ecutree.yview)
         self.vsb1.grid(row=0, column=1, **optsGrid)
         self.ecutree.configure(yscrollcommand=self.vsb1.set)
 
@@ -560,7 +560,7 @@ class DDTLauncher():
             mod_globals.opt_demo = False
             self.elm = ELM(mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log)
         except:
-            result = tkMessageBox.askquestion("Warning", "ELM is not connected. Would you like to work OFF-line?", icon='warning')
+            result = tkinter.messagebox.askquestion("Warning", "ELM is not connected. Would you like to work OFF-line?", icon='warning')
             if result == 'yes':
                 mod_globals.opt_demo = True
                 self.elm = ELM(mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log)
@@ -609,7 +609,7 @@ class DDTLauncher():
         self.renewEcuList()
 
     def LoadBtnClick(self):
-        filename = tkFileDialog.askopenfilename(initialdir='./', title='Select file',
+        filename = tkinter.filedialog.askopenfilename(initialdir='./', title='Select file',
                                                 filetypes=[('csv files', '*.csv')])
         self.LoadCarFile(filename)
         return
@@ -631,7 +631,7 @@ class DDTLauncher():
                      ecu['xml'],
                      ecu['dump'],
                      ecu['ses']]
-                fout.write(unicode(';'.join(e)).encode("ascii", "ignore") + '\n')
+                fout.write(str(';'.join(e)).encode("ascii", "ignore") + '\n')
         fout.close()
 
         copyfile(filename, "./savedCAR_prev.csv")
@@ -687,7 +687,7 @@ class DDTLauncher():
             return
 
         if self.elm==None or self.elm.port==0:
-            tkMessageBox.showinfo("ERROR", "ELM is not connected. You may work only offline.")
+            tkinter.messagebox.showinfo("ERROR", "ELM is not connected. You may work only offline.")
             return
 
 
@@ -736,15 +736,15 @@ class DDTLauncher():
 
                     # count most frequent VINs
                     if VIN!='':
-                        if VIN not in vins.keys():
+                        if VIN not in list(vins.keys()):
                             vins[VIN] = 1
                         else:
                             vins[VIN] = vins[VIN] + 1
 
                     self.renewEcuList()
 
-        if self.v_vin.get()=='' and len(vins.keys()):
-          self.v_vin.set(max(vins.iteritems(), key=operator.itemgetter(1))[0])
+        if self.v_vin.get()=='' and len(list(vins.keys())):
+          self.v_vin.set(max(iter(vins.items()), key=operator.itemgetter(1))[0])
 
         self.progress['value'] = 0
         return
@@ -757,7 +757,7 @@ class DDTLauncher():
             return
 
         if self.elm==None or self.elm.port==0:
-            tkMessageBox.showinfo("ERROR", "ELM is not connected. You may work only offline.")
+            tkinter.messagebox.showinfo("ERROR", "ELM is not connected. You may work only offline.")
             return
 
         try:
@@ -796,7 +796,7 @@ class DDTLauncher():
         (StartSession, DiagVersion, Supplier, Version, Soft, Std, VIN) = mod_scan_ecus.readECUIds(self.elm)
 
         if DiagVersion=='' and Supplier=='' and Version=='' and Soft=='':
-            tkMessageBox.showinfo("INFO", "no response from this ECU")
+            tkinter.messagebox.showinfo("INFO", "no response from this ECU")
             return
 
         candlist = mod_ddt_ecu.ecuSearch(self.v_proj.get(), ce['addr'],
@@ -813,7 +813,7 @@ class DDTLauncher():
     def ConnectBtnClick(self):
         ecu = self.getSelectedECU()
         if ecu==None or ecu['xml']=='':
-            tkMessageBox.showinfo("INFO", "Selected ECU is undefined. Please scan it first.")
+            tkinter.messagebox.showinfo("INFO", "Selected ECU is undefined. Please scan it first.")
             return None
 
         mod_globals.opt_demo = False
@@ -828,9 +828,9 @@ class DDTLauncher():
             line = self.ecutree.item(item)['values']
         except:
             if len(self.ecutree.get_children(""))==0:
-                tkMessageBox.showinfo("INFO", "Please select the project in the left list and then ECU in the bottom")
+                tkinter.messagebox.showinfo("INFO", "Please select the project in the left list and then ECU in the bottom")
             else:
-                tkMessageBox.showinfo("INFO", "Please select an ECU in the bottom list")
+                tkinter.messagebox.showinfo("INFO", "Please select an ECU in the bottom list")
             return None
 
         ecu = ast.literal_eval(line[8])
@@ -869,7 +869,7 @@ class DDTLauncher():
         ct2 = time.time()
 
         if ct2-ct1 > 5:
-            tkMessageBox.showinfo("ERROR", "ELM is not responding well.")
+            tkinter.messagebox.showinfo("ERROR", "ELM is not responding well.")
             return
 
         # set address
@@ -881,7 +881,7 @@ class DDTLauncher():
         decucashfile = "./cache/ddt_" + ce['xml'][:-4] + ".p"
 
         if os.path.isfile(decucashfile):  # if cache exists and no xml defined
-            decu = pickle.load(open(decucashfile, "rb"))  # load it
+            decu = pickle.load(open(decucashfile, "rb"), encoding='latin1')  # load it
         else:  # else
             decu = DDTECU(None)  # init class
             decu.loadXml('ecus/'+ce['xml'])
@@ -911,7 +911,7 @@ class DDTLauncher():
         #        dumpIs = True
 
         if mod_globals.opt_demo:
-            print "Loading dump"
+            print("Loading dump")
             if len(ce['dump'])==0:
                 decu.loadDump()
             else:
@@ -926,7 +926,7 @@ class DDTLauncher():
 
         # Load XML
         if not mod_db_manager.file_in_ddt(decu.ecufname):
-            print "No such file: ", decu.ecufname
+            print("No such file: ", decu.ecufname)
             return None
 
         ns = {'ns0': 'http://www-diag.renault.com/2002/ECU',
@@ -936,7 +936,7 @@ class DDTLauncher():
         xdoc = tree.getroot()
 
         # Show screen
-        print "Show screen"
+        print("Show screen")
         scr = DDTScreen(decu.ecufname, xdoc, decu, top=True)
 
         del scr
@@ -946,7 +946,7 @@ class DDTLauncher():
         ''' save responces from all 21xx, 22xxxx commands '''
 
         self.pdlg = tk.Toplevel()
-        self.pdlg.option_add ('*Dialog.msg.font', 'Courier\ New 12')
+        self.pdlg.option_add ('*Dialog.msg.font', r'Courier\ New 12')
         self.pdlg.geometry("256x100")
         self.pdlg.title("Saving dump")
         self.pdlg.configure(background="#d9d9d9")
@@ -961,7 +961,7 @@ class DDTLauncher():
         e_cnt = tk.Label(self.pdlg, textvariable=v_cnt, background="#d9d9d9")
         e_cnt.pack(expand=1, fill=tk.X)
 
-        progress = ttk.Progressbar(self.pdlg, mode="determinate")
+        progress = tkinter.ttk.Progressbar(self.pdlg, mode="determinate")
         progress.pack(expand=1, fill=tk.X)
 
         xmlname = decu.ecufname
@@ -979,7 +979,7 @@ class DDTLauncher():
 
         decu.elm.clear_cache()
 
-        max = len(decu.requests.keys())
+        max = len(list(decu.requests.keys()))
 
         progress['maximum'] = max
         progressValue = 1
@@ -987,7 +987,7 @@ class DDTLauncher():
 
         im = ' from ' + str(max)
         i = 0
-        for request in decu.requests.values():
+        for request in list(decu.requests.values()):
             i = i + 1
             progressValue = progressValue + 1
             progress['value'] = progressValue
@@ -1013,7 +1013,7 @@ class DDTLauncher():
 
         ecu = self.getSelectedECU()
         if ecu==None or ecu['xml']=='':
-            tkMessageBox.showinfo("INFO", "Selected ECU is undefined. Please scan it first.")
+            tkinter.messagebox.showinfo("INFO", "Selected ECU is undefined. Please scan it first.")
             return None
 
         mod_globals.opt_demo = True
@@ -1067,10 +1067,10 @@ class DDTLauncher():
                 self.v_mcan.set(e['baudRate'])
                 continue
 
-            if 'en' in e['longname'].keys():
+            if 'en' in list(e['longname'].keys()):
                 longname = e['longname']['en']
             else:
-                longname = e['longname'].values()[0]
+                longname = list(e['longname'].values())[0]
 
             if e['Address']:
                 v_addr = hex(int(e['Address']))[2:].upper()
@@ -1158,7 +1158,7 @@ class DDTLauncher():
             return
 
         self.ecudlg = tk.Toplevel()
-        self.ecudlg.option_add ('*Dialog.msg.font', 'Courier\ New 12')
+        self.ecudlg.option_add ('*Dialog.msg.font', r'Courier\ New 12')
         #ecudlg.geometry("256x256")
         self.ecudlg.title("Ecu settings")
         self.ecudlg.configure(background="#d9d9d9")
@@ -1229,7 +1229,7 @@ class DDTLauncher():
         l_pro.grid(row=7, column=0, **optsGrid_e)
         self.dv_pro = tk.StringVar()
         self.dv_pro.set(ecu['prot'])
-        c_pro = ttk.Combobox(self.ecudlg)
+        c_pro = tkinter.ttk.Combobox(self.ecudlg)
         c_pro.configure(values=v_protList)
         c_pro.configure(textvariable=self.dv_pro)
         c_pro.configure(takefocus="")
@@ -1240,7 +1240,7 @@ class DDTLauncher():
         l_xml.grid(row=8, column=0, **optsGrid_e)
         self.dv_xml = tk.StringVar()
         self.dv_xml.set(ecu['xml'])
-        c_xml = ttk.Combobox(self.ecudlg, width=30)
+        c_xml = tkinter.ttk.Combobox(self.ecudlg, width=30)
         c_xml.configure(values=self.v_xmlList)
         c_xml.configure(textvariable=self.dv_xml)
         c_xml.configure(takefocus="")
@@ -1253,7 +1253,7 @@ class DDTLauncher():
             allxmllist.append( os.path.basename(l) )
         l2_xml = tk.Label(self.ecudlg, text='ALL XML:', background="#d9d9d9")
         l2_xml.grid(row=9, column=0, **optsGrid_e)
-        a_xml = ttk.Combobox(self.ecudlg, width=30)
+        a_xml = tkinter.ttk.Combobox(self.ecudlg, width=30)
         a_xml.configure(values=allxmllist)
         a_xml.configure(textvariable=self.dv_xml)
         a_xml.configure(takefocus="")
@@ -1265,7 +1265,7 @@ class DDTLauncher():
         l_dump.grid(row=10, column=0, **optsGrid_e)
         self.dv_dump = tk.StringVar()
         self.dv_dump.set(ecu['dump'])
-        c_dump = ttk.Combobox(self.ecudlg, width=30)
+        c_dump = tkinter.ttk.Combobox(self.ecudlg, width=30)
         c_dump.configure(values=self.v_dumpList)
         c_dump.configure(textvariable=self.dv_dump)
         c_dump.configure(takefocus="")
@@ -1301,7 +1301,7 @@ class DDTLauncher():
         mod_globals.opt_cfc0 = True
 
     def xmlBtnClick(self):
-        filename = tkFileDialog.askopenfilename(initialdir=mod_globals.ddtroot+'/ecus/', title='Select file',
+        filename = tkinter.filedialog.askopenfilename(initialdir=mod_globals.ddtroot+'/ecus/', title='Select file',
                                                 filetypes=[('xml files', '*.xml')])
         if '/' in filename:
             xfn = filename.split('/')[-1]
@@ -1311,7 +1311,7 @@ class DDTLauncher():
         return
 
     def dumpBtnClick(self):
-        filename = tkFileDialog.askopenfilename(initialdir='./dumps/', title='Select file',
+        filename = tkinter.filedialog.askopenfilename(initialdir='./dumps/', title='Select file',
                                                 filetypes=[('txt files', '*.txt')])
         if '/' in filename:
             xfn = filename.split('/')[-1]
@@ -1409,7 +1409,7 @@ def main():
 
     lau = DDTLauncher()
 
-    print "Done"
+    print("Done")
 
 
 if __name__ == '__main__':

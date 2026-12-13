@@ -108,8 +108,8 @@ if mod_globals.os != 'android':
     from serial.tools  import list_ports
     #import ply
   except ImportError:
-    print "\n\n\n\tPleas install additional modules"
-    print "\t\t>sudo easy_install pyserial"
+    print("\n\n\n\tPleas install additional modules")
+    print("\t\t>sudo easy_install pyserial")
     sys.exit()
     
 from mod_elm       import ELM
@@ -137,7 +137,7 @@ def getRef( ff, pref ):
 def getTitleAndRef( path, ff, root, title, l, rc = 0 ):
   
   if rc>3:
-    print l
+    print(l)
     return root, title
   
   title_el = root.find('title')  
@@ -174,7 +174,7 @@ def convertXML(root, h_t, fns, ff, lid):
     if root.tag!='servinfo' and root.tag == e.tag:
       continue
         
-    if 'v' in e.attrib.keys():
+    if 'v' in list(e.attrib.keys()):
       continue
       
     e.set('v',1)
@@ -223,7 +223,7 @@ def convertXML(root, h_t, fns, ff, lid):
       et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'RN-CLIP-DISPLAY Domain:('+e.attrib['DOMAIN-DESC']+') '+e.attrib['STATE-OR-PARAMETER-CODE']+'-'+e.attrib['STATE-OR-PARAMETER-NAME']
       
     elif e.tag == 'RN-RDC-ACCESS':
-      if 'RDC-ELEMENT-REF' in e.attrib.keys() and 'RDC-ELEMENT-DESC' in e.attrib.keys():
+      if 'RDC-ELEMENT-REF' in list(e.attrib.keys()) and 'RDC-ELEMENT-DESC' in list(e.attrib.keys()):
         et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'RN-RDC-ACCESS RDC-ELEMENT-REF:'+e.attrib['RDC-ELEMENT-REF']+' RDC-ELEMENT-DESC:'+e.attrib['RDC-ELEMENT-DESC']
       else:
         et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'RN-RDC-ACCESS '
@@ -236,7 +236,7 @@ def convertXML(root, h_t, fns, ff, lid):
       et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'WIRING-DIAGRAM-TYPE:'+e.attrib['WIRING-DIAGRAM-TYPE']
       et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'PRIMARY-WIRING-DIAGRAM-REF:'+e.attrib['PRIMARY-WIRING-DIAGRAM-REF']
       et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'PRIMARY-WIRING-DIAGRAM-DESC:'+e.attrib['PRIMARY-WIRING-DIAGRAM-DESC']
-      if 'SIGNAL-CODE-REF' in e.attrib.keys() and 'SIGNAL-CODE-DESC' in e.attrib.keys():
+      if 'SIGNAL-CODE-REF' in list(e.attrib.keys()) and 'SIGNAL-CODE-DESC' in list(e.attrib.keys()):
         et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'SIGNAL-CODE-REF:'+e.attrib['SIGNAL-CODE-REF']
         et.SubElement(h_t, 'p', attrib={'class':'RN'}).text = 'SIGNAL-CODE-DESC:'+e.attrib['SIGNAL-CODE-DESC']
    
@@ -471,8 +471,8 @@ def f_features( dfg_fun, ff, of, pref, funname, path ):
   
   fun_t = et.Element('div') #text
 
-  for ek in dfg_fun['feature'].keys():
-    if dfg_fun['feature'][ek]['codetext'] in mod_globals.language_dict.keys():
+  for ek in list(dfg_fun['feature'].keys()):
+    if dfg_fun['feature'][ek]['codetext'] in list(mod_globals.language_dict.keys()):
       fetname = mod_globals.language_dict[dfg_fun['feature'][ek]['codetext']]
     else:
       fetname = dfg_fun['feature'][ek]['codetext']
@@ -527,8 +527,8 @@ def f_functions( dfg_dom, ff, of, pref, domname, path ):
   cop = et.SubElement(dom_o, 'p')
   et.SubElement(cop, 'a', href='#'+pref+'_par').text = 'Parameters' 
   
-  for fk in dfg_dom['function'].keys():
-    if dfg_dom['function'][fk]['codetext'] in mod_globals.language_dict.keys():
+  for fk in list(dfg_dom['function'].keys()):
+    if dfg_dom['function'][fk]['codetext'] in list(mod_globals.language_dict.keys()):
       funname = mod_globals.language_dict[dfg_dom['function'][fk]['codetext']]
     else:
       funname = dfg_dom['function'][fk]['codetext']
@@ -572,10 +572,10 @@ def generateHTML(path, mtc, vin, dfg, date_madc ):
   et.SubElement(h_o, 'hr')
       
   i = 0;
-  print "\nPass 1:"
+  print("\nPass 1:")
   ff = []
   for l in sorted(lf):
-    print '\r\tDone:'+str(1+int(i*100./len(lf)))+'%',
+    print('\r\tDone:'+str(1+int(i*100./len(lf)))+'%', end=' ')
     sys.stdout.flush()
     i = i + 1
     
@@ -587,18 +587,18 @@ def generateHTML(path, mtc, vin, dfg, date_madc ):
       if ma:  #document complines to MTC filter
         ff.append( l )
     except:
-      print "Error in file:", path+l
+      print("Error in file:", path+l)
   
   ilen = len(ff);
   of = copy.deepcopy(ff)
   
-  print "\nPass 2:"
+  print("\nPass 2:")
 
-  for dk in dfg.domain.keys():
-    print '\r\tDone:'+str(int((ilen-len(of))*100./ilen))+'%'+' '*10,
+  for dk in list(dfg.domain.keys()):
+    print('\r\tDone:'+str(int((ilen-len(of))*100./ilen))+'%'+' '*10, end=' ')
     sys.stdout.flush()
 
-    if dfg.domain[dk]['codetext'] in mod_globals.language_dict.keys():
+    if dfg.domain[dk]['codetext'] in list(mod_globals.language_dict.keys()):
       domname = mod_globals.language_dict[dfg.domain[dk]['codetext']]
     else:
       domname = dfg.domain[dk]['defaultText']
@@ -617,7 +617,7 @@ def generateHTML(path, mtc, vin, dfg, date_madc ):
     try:
       nel, lid, title = processXML( path, l, ff )
     except:
-      print l
+      print(l)
     of.remove( l )   
     cop = et.SubElement(oth_o, 'p')
     et.SubElement(cop, 'a', href='#'+lid).text = title
@@ -632,7 +632,7 @@ def generateHTML(path, mtc, vin, dfg, date_madc ):
 
   tree = et.ElementTree(doc)
   tree.write('./doc/'+vin+'.htm', encoding='UTF-8', xml_declaration=True, default_namespace=None, method='html')
-  print '\r\tDone:100%'
+  print('\r\tDone:100%')
 
 vin_opt = ''
 allvin = ''
@@ -768,13 +768,13 @@ def main():
   if  not os.path.exists('../BVMEXTRACTION'):
     mod_globals.opt_demo = True
 
-  print "Loading language "
+  print("Loading language ")
   sys.stdout.flush()
   
   #loading language data
   lang = optfile("Location/DiagOnCAN_"+mod_globals.opt_lang+".bqm",True)
   mod_globals.language_dict = lang.dict
-  print "Done"
+  print("Done")
   
   #finding zip
   #zipf = "../DocDB_"+mod_globals.opt_lang+".7ze"
@@ -789,14 +789,14 @@ def main():
 
   VIN = ''
   if vin_opt=='' and (not mod_globals.opt_demo and (mod_globals.opt_scan or not os.path.exists('savedVIN.txt'))):
-    print 'Opening ELM'
+    print('Opening ELM')
     elm = ELM( mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )
 
     #change serial port baud rate 
     if mod_globals.opt_speed<mod_globals.opt_rate and not mod_globals.opt_demo:
       elm.port.soft_boudrate( mod_globals.opt_rate )
      
-    print 'Loading ECUs list'
+    print('Loading ECUs list')
     se  = ScanEcus(elm)                    #Prepare list of all ecus
  
     SEFname = "savedEcus.p" 
@@ -806,7 +806,7 @@ def main():
       se.read_Uces_file( all = True )    
       se.detectedEcus = []
       for i in mod_globals.opt_ecuid.split(','):
-        if  i in se.allecus.keys():
+        if  i in list(se.allecus.keys()):
           se.allecus[i]['ecuname']=i
           se.allecus[i]['idf']=se.allecus[i]['ModelId'][2:4]
           if se.allecus[i]['idf'][0]=='0': 
@@ -823,7 +823,7 @@ def main():
    
     de = se.detectedEcus
   
-    print 'Reading VINs'
+    print('Reading VINs')
     VIN = getVIN( de, elm )
     
   elif vin_opt=='' and os.path.exists('savedVIN.txt'):
@@ -841,10 +841,10 @@ def main():
     VIN = vin_opt
             
   if len(VIN)!=17:
-    print "Can't find any valid VIN. Switch to demo"
+    print("Can't find any valid VIN. Switch to demo")
     mod_globals.opt_demo = True
   else:
-    print "\tVIN     :",VIN
+    print("\tVIN     :",VIN)
     
   #find and load MTC
   vindata = ''
@@ -856,10 +856,10 @@ def main():
     vindata, mtcdata, refdata, platform = acf_getMTC( VIN, preferFile=True )
     
     if vindata=='' or mtcdata=='' or refdata=='':
-      print "ERROR!!! Can't find MTC data in database"
+      print("ERROR!!! Can't find MTC data in database")
       mod_globals.opt_demo = True
     
-    print "\tPlatform:",platform
+    print("\tPlatform:",platform)
     #print "\tvindata:",vindata
     #print "\tmtcdata:",mtcdata
     #print "\trefdata:",refdata
@@ -883,7 +883,7 @@ def main():
   dfg.loadDFG()
 
   #if os.path.isfile(dfg.cacheFile):                   #if cache exists
-  #  dfg = pickle.load( open( dfg.cacheFile, "rb" ) )    #load it
+  #  dfg = pickle.load(open( dfg.cacheFile, "rb" ), encoding='latin1')    #load it
   #else:                                               #else
   #  dfg.loadDFG()                                       #load file
   #  pickle.dump( dfg, open( dfg.cacheFile, "wb" ) )     #and save cache

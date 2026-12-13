@@ -42,7 +42,7 @@ if mod_globals.os == 'nt':
         try:
             import colorama
         except ImportError:
-            print "\n\n\n\t\t\tGive me access to the Internet for download modules\n\n\n"
+            print("\n\n\n\t\t\tGive me access to the Internet for download modules\n\n\n")
             sys.exit()
     colorama.init()
 else:
@@ -64,8 +64,8 @@ if mod_globals.os != 'android':
         import serial
         from serial.tools import list_ports
     except ImportError:
-        print "\n\n\n\tPleas install additional modules"
-        print "\t\t>sudo easy_install pyserial"
+        print("\n\n\n\tPleas install additional modules")
+        print("\t\t>sudo easy_install pyserial")
         sys.exit()
 
 def init_macro():
@@ -86,7 +86,7 @@ def pars_macro( file ):
     global macro
     global var
     
-    print 'openning file:', file
+    print('openning file:', file)
     f = open( file, 'rt' )
     lines = f.readlines()
     f.close()
@@ -109,7 +109,7 @@ def pars_macro( file ):
             macrostrings.append(literals[1])
           continue
         else:
-          print 'Error: empty macro name in line:', line_num
+          print('Error: empty macro name in line:', line_num)
           macro = {}
           var = {}
           return
@@ -124,11 +124,11 @@ def pars_macro( file ):
           macrostrings = []
           continue
         else:
-          print 'Error: unexpected end of macro in line:', line_num
+          print('Error: unexpected end of macro in line:', line_num)
           macro = {}
           var = {}
           return
-      m = re.search('\$\S+\s*=\s*\S+', l)
+      m = re.search(r'\$\S+\s*=\s*\S+', l)
       if m and macroname=='':
         #variable definition
         r = m.group(0).replace(' ', '').replace('\t', '')
@@ -160,16 +160,16 @@ def print_help():
     global var
     global macro
     
-    print print_help.__doc__
+    print(print_help.__doc__)
 
-    print 'Variables:'
-    for v in var.keys():
-      print '  '+v+' = '+var[v]
-    print
-    print 'Macros:'
-    for m in macro.keys():
-      print '  '+m
-    print
+    print('Variables:')
+    for v in list(var.keys()):
+      print('  '+v+' = '+var[v])
+    print()
+    print('Macros:')
+    for m in list(macro.keys()):
+      print('  '+m)
+    print()
 
 def optParser():
   '''Parsing of command line parameters. User should define at least com port name'''
@@ -265,11 +265,11 @@ def optParser():
   if not options.port and mod_globals.os != 'android':
     parser.print_help()
     iterator = sorted(list(list_ports.comports()))
-    print ""
-    print "Available COM ports:"
+    print("")
+    print("Available COM ports:")
     for port, desc, hwid in iterator:
-      print "%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid)
-    print ""
+      print("%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid))
+    print("")
     exit(2)
   else:
     mod_globals.opt_port      = options.port
@@ -399,14 +399,14 @@ class FileChooser():
         if mod_globals.os != 'android':
             try:
                 # Python2
-                import Tkinter as tk
-                import ttk
-                import tkFileDialog as filedialog
+                import tkinter as tk
+                import tkinter.ttk
+                import tkinter.filedialog as filedialog
             except ImportError:
                 # Python3
                 import tkinter as tk
                 import tkinter.ttk as ttk
-                import tkFileDialog as filedialog
+                import tkinter.filedialog as filedialog
 
             root = tk.Tk()
             root.withdraw()
@@ -436,14 +436,14 @@ def play_macro(mname, elm):
     global stack
 
     if mname in stack:
-        print 'Error: recursion prohibited:', mname
+        print('Error: recursion prohibited:', mname)
         return
     else:
         stack.append(mname)
 
     for l in macro[mname]:
 
-        if l in macro.keys():
+        if l in list(macro.keys()):
             play_macro(l, elm)
             continue
 
@@ -467,7 +467,7 @@ def run_init_function(mname, elm):
         else:
             elm.set_iso_addr(var['$addr'], {})
     else:
-        print("Unrecognized init command: ", mname)
+        print(("Unrecognized init command: ", mname))
 
 def term_cmd( c, elm ):
     global var
@@ -513,7 +513,7 @@ def bit_cmd( l, elm, fnc='set_bits' ):
     '''
     if fnc not in ['set_bits','xor_bits','exit_if','exit_if_not'] and \
             fnc not in ['goto_if','goto_if_not', 'value']:
-        print "\nERROR: Unknown function\n"
+        print("\nERROR: Unknown function\n")
         return
 
     par = l.strip().split(' ')
@@ -521,13 +521,13 @@ def bit_cmd( l, elm, fnc='set_bits' ):
     if fnc in ['set_bits','xor_bits','exit_if','exit_if_not']:
         error_msg = error_msg1
         if len(par)!=5:
-            print error_msg
+            print(error_msg)
             return
 
     if fnc in ['goto_if','goto_if_not']:
         error_msg = error_msg2
         if len(par)!=6:
-            print error_msg
+            print(error_msg)
             return
 
     if fnc in ['value']:
@@ -535,7 +535,7 @@ def bit_cmd( l, elm, fnc='set_bits' ):
         if len(par)==4:
             par = par + ['1','0','1']
         if len(par)!=7:
-            print error_msg
+            print(error_msg)
             return
 
     try:
@@ -552,15 +552,15 @@ def bit_cmd( l, elm, fnc='set_bits' ):
             ofs = par[5].strip()
             div = par[6].strip()
     except:
-        print error_msg
+        print(error_msg)
         return
 
     if len(lid) in [2,4] and off>=0 and off<=lng:
         if fnc not in ['value'] and (len(mask)!=len(val)):
-            print error_msg
+            print(error_msg)
             return
     else:
-        print error_msg
+        print(error_msg)
         return
 
     if len(lid)==2: #KWP
@@ -572,10 +572,10 @@ def bit_cmd( l, elm, fnc='set_bits' ):
     rsp = rsp.replace(' ','')[:lng*2].upper()
 
     if fnc not in ['value']:
-        print "read  value:",rsp
+        print("read  value:",rsp)
 
     if len(rsp) != lng * 2:
-        print '\nERROR: Length is unexpected\n'
+        print('\nERROR: Length is unexpected\n')
         if fnc.startswith('exit'):
             sys.exit()
         return
@@ -583,20 +583,20 @@ def bit_cmd( l, elm, fnc='set_bits' ):
     if not all(c in string.hexdigits for c in rsp):
         if fnc.startswith('exit'):
             sys.exit()
-        print '\nERROR: Wrong simbol in response\n'
+        print('\nERROR: Wrong simbol in response\n')
         return
 
     pos_rsp = ('6'+rcmd[1:]).upper()
     if not rsp.startswith(pos_rsp):
         if fnc.startswith('exit'):
             sys.exit()
-        print '\nERROR: Not positive response\n'
+        print('\nERROR: Not positive response\n')
         return
 
     diff = 0
     i = 0
     int_val = 0
-    while i<len(mask)/2:
+    while i<len(mask) // 2:
         c_by = int(rsp[(off+i)*2:(off+i)*2+2],16)
         c_ma = int(mask[i*2:i*2+2],16)
         c_va = int(val[i*2:i*2+2],16)
@@ -621,39 +621,39 @@ def bit_cmd( l, elm, fnc='set_bits' ):
 
     if fnc == 'exit_if':
         if diff==0:
-            print "Match. Exit"
+            print("Match. Exit")
             sys.exit()
         else:
-            print "Not match. Continue"
+            print("Not match. Continue")
             return
 
     if fnc == 'exit_if_not':
         if diff!=0:
-            print "Not match. Exit"
+            print("Not match. Exit")
             sys.exit()
         else:
-            print "Match. Continue"
+            print("Match. Continue")
             return
 
     if fnc == 'goto_if':
         if diff==0:
-            print "Match. goto:", go
+            print("Match. goto:", go)
             return go
         else:
-            print "Not match. Continue"
+            print("Not match. Continue")
             return
 
     if fnc == 'goto_if_not':
         if diff!=0:
-            print "Not match. goto:", go
+            print("Not match. goto:", go)
             return go
         else:
-            print "Match. Continue"
+            print("Match. Continue")
             return
 
     if fnc == 'value':
         res = (int_val*float(stp)+float(ofs))/float(div)
-        print '# LID(',lid,') =', res
+        print('# LID(',lid,') =', res)
         return
 
     if rsp[:2]=='61':
@@ -661,8 +661,8 @@ def bit_cmd( l, elm, fnc='set_bits' ):
     elif rsp[:2]=='62':
         wcmd = '2E'+rsp[2:]
 
-    print "write value:", wcmd
-    print term_cmd( wcmd, elm )
+    print("write value:", wcmd)
+    print(term_cmd( wcmd, elm ))
 
 def wait_kb( ttw ):
     global key_pressed
@@ -690,7 +690,7 @@ def proc_line( l, elm ):
     l = l.strip()
 
     if l.startswith(':'):
-        print l
+        print(l)
         return
 
     if len(l) == 0:
@@ -710,33 +710,33 @@ def proc_line( l, elm ):
     if len(l) > 2 and l[0:3] in ["ini", "can", "slo", "fas"]:
         run_init_function(l, elm)
         return
-    elif l in macro.keys():
+    elif l in list(macro.keys()):
         play_macro(l, elm)
         return
 
-    m = re.search('\$\S+\s*=\s*\S+', l)
+    m = re.search(r'\$\S+\s*=\s*\S+', l)
     if m:
         # find variable definition
         r = m.group(0).replace(' ', '').replace('\t', '')
         rl = r.split('=')
         var[rl[0]] = rl[1]
         if rl[0] == '$addr':
-            if var['$addr'].upper() in mod_elm.dnat.keys():
+            if var['$addr'].upper() in list(mod_elm.dnat.keys()):
                 var['$txa'] = mod_elm.dnat[var['$addr'].upper()]
                 var['$rxa'] = mod_elm.snat[var['$addr'].upper()]
                 elm.currentaddress = var['$addr'].upper()
         return
 
     # find veriable usage
-    m = re.search('\$\S+', l)
+    m = re.search(r'\$\S+', l)
     while m:
         vu = m.group(0)
-        if vu in var.keys():
+        if vu in list(var.keys()):
             l = re.sub("\\" + vu, var[vu], l)
         else:
-            print 'Error: unknown variable', vu
+            print('Error: unknown variable', vu)
             return
-        m = re.search('\$\S+', l)
+        m = re.search(r'\$\S+', l)
 
     l_parts = l.split()
     if len(l_parts) > 0 and l_parts[0] in ['wait', 'sleep']:
@@ -793,20 +793,20 @@ def proc_line( l, elm ):
         return
 
     if len(l_parts) > 0 and l_parts[0] in ['go','goto']:
-        print l
+        print(l)
         return l_parts[1]
 
     if len(l_parts) > 0 and l_parts[0] in ['var','variable']:
-        print l
+        print(l)
         return
 
     if l.lower().startswith('_'):
-        print elm.send_raw(l[1:])
+        print(elm.send_raw(l[1:]))
     else:
-        print term_cmd( l, elm )
+        print(term_cmd( l, elm ))
 
     if cmd_delay>0:
-        print '# delay:', cmd_delay
+        print('# delay:', cmd_delay)
         wait_kb(cmd_delay)
 
 
@@ -826,7 +826,7 @@ def main():
     
     optParser()
     
-    print 'Opening ELM'
+    print('Opening ELM')
     elm = mod_elm.ELM( mod_globals.opt_port, mod_globals.opt_speed, True )
 
     # change serial port baud rate
@@ -861,15 +861,15 @@ def main():
     if auto_macro != '':
       if len(auto_macro) > 2 and auto_macro[0:3] in ["ini", "can", "slo", "fas"]:
         run_init_function(auto_macro, elm)
-      elif auto_macro in macro.keys():
+      elif auto_macro in list(macro.keys()):
         play_macro( auto_macro, elm )
       else:
-        print 'Error: unknown macro name:', auto_macro
+        print('Error: unknown macro name:', auto_macro)
 
     while True:
-        print var['$addr']+':'+var['$txa']+':'+var['$prompt'] + '#',
+        print(var['$addr']+':'+var['$txa']+':'+var['$prompt'] + '#', end=' ')
         if len(cmd_lines)==0:
-            l = raw_input().lower()
+            l = input().lower()
         else:
             if cmd_ref<len(cmd_lines):
                 l = cmd_lines[cmd_ref].strip()
@@ -877,7 +877,7 @@ def main():
             else:
                 cmd_lines = []
                 l = "# end of command file"
-            print l
+            print(l)
 
         goto = proc_line( l, elm )
 

@@ -48,16 +48,16 @@ def run( elm, ecu, command, data ):
   ScmParam = {}
 
   def get_message( msg ):
-    if msg in ScmParam.keys():
+    if msg in list(ScmParam.keys()):
       value = ScmParam[msg]
     else:
       value = msg
-    if value.isdigit() and value in mod_globals.language_dict.keys():
+    if value.isdigit() and value in list(mod_globals.language_dict.keys()):
       value = pyren_encode( mod_globals.language_dict[value] )
     return value
 
   def get_message_by_id( id ):
-    if id.isdigit() and id in mod_globals.language_dict.keys():
+    if id.isdigit() and id in list(mod_globals.language_dict.keys()):
       value = pyren_encode( mod_globals.language_dict[id] )
     return value
   
@@ -105,33 +105,33 @@ def run( elm, ecu, command, data ):
   #     Important information
   #
   clearScreen()
-  print pyren_encode(header)
-  print 
-  print get_message('SCMTitle')  
-  print 
-  print get_message('Informations')  
-  print 
-  print '*'*80
-  print 
-  print get_message_by_id('1144')  
-  print 
-  print get_message_by_id('1145')  
-  print 
-  print get_message_by_id('1146')  
-  print 
-  ch = raw_input('Press ENTER to continue')
+  print(pyren_encode(header))
+  print() 
+  print(get_message('SCMTitle'))  
+  print() 
+  print(get_message('Informations'))  
+  print() 
+  print('*'*80)
+  print() 
+  print(get_message_by_id('1144'))  
+  print() 
+  print(get_message_by_id('1145'))  
+  print() 
+  print(get_message_by_id('1146'))  
+  print() 
+  ch = input('Press ENTER to continue')
   clearScreen()
-  print pyren_encode(header)
-  print 
-  print get_message('SCMTitle')  
-  print 
-  print '*'*80
-  print 
-  print get_message_by_id('1147')  
-  print 
-  print get_message_by_id('1148')  
-  print 
-  ch = raw_input('Press ENTER to continue')
+  print(pyren_encode(header))
+  print() 
+  print(get_message('SCMTitle'))  
+  print() 
+  print('*'*80)
+  print() 
+  print(get_message_by_id('1147'))  
+  print() 
+  print(get_message_by_id('1148'))  
+  print() 
+  ch = input('Press ENTER to continue')
       
   #
   #     Check conditions
@@ -144,21 +144,21 @@ def run( elm, ecu, command, data ):
     value5, datastr5 = ecu.get_pr(ScmParam['Param6'])
     value6, datastr6 = ecu.get_pr(ScmParam['Param7'])
     clearScreen()
-    print pyren_encode(header)
-    print 
-    print get_message('SCMTitle')  
-    print 
-    print '\tCHECK CONDITIONS'
-    print 
-    print '*'*90
-    print pyren_encode(datastr7)
-    print pyren_encode(datastr5)
-    print pyren_encode(datastr6)
-    print '*'*90
-    print get_message_by_id('1149')  
-    print 
-    print 'Strat the engine and press ENTER to continue'
-    print 'Q to exit or A to continue anyway'
+    print(pyren_encode(header))
+    print() 
+    print(get_message('SCMTitle'))  
+    print() 
+    print('\tCHECK CONDITIONS')
+    print() 
+    print('*'*90)
+    print(pyren_encode(datastr7))
+    print(pyren_encode(datastr5))
+    print(pyren_encode(datastr6))
+    print('*'*90)
+    print(get_message_by_id('1149'))  
+    print() 
+    print('Strat the engine and press ENTER to continue')
+    print('Q to exit or A to continue anyway')
     if kb.kbhit():
       c = kb.getch()
       if len(c)!=1: continue
@@ -174,9 +174,9 @@ def run( elm, ecu, command, data ):
   #     Ask permission to start
   #
   clearScreen()
-  print pyren_encode(header)
-  print 
-  ch = raw_input('Are you ready to start regeneration? <yes/no>:')
+  print(pyren_encode(header))
+  print() 
+  ch = input('Are you ready to start regeneration? <yes/no>:')
   if ch.lower()!='yes': return
 
   #
@@ -234,25 +234,25 @@ def run( elm, ecu, command, data ):
     result  = pyren_encode( mod_globals.language_dict[ScmSet[rescode]])
 
     clearScreen()
-    print pyren_encode(header)
-    print '\tTime   - ',"{hours:02d}:{minutes:02d}:{seconds:02d}".format(**vars())
-    print '\tPhase  - ', phase
+    print(pyren_encode(header))
+    print('\tTime   - ',"{hours:02d}:{minutes:02d}:{seconds:02d}".format(**vars()))
+    print('\tPhase  - ', phase)
     #print '\tResult - ', result
-    print '*'*90
-    print pyren_encode(datastr0)
-    print pyren_encode(datastr1) 
-    print pyren_encode(datastr2) 
-    print pyren_encode(datastr3) 
-    print pyren_encode(datastr4) 
-    print pyren_encode(datastr5) 
-    print pyren_encode(datastr6) 
-    print pyren_encode(datastr7) 
-    print pyren_encode(datastr8) 
-    print pyren_encode(datastr9) 
-    print pyren_encode(datastra) 
-    print '*'*90
+    print('*'*90)
+    print(pyren_encode(datastr0))
+    print(pyren_encode(datastr1)) 
+    print(pyren_encode(datastr2)) 
+    print(pyren_encode(datastr3)) 
+    print(pyren_encode(datastr4)) 
+    print(pyren_encode(datastr5)) 
+    print(pyren_encode(datastr6)) 
+    print(pyren_encode(datastr7)) 
+    print(pyren_encode(datastr8)) 
+    print(pyren_encode(datastr9)) 
+    print(pyren_encode(datastra)) 
+    print('*'*90)
     if pfe: break
-    print 'Press Q to emergency exit'
+    print('Press Q to emergency exit')
     if kb.kbhit():
       c = kb.getch()
       if len(c)!=1: continue
@@ -263,9 +263,9 @@ def run( elm, ecu, command, data ):
     time.sleep( 0.2 )
 
   if pfe: 
-    print '\tPhase  - ', phase
-    print '\tResult - ', result
-    print '*'*90
+    print('\tPhase  - ', phase)
+    print('\tResult - ', result)
+    print('*'*90)
 
-  ch = raw_input('Press ENTER to exit')
+  ch = input('Press ENTER to exit')
       

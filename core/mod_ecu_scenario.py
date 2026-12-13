@@ -37,11 +37,11 @@ def playScenario(command, ecu, elm):
       scen.run( elm, ecu, command, './'+path+scenarioData )
     return
     
-  print "\nThere is scenarium. I do not support them!!!\n"
+  print("\nThere is scenarium. I do not support them!!!\n")
   if showable:
-    ch = raw_input('Press ENTER to exit or type [SHOW]: ')
+    ch = input('Press ENTER to exit or type [SHOW]: ')
   else:
-    ch = raw_input('Press ENTER to exit')
+    ch = input('Press ENTER to exit')
 
   if 'show' not in ch.lower():
     return
@@ -58,15 +58,15 @@ def playScenario(command, ecu, elm):
       p_name = ma.group(1)
       p_value = ma.group(2)
       
-      if p_value.isdigit() and p_value in mod_globals.language_dict.keys():
+      if p_value.isdigit() and p_value in list(mod_globals.language_dict.keys()):
         p_value = mod_globals.language_dict[p_value]
         
-      print pyren_encode( "  %-20s : %s" % (p_name, p_value) )
+      print(pyren_encode( "  %-20s : %s" % (p_name, p_value) ))
 
     else:
-      print pyren_encode( l.decode( 'utf-8', 'replace' ))
+      print(pyren_encode( l.decode( 'utf-8', 'replace' )))
   
-  ch = raw_input('Press ENTER to exit')
+  ch = input('Press ENTER to exit')
 
   
   return

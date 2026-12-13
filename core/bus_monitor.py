@@ -46,7 +46,7 @@ if mod_globals.os == 'nt':
     try:
       import colorama
     except ImportError:
-      print "\n\n\n\t\t\tGive me access to the Internet for download modules\n\n\n"
+      print("\n\n\n\t\t\tGive me access to the Internet for download modules\n\n\n")
       sys.exit()
   colorama.init()
 else:
@@ -67,8 +67,8 @@ if mod_globals.os != 'android':
     from serial.tools  import list_ports
     #import ply
   except ImportError:
-    print "\n\n\n\tPleas install additional modules"
-    print "\t\t>sudo easy_install pyserial"
+    print("\n\n\n\tPleas install additional modules")
+    print("\t\t>sudo easy_install pyserial")
     #print "\t\t>sudo easy_install ply"
     sys.exit()
 
@@ -90,7 +90,7 @@ class DDT_MON():
     self.elm = elm
     
     clearScreen()
-    print "Starting DDT process"
+    print("Starting DDT process")
 
     mod_ddt_utils.searchddtroot()
     
@@ -98,7 +98,7 @@ class DDT_MON():
     decucashfile = "./cache/ddt_"+xmlfile+".p"
     
     if os.path.isfile(decucashfile):                        #if cache exists
-      self.decu = pickle.load( open( decucashfile, "rb" ) )    #load it
+      self.decu = pickle.load(open( decucashfile, "rb" ), encoding='latin1')    #load it
     else:                                                   #else
       self.decu = DDTECU( None )                               #init class
       self.decu.setELM(self.elm)                               #define ELM for it
@@ -118,7 +118,7 @@ class DDT_MON():
       #make elm filter
       elmFilter = []
       for d in self.showList:
-        if d in self.decu.req4data.keys():
+        if d in list(self.decu.req4data.keys()):
           fid = self.decu.requests[self.decu.req4data[d]].SentBytes[1:]
           elmFilter.append(fid)
       self.setFilter( elmFilter )
@@ -129,7 +129,7 @@ class DDT_MON():
     self.datas  = {}
     self.f2r    = {}
     
-    for r in self.decu.requests.keys():
+    for r in list(self.decu.requests.keys()):
       self.f2r[self.decu.requests[r].SentBytes[1:]] = self.decu.requests[r]
     
     #addr = "7A"
@@ -183,9 +183,9 @@ class DDT_MON():
       if len(f)==0: continue
       fid  = f[:3]
       data = f[6:]
-      if fid not in self.frames.keys():
+      if fid not in list(self.frames.keys()):
         self.frames[fid] = {'FirstSeen':ct, 'LastSeen':ct, 'Count':1, 'Name':'', 'data':'', 'changes':0}
-        if fid in self.f2r.keys():
+        if fid in list(self.f2r.keys()):
           name = self.f2r[fid].Name
         else:
           name = 'Unknown'
@@ -200,20 +200,20 @@ class DDT_MON():
     self.sendAllow.clear()
               
   def saveOutAndExit( self ):
-    print "Saving output file:"+outfile+'\n'
+    print("Saving output file:"+outfile+'\n')
     of = codecs.open(outfile,'w',encoding='utf8')
-    for d in self.decu.datas.keys():
-      d_type = u''
+    for d in list(self.decu.datas.keys()):
+      d_type = ''
       if len(self.decu.datas[d].List)>0:
-        d_type = u';LIST'
+        d_type = ';LIST'
       elif self.decu.datas[d].Scaled:
-        d_type = u';SCALED;'+self.decu.datas[d].Unit
-      of.write(d+d_type+u'\n')
+        d_type = ';SCALED;'+self.decu.datas[d].Unit
+      of.write(d+d_type+'\n')
     of.close()
     exit()
   
   def loadInFile( self, infile ):
-    print "Loading show list:"+infile+'\n'
+    print("Loading show list:"+infile+'\n')
     lf = codecs.open(infile,'rt',encoding='utf8')
     lff = lf.read()
     self.showList = []
@@ -225,10 +225,10 @@ class DDT_MON():
   def showData( self, ct ):
     
     if self.screenMode==0:  #frame monitor mode
-      if len(self.framefilter)==3 and self.framefilter in self.frames.keys():
+      if len(self.framefilter)==3 and self.framefilter in list(self.frames.keys()):
         fid = self.framefilter
         if self.frames[fid]['Name'] != 'Unknown':
-          for d in self.f2r[fid].ReceivedDI.values():
+          for d in list(self.f2r[fid].ReceivedDI.values()):
             val = self.decu.getValue(d.Name, False, self.f2r[fid], self.frames[fid]['data'])
             self.datas[d.Name] = val
           
@@ -247,22 +247,22 @@ class DDT_MON():
           else:
             ost = pyren_encode('%s : %-30s  #%d:%d' % (l, self.frames[l]['data'],
                                                        self.frames[l]['Count'], self.frames[l]['changes']))
-          print ost
+          print(ost)
       #if len(self.framefilter)==3 and self.framefilter in self.frames.keys():
-      if len(self.framefilter)==3 and self.framefilter in self.f2r.keys():
-        print '*'*50
-        for l in self.f2r[self.framefilter].ReceivedDI.values():
+      if len(self.framefilter)==3 and self.framefilter in list(self.f2r.keys()):
+        print('*'*50)
+        for l in list(self.f2r[self.framefilter].ReceivedDI.values()):
           ost = pyren_encode('%-50s %s' % (l.Name, self.datas[l.Name]))
-          print ost
-      print 'Frame filter (Q for exit, R for reset counter):', self.framefilter,
+          print(ost)
+      print('Frame filter (Q for exit, R for reset counter):', self.framefilter, end=' ')
       sys.stdout.flush()
       return
     
     if self.screenMode==1:  # show list mode
       for d in self.showList:
-        if d in self.decu.req4data.keys():
+        if d in list(self.decu.req4data.keys()):
           fid = self.decu.requests[self.decu.req4data[d]].SentBytes[1:]
-          if fid in self.f2r.keys() and fid in self.frames.keys():
+          if fid in list(self.f2r.keys()) and fid in list(self.frames.keys()):
             val = self.decu.getValue(d, False, self.f2r[fid], self.frames[fid]['data'])
           else:
             val = mod_globals.none_val
@@ -271,9 +271,9 @@ class DDT_MON():
       clearScreen()
       
       for d in self.showList:
-        if d in self.datas.keys():
+        if d in list(self.datas.keys()):
           ost = pyren_encode('%-50s %s' % (d, self.datas[d]))
-          print ost
+          print(ost)
 
 candef = ''
 outfile = ''
@@ -351,11 +351,11 @@ def optParser():
   if options.outfile=='' and not options.port and mod_globals.os != 'android':
     parser.print_help()
     iterator = sorted(list(list_ports.comports()))
-    print ""
-    print "Available COM ports:"
+    print("")
+    print("Available COM ports:")
     for port, desc, hwid in iterator:
-      print "%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid)
-    print ""
+      print("%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid))
+    print("")
     exit(2)
   else:
     mod_globals.opt_port      = options.port
@@ -423,14 +423,14 @@ def main():
   
   elm = None  
   if len(outfile)==0:
-    print 'Opening ELM'
+    print('Opening ELM')
     elm = ELM( mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )
 
   #change serial port baud rate 
   if mod_globals.opt_speed<mod_globals.opt_rate and not mod_globals.opt_demo:
     elm.port.soft_boudrate( mod_globals.opt_rate )
   
-  print candef
+  print(candef)
   mon = DDT_MON( elm, candef, outfile, infile )
 
   kb = KBHit()
@@ -448,12 +448,12 @@ def main():
     if kb.kbhit():
       c = kb.getch()
       if c=='q' or c=='Q' or c=='\x71' or c=='\x51' :
-        print 
+        print() 
         mon.elm.stopMonitor()
         mon.elm.reset_elm()
         break;
       if c == 'r' or c == 'R' or c == '\x72' or c == '\x52':
-        for l in mon.frames.keys():
+        for l in list(mon.frames.keys()):
           mon.frames[l]['changes']=0
         continue
       if c>='a' and c<='f':

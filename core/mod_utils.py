@@ -141,23 +141,23 @@ def Choice(list, question ):
   for s in list:
     if s.lower()=='<up>' or s.lower()=='<exit>':
       exitNumber = c
-      print "%-2s - %s" % ('Q', pyren_encode(s))
+      print("%-2s - %s" % ('Q', pyren_encode(s)))
       d['Q']=s
     else:
-      print "%-2s - %s" % (c, pyren_encode(s))
+      print("%-2s - %s" % (c, pyren_encode(s)))
       d[str(c)]=s
     c = c+1
   
   while (True):
     try:
-      ch = raw_input(question)
+      ch = input(question)
     except (KeyboardInterrupt, SystemExit):
-        print
-        print 
+        print()
+        print() 
         sys.exit()
     if ch=='q': ch = 'Q'
     if ch=='cmd': mod_globals.opt_cmd = True
-    if ch in d.keys():
+    if ch in list(d.keys()):
       return [d[ch],ch]
 
 def ChoiceLong(list, question, header = '' ):
@@ -182,28 +182,28 @@ def ChoiceLong(list, question, header = '' ):
     #os.system('cls' if os.name == 'nt' else 'clear')      # clear screen
     #print chr(27)+"[2J"+chr(27)+"[;H",                    # clear ANSI screen (thanks colorama for windows)
 
-    if len( header ): print pyren_encode(header)
+    if len( header ): print(pyren_encode(header))
 
     c = page*page_size 
     for s in list[page*page_size:(page+1)*page_size]:
       c = c + 1
       if s.lower()=='<up>' or s.lower()=='<exit>':
-        print "%-2s - %s" % ('Q', pyren_encode(s))
+        print("%-2s - %s" % ('Q', pyren_encode(s)))
       else:
-        print "%-2s - %s" % (c, pyren_encode(s))
+        print("%-2s - %s" % (c, pyren_encode(s)))
 
     if len(list)>page_size:
       if page>0:
-        print "%-2s - %s" % ('P', '<prev page>')
+        print("%-2s - %s" % ('P', '<prev page>'))
       if (page+1)*page_size<len(list):
-        print "%-2s - %s" % ('N', '<next page>')
+        print("%-2s - %s" % ('N', '<next page>'))
       
     while (True):
       try:
-        ch = raw_input(question)
+        ch = input(question)
       except (KeyboardInterrupt, SystemExit):
-        print
-        print 
+        print()
+        print() 
         sys.exit()
       
       if ch=='q': ch = 'Q'
@@ -218,7 +218,7 @@ def ChoiceLong(list, question, header = '' ):
         break
 
       if ch=='cmd': mod_globals.opt_cmd = True
-      if ch in d.keys():
+      if ch in list(d.keys()):
         return [d[ch],ch]
 
 def ChoiceFromDict(dict, question, showId = True ):
@@ -230,25 +230,25 @@ def ChoiceFromDict(dict, question, showId = True ):
     s = dict[k]
     if k.lower()=='<up>' or k.lower()=='<exit>':
       exitNumber = c
-      print "%s - %s" % ('Q',pyren_encode(s))
+      print("%s - %s" % ('Q',pyren_encode(s)))
       d['Q']=k
     else:
       if showId:
-        print "%s - (%s) %s" % (c,pyren_encode(k),pyren_encode(s))
+        print("%s - (%s) %s" % (c,pyren_encode(k),pyren_encode(s)))
       else:
-        print "%s - %s" % (c,pyren_encode(s))      
+        print("%s - %s" % (c,pyren_encode(s)))      
       d[str(c)]=k
     c = c+1
   
   while (True):
     try:
-      ch = raw_input(question)
+      ch = input(question)
     except (KeyboardInterrupt, SystemExit):
-        print
-        print 
+        print()
+        print() 
         sys.exit()
     if ch=='q': ch = 'Q'
-    if ch in d.keys():
+    if ch in list(d.keys()):
       return [d[ch],ch]
       
 def pyren_encode( inp ):
@@ -367,7 +367,7 @@ def loadDumpToELM( ecuname, elm ):
   dumpname = os.path.join("./dumps/", flist[-1])
   
   #debug
-  print "Loading:", dumpname
+  print("Loading:", dumpname)
   
   df = open(dumpname,'rt')
   lines = df.readlines()
@@ -449,7 +449,7 @@ def getVIN( de, elm, getFirst = False ):
           l_vin.add(l.upper())
 
   if len(l_vin)==0 and not getFirst:
-    print "ERROR!!! Can't find any VIN. Check connection"
+    print("ERROR!!! Can't find any VIN. Check connection")
     exit()
   
   if len(l_vin)<2:
@@ -459,7 +459,7 @@ def getVIN( de, elm, getFirst = False ):
         ret = ''
     return ret
   
-  print "\nFound ",len(l_vin), " VINs\n"
+  print("\nFound ",len(l_vin), " VINs\n")
     
   choice = Choice(l_vin, "Choose VIN : ")
   

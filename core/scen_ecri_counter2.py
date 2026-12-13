@@ -42,11 +42,11 @@ def run( elm, ecu, command, data ):
   ScmParam = {}
 
   def get_message( msg, encode = 1 ):
-    if msg in ScmParam.keys():
+    if msg in list(ScmParam.keys()):
       value = ScmParam[msg]
     else:
       value = msg
-    if value.isdigit() and value in mod_globals.language_dict.keys():
+    if value.isdigit() and value in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[value])
       else:
@@ -54,7 +54,7 @@ def run( elm, ecu, command, data ):
     return value
 
   def get_message_by_id( id, encode = 1 ):
-    if id.isdigit() and id in mod_globals.language_dict.keys():
+    if id.isdigit() and id in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[id])
       else:
@@ -106,7 +106,7 @@ def run( elm, ecu, command, data ):
     mnemo2 = mnemonics[1]
   
   byteFrom = int(mnemo1[-2:])
-  byteTo = int(re.findall('\d+',mnemo2)[1])
+  byteTo = int(re.findall(r'\d+',mnemo2)[1])
   byteCount = byteTo - byteFrom - 1
   resetBytes = byteCount * '00'
   params_to_send_length = int(mnemo2[-2:])
@@ -121,33 +121,33 @@ def run( elm, ecu, command, data ):
     for sid in fap_command_sids:
       if len(ecu.Services[sid].params):
         if (len(ecu.Services[sid].startReq + paramsToSend)/2 != params_to_send_length):
-          raw_input(missing_data_message + "\n\nPress ENTER to exit")
+          input(missing_data_message + "\n\nPress ENTER to exit")
           return
 
   clearScreen()
 
-  print title
-  print '*'*80
-  print messageInfo
-  print '*'*80
-  print
-  ch = raw_input(confirm + ' <YES/NO>: ')
+  print(title)
+  print('*'*80)
+  print(messageInfo)
+  print('*'*80)
+  print()
+  ch = input(confirm + ' <YES/NO>: ')
   while (ch.upper()!='YES') and (ch.upper()!='NO'):
-    ch = raw_input(confirm + ' <YES/NO>: ')
+    ch = input(confirm + ' <YES/NO>: ')
   if ch.upper()!='YES':
     return
 
   clearScreen()
   
-  print
+  print()
   response = ecu.run_cmd(ScmParam['Cmde1'], paramsToSend)
-  print
+  print()
 
   if 'NR' in response:
-    print failMessage
+    print(failMessage)
   else:
-    print succesMessage
+    print(succesMessage)
 
-  print
-  ch = raw_input("Press ENTER to exit")
+  print()
+  ch = input("Press ENTER to exit")
   return

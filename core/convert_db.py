@@ -5,7 +5,7 @@ import os
 import pickle
 import sys
 import zipfile
-from StringIO import StringIO
+from io import StringIO
 import mod_db_manager
 
 from  mod_optfile import *
@@ -14,7 +14,7 @@ if __name__ == "__main__":
     zipoutput = StringIO ()
     
     if len (sys.argv) < 2:
-        print "Usage : convert_db.py [path/to/GenAppli]"
+        print("Usage : convert_db.py [path/to/GenAppli]")
         exit ()
 
     if not os.path.exists('./cache'):
@@ -38,45 +38,45 @@ if __name__ == "__main__":
     
     with zipfile.ZipFile (zipoutput, mode='w', compression=zipfile.ZIP_DEFLATED, allowZip64=True) as zf:
         for vf in scnerariosfiles:
-            print "Processing file ", vf
+            print("Processing file ", vf)
             f = open (vf, "r")
             data = f.read ()
             zf.writestr (os.path.join ("EcuRenault", "Scenarios", os.path.basename (vf)), str (data))
 
         for vf in vehiclesfiles:
-            print "Processing file ", vf
+            print("Processing file ", vf)
             f = open (vf, "r")
             data = f.read ()
             zf.writestr (os.path.join ("Vehicles", os.path.basename (vf)), str (data))
 
         for vf in dfgfiles:
-            print "Processing file ", vf
+            print("Processing file ", vf)
             f = open(vf, "r")
             data = f.read()
             zf.writestr(os.path.join("Vehicles", "DFG", os.path.basename(vf)), str(data))
 
         for vf in ecufiles:
             vf = vf[:-4] + vf[-4:].lower()
-            print "Processing file ", vf
+            print("Processing file ", vf)
             f = open (vf, "r")
             data = f.read ()
             zf.writestr (os.path.join ("EcuRenault", os.path.basename (vf)), str (data))
 
         for vf in fbsessionfiles:
             vf = vf[:-4] + vf[-4:].lower()
-            print "Processing file ", vf
+            print("Processing file ", vf)
             f = open (vf, "r")
             data = f.read ()
             zf.writestr (os.path.join ("EcuRenault", "Sessions", os.path.basename (vf)), str (data))
 
         for vf in locationsfiles:
-            print "Processing file ", vf
+            print("Processing file ", vf)
             try:
                 while len(vf) and vf[0] in ['.', '/', '\\']:
                     vf = vf[1:]
                 optf = optfile (vf)
             except:
-                print "Skipping file ", vf
+                print("Skipping file ", vf)
                 continue
             data = pickle.dumps (optf.dict)
             zf.writestr (os.path.join ("Location",
@@ -84,13 +84,13 @@ if __name__ == "__main__":
         
         for vf in fgsessionfiles:
             vf = vf[:-4] + vf[-4:].lower()
-            print "Processing file ", vf
+            print("Processing file ", vf)
             try:
                 while len(vf) and vf[0] in ['.', '/', '\\']:
                     vf = vf[1:]
                 optf = optfile (vf)
             except:
-                print "Skipping file ", vf
+                print("Skipping file ", vf)
                 continue
             data = pickle.dumps (optf.dict)
             zf.writestr (os.path.join ("EcuRenault", "Sessions",

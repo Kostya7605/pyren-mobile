@@ -153,7 +153,7 @@ def main():
   vers = ''
   res  = ''
   
-  print 'Opening ELM'
+  print('Opening ELM')
   elm = ELM( mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )
   elm.portTimeout = 5
   
@@ -183,7 +183,7 @@ def main():
           good += 1
           vers = cm[0]
         
-        print "%5s %10s %6s"%(cm[0], cm[2], chre)
+        print("%5s %10s %6s"%(cm[0], cm[2], chre))
         sys.stdout.flush
         
   if pycom>0:

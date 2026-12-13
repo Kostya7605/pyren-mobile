@@ -50,10 +50,10 @@ def prepareECUs():
   if len(mod_globals.opt_log)==0:
     mod_globals.opt_log = 'commander_log.txt'
   
-  print 'Opening ELM'
+  print('Opening ELM')
   elm = ELM( mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )
 
-  print 'Loading ECUs list'
+  print('Loading ECUs list')
   se  = ScanEcus(elm)                    #Prepare list of all ecus
 
   if not os.path.isfile("savedEcus.p") or mod_globals.opt_scan: 
@@ -63,12 +63,12 @@ def prepareECUs():
   # Do this check every time
   se.scanAllEcus()                         #First scan of all ecus
   
-  print "Loading language "
+  print("Loading language ")
   sys.stdout.flush()
                                          #loading language data
   lang = optfile("Location/DiagOnCAN_"+mod_globals.opt_lang+".bqm",True)
   mod_globals.language_dict = lang.dict
-  print "Done"
+  print("Done")
      
   return se.detectedEcus
   
@@ -81,13 +81,13 @@ def chooseEcu( ecu_number ):
   
   choosen_ecu = se.chooseECU( ecu_number ) 
   if choosen_ecu==-1:
-    print "#\n"*3,"#   Unknown ECU defined!!!\n","#\n"*3
+    print("#\n"*3,"#   Unknown ECU defined!!!\n","#\n"*3)
     exit(1)
   
   ecucashfile = "./cache/"+choosen_ecu['ModelId']+'_'+mod_globals.opt_lang+".p"
   
   if os.path.isfile(ecucashfile):                         #if cache exists
-    ecu = pickle.load( open( ecucashfile, "rb" ) )        #load it
+    ecu = pickle.load(open( ecucashfile, "rb" ), encoding='latin1')        #load it
   else:                                                   #else
     ecu = ECU(choosen_ecu, lang.dict )                    #load original data for chosen ECU
     pickle.dump( ecu, open( ecucashfile, "wb" ) )         #and save data to cache for next time
@@ -103,53 +103,53 @@ def main():
   
   for l in list:
     if l['idf']=='1':  #family 01
-      print "### Connecting to Engine ###"
+      print("### Connecting to Engine ###")
       chooseEcu(l['ecuname'])
       tot += "%-15s : " % "Engine    PR025" 
       num, string = ecu.get_pr('PR025')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       tot += str(num); tot += '\n'
       tot += "%-15s : " % "Engine    PR992" 
       num, string = ecu.get_pr('PR992')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       tot += str(num); tot += '\n'
       num, string = ecu.get_pr('PR391')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       num, string = ecu.get_pr('PR412')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       #num, string = ecu.get_pr('PR804')
       #print pyren_encode(string)
       #num, string = ecu.get_pr('PR869')
       #print pyren_encode(string)
       #num, string = ecu.get_pr('PR870')
       #print pyren_encode(string)
-      print
+      print()
     if l['idf']=='2':  #family 02
-      print "### Connecting to ABS ###" 
+      print("### Connecting to ABS ###") 
       chooseEcu(l['ecuname'])
       tot += "%-15s : " % "ABS       PR121" 
       num, string = ecu.get_pr('PR121')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       tot += str(num); tot += '\n'
-      print
+      print()
     if l['idf']=='3':  #family 03
-      print "### Connecting to TDB ###" 
+      print("### Connecting to TDB ###") 
       chooseEcu(l['ecuname'])
       tot += "%-15s : " % "TDB       PR009" 
       num, string = ecu.get_pr('PR009')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       tot += str(num); tot += '\n'
       tot += "%-15s : " % "TDB (km)  PR025" 
       num, string = ecu.get_pr('PR025')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       tot += str(num); tot += '\n'
       tot += "%-15s : " % "TDB (mil) PR026" 
       num, string = ecu.get_pr('PR026')
-      print pyren_encode(string)
+      print(pyren_encode(string))
       tot += str(num); tot += '\n'
-      print
+      print()
   if mod_globals.os != 'android':  
-    print pyren_encode('Listening to CAN. Please wait a bit...') 
+    print(pyren_encode('Listening to CAN. Please wait a bit...')) 
     elm.cmd('at z')
     elm.cmd("at e1")
     elm.cmd("at l1")

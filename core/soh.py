@@ -28,14 +28,14 @@ import time
 import datetime
 
 try:
-    import Tkinter as tk
-    import tkMessageBox
+    import tkinter as tk
+    import tkinter.messagebox
 except ImportError:
     import tkinter as tk
-    import tkMessageBox
+    import tkinter.messagebox
 
 try:
-    import ttk
+    import tkinter.ttk
     py3 = False
 except ImportError:
     import tkinter.ttk as ttk
@@ -45,7 +45,7 @@ try:
     import serial
     from serial.tools  import list_ports
 except ImportError:
-    print "\n\n\n\tPlease install pyserial module"
+    print("\n\n\n\tPlease install pyserial module")
     sys.exit()
 
 from mod_elm import ELM
@@ -98,8 +98,8 @@ def getPortList():
   iterator = sorted(list(list_ports.comports()))
   for port, desc, hwid in iterator:
     try:
-      de = unicode(desc.encode("ascii", "ignore"))
-      ret.append(port+u';'+de)
+      de = str(desc.encode("ascii", "ignore"))
+      ret.append(port+';'+de)
     except:
       ret.append(port+';')
   #if '192.168.0.10:35000;WiFi' not in ret:
@@ -126,7 +126,7 @@ class tl:
     T2 = 0 # second valley
 
     def cmd_Help(self):
-        tkMessageBox.showinfo("INFO", help )
+        tkinter.messagebox.showinfo("INFO", help )
 
     def volt_extr(self, s):
         s = s.upper()
@@ -144,13 +144,13 @@ class tl:
         p_name = self.port_name.get().split(';')[0]
         if p_name.strip()=='':
             if batTemp.get()=='':
-                tkMessageBox.showinfo("INFO", "Select ELM port and enter the temperature. ")
+                tkinter.messagebox.showinfo("INFO", "Select ELM port and enter the temperature. ")
             else:
-                tkMessageBox.showinfo("INFO", "Select ELM port. ")
+                tkinter.messagebox.showinfo("INFO", "Select ELM port. ")
             return
 
         if batTemp.get()=='':
-            tkMessageBox.showinfo("INFO", "Enter the temperature. ")
+            tkinter.messagebox.showinfo("INFO", "Enter the temperature. ")
             return
 
         self.l_volt.config(fg='black', bg = "#d9d9d9")
@@ -165,7 +165,7 @@ class tl:
             self.elm = ELM(p_name, mod_globals.opt_speed, '')
             self.elm.port.soft_boudrate(mod_globals.opt_rate)
         except:
-            tkMessageBox.showinfo("INFO", "ELM is not connected or incompatible. ")
+            tkinter.messagebox.showinfo("INFO", "ELM is not connected or incompatible. ")
             return
 
         rsp = self.elm.send_raw('ATWS')
@@ -175,7 +175,7 @@ class tl:
 
         rt = t2 - t0
         if rt > 50:
-            tkMessageBox.showinfo("ERROR", "Connection is too slow. Use USB-ELM327 ")
+            tkinter.messagebox.showinfo("ERROR", "Connection is too slow. Use USB-ELM327 ")
             return
 
         self.BTN_Start.config(state='disabled')
@@ -194,7 +194,7 @@ class tl:
                 t1 = t2
                 t2 = int(round(time.time() * 1000))
             except:
-                tkMessageBox.showinfo("ERROR", "Unknown response from ELM ")
+                tkinter.messagebox.showinfo("ERROR", "Unknown response from ELM ")
                 self.BTN_Start.config(state='normal')
                 self.BTN_Calib.config(state='disabled')
                 del(self.elm)
@@ -272,7 +272,7 @@ class tl:
         _fgcolor = '#000000'  # X11 color: 'black'
         _compcolor = '#d9d9d9' # X11 color: 'gray85'
         _ana2color = '#ececec' # Closest X11 color: 'gray92'
-        self.style = ttk.Style()
+        self.style = tkinter.ttk.Style()
         if sys.platform == "win32":
             self.style.theme_use('winnative')
         self.style.configure('.',background=_bgcolor)
@@ -313,7 +313,7 @@ class tl:
         self.Label1.configure(width=45)
 
         self.port_name = tk.StringVar()
-        self.CB_Port = ttk.Combobox(self.FR1)
+        self.CB_Port = tkinter.ttk.Combobox(self.FR1)
         self.CB_Port.place(relx=0.07, rely=0.03, relheight=0.45, relwidth=0.3)
         self.CB_Port.configure(textvariable=combobox)
         self.CB_Port.configure(values=getPortList())
@@ -444,7 +444,7 @@ class tl:
                 try:
                     hist_obj = eval(l.strip())
                 except:
-                    print 'ERROR in line: ', line_num
+                    print('ERROR in line: ', line_num)
                     continue
 
                 self.drowLine( hist_obj, True)

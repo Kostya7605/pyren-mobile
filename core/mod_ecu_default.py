@@ -44,7 +44,7 @@ def get_default_std_a( df, mn, se, elm, calc, getDTCmnemo ):
     status = DTCs[6:8]
     numberOfDTCs = numberOfDTCs - 1
     
-    if dtc not in df.keys(): 
+    if dtc not in list(df.keys()): 
       DTCs = DTCs[9:]
       continue
 
@@ -106,7 +106,7 @@ def get_default_std_a( df, mn, se, elm, calc, getDTCmnemo ):
     else: 
       chr_val = '' # I'm no sure that it is right
       
-    if str(chr_val).encode("utf-8") in df[dtc].caracter.keys():
+    if str(chr_val).encode("utf-8") in list(df[dtc].caracter.keys()):
       interpretation = df[dtc].caracter[str(chr_val).encode("utf-8")]
     else:
       interpretation = ''
@@ -161,7 +161,7 @@ def get_default_std_b( df, mn, se, elm, calc, getDTCmnemo ):
     dtcType = DTCs[6:8]
     dtcStatus = DTCs[9:11]
         
-    if dtc not in df.keys(): 
+    if dtc not in list(df.keys()): 
       DTCs = DTCs[12:]
       continue
     
@@ -218,7 +218,7 @@ def get_default_std_b( df, mn, se, elm, calc, getDTCmnemo ):
     else:
       chr_val = '' # I'm no sure that it is right
     
-    if str(chr_val).encode("utf-8") in df[dtc].caracter.keys():
+    if str(chr_val).encode("utf-8") in list(df[dtc].caracter.keys()):
       interpretation = df[dtc].caracter[str(chr_val).encode("utf-8")]
     else:
       interpretation = ''
@@ -327,7 +327,7 @@ def get_default_failflag( df, mn, se, elm, calc ):
       tmp_interp = calc.calculate(interp)
     
       interpretation = ""
-      if str(tmp_interp).encode("utf-8") in df[dtc].caracter.keys():
+      if str(tmp_interp).encode("utf-8") in list(df[dtc].caracter.keys()):
         interpretation = df[dtc].caracter[str(tmp_interp).encode("utf-8")]
       else:
         interpretation = ""
@@ -384,7 +384,7 @@ class ecu_default:
     defaultText = Label.item(0).getAttribute("defaultText")
     self.label = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.label = tran[codetext]
       elif defaultText:
         self.label = defaultText
@@ -423,7 +423,7 @@ class ecu_default:
                 codetext = la.getAttribute("codetext")
                 defaultText = la.getAttribute("defaultText")
                 if codetext:
-                  if codetext in tran.keys():
+                  if codetext in list(tran.keys()):
                     line = line + tran[codetext]
                   elif defaultText:
                     line = line + defaultText
@@ -441,7 +441,7 @@ class ecu_default:
             defaultText = co.getAttribute("defaultText")
             itext = ""
             if codetext:
-              if codetext in tran.keys():
+              if codetext in list(tran.keys()):
                 itext = tran[codetext]
               elif defaultText:
                 itext = defaultText
@@ -531,9 +531,9 @@ class ecu_defaults:
 #        extractDTCmnemo = Mnemo.getAttribute("name")
 
     xmlstr = ''
-    if 'ExtractDBDTCCode' in opt.keys():
+    if 'ExtractDBDTCCode' in list(opt.keys()):
       xmlstr = opt['ExtractDBDTCCode']
-    elif 'ExtractCode' in opt.keys():
+    elif 'ExtractCode' in list(opt.keys()):
       xmlstr = opt['ExtractCode']
 
     if len(xmlstr)>0 and (ecu_type=='STD_A' or ecu_type=='STD_B' or ecu_type=='UDS'):
@@ -543,8 +543,8 @@ class ecu_defaults:
       if Mnemo:
         extractDTCmnemo = Mnemo.getAttribute("name")
           
-    print "Eraser command name :" + eraserCommandName
-    print "DTC extractor mnemo :" + extractDTCmnemo
+    print("Eraser command name :" + eraserCommandName)
+    print("DTC extractor mnemo :" + extractDTCmnemo)
     return extractDTCmnemo, eraserCommandName
     
         

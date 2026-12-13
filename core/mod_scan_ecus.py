@@ -107,19 +107,19 @@ class ScanEcus:
     if os.path.isfile(SEFname) and not mod_globals.opt_scan: 
       
       # load it
-      self.detectedEcus = pickle.load( open( SEFname, "rb" ) )
+      self.detectedEcus = pickle.load(open( SEFname, "rb" ), encoding='latin1')
       
       #debug
       #check vehTypeCode
-      if (len(self.detectedEcus)>0 and 'vehTypeCode' not in self.detectedEcus[0].keys() ):
-        self.vehTypeCode = raw_input('Enter vehTypeCode:')
+      if (len(self.detectedEcus)>0 and 'vehTypeCode' not in list(self.detectedEcus[0].keys()) ):
+        self.vehTypeCode = input('Enter vehTypeCode:')
         # renew savedEcus
         self.allecus = {}
         for i in self.detectedEcus:
           i['vehTypeCode'] = self.vehTypeCode
           self.allecus[i['ecuname']] = i
         self.detectedEcus = []
-        for i in self.allecus.keys ():
+        for i in list(self.allecus.keys ()):
           self.detectedEcus.append (self.allecus[i])
         # sort list of detected ECUs
         self.detectedEcus = sorted (self.detectedEcus, key=lambda k: int (k['idf']))
@@ -127,14 +127,14 @@ class ScanEcus:
         if (len (self.detectedEcus)): pickle.dump (self.detectedEcus, open (SEFname, "wb"))
   
       # check if savedEcus has old version
-      if (len(self.detectedEcus)>0 and 'idTx' not in self.detectedEcus[0].keys() ):
+      if (len(self.detectedEcus)>0 and 'idTx' not in list(self.detectedEcus[0].keys()) ):
         # renew savedEcus
         self.allecus = {}
         for i in self.detectedEcus:
           self.allecus[i['ecuname']] = i
         self.read_Uces_file()
         self.detectedEcus = []
-        for i in self.allecus.keys():
+        for i in list(self.allecus.keys()):
           self.detectedEcus.append( self.allecus[i] )
         #sort list of detected ECUs
         self.detectedEcus = sorted(self.detectedEcus, key=lambda k: int(k['idf']))
@@ -150,7 +150,7 @@ class ScanEcus:
     self.errres = []
     
     i = 0
-    print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus)),
+    print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus)), end=' ')
     sys.stdout.flush()
     
     #scan CAN ecus
@@ -163,12 +163,12 @@ class ScanEcus:
     
     self.elm.init_can()
     #print self.allecus
-    for ecu, row in sorted(self.allecus.iteritems(),key = lambda (x,y) :y['idf']+y['protocol']+str(1/float(len(y['ids'])))):
+    for ecu, row in sorted(iter(self.allecus.items()),key = lambda x_y1 :x_y1[1]['idf']+x_y1[1]['protocol']+str(1/float(len(x_y1[1]['ids'])))):
       if (self.allecus[ecu]['pin']=='can' and
           self.allecus[ecu]['pin1']==canH  and
           self.allecus[ecu]['pin2']==canL):        
         i = i+1
-        print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus)),
+        print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus)), end=' ')
         sys.stdout.flush()
         
         self.elm.set_can_addr( self.allecus[ecu]['dst'], self.allecus[ecu] )
@@ -179,19 +179,19 @@ class ScanEcus:
     #scan KWP ecus
     if not mod_globals.opt_can2:
       self.elm.init_iso()   #actually it executed every time the address is changed
-      for ecu, row in sorted(self.allecus.iteritems(),key = lambda (x,y) :y['idf']+y['protocol']):
+      for ecu, row in sorted(iter(self.allecus.items()),key = lambda x_y :x_y[1]['idf']+x_y[1]['protocol']):
         if (self.allecus[ecu]['pin']=='iso' and 
             self.allecus[ecu]['pin1']=='7'  and 
             self.allecus[ecu]['pin2']=='15'):
           
           i = i+1
-          print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus)),
+          print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus)), end=' ')
           sys.stdout.flush()
      
           self.elm.set_iso_addr( self.allecus[ecu]['dst'], self.allecus[ecu] )
           self.scan_iso( self.allecus[ecu] )
 
-    print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus))
+    print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.allecus))+" Detected: "+str(len(self.detectedEcus)))
     
     mod_globals.state_scan = False
     
@@ -209,7 +209,7 @@ class ScanEcus:
     self.errres = []
     
     i = 0
-    print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus)),
+    print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus)), end=' ')
     sys.stdout.flush()
     
     #scan CAN ecus
@@ -226,7 +226,7 @@ class ScanEcus:
           row['pin2']==canL):        
         
         i = i+1
-        print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus)),
+        print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus)), end=' ')
         sys.stdout.flush()
         
         self.elm.set_can_addr( row['dst'], row )
@@ -243,13 +243,13 @@ class ScanEcus:
             row['pin2']=='15'):
           
           i = i+1
-          print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus)),
+          print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus)), end=' ')
           sys.stdout.flush()
      
           self.elm.set_iso_addr( row['dst'], row )
           self.scan_iso( row )
     
-    print '\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus))
+    print('\r'+'\t\t\t\t'+'\rScanning:'+str(i)+'/'+str(len(self.detectedEcus)))
     
     #sort list of detected ECUs
     self.detectedEcus = sorted(self.detectedEcus, key=lambda k: int(k['idf']))
@@ -260,7 +260,7 @@ class ScanEcus:
       self.scanAllEcus()
     
     if len(self.detectedEcus)==0:
-      print "NO ECU detected. Nothing to do. ((("
+      print("NO ECU detected. Nothing to do. (((")
       exit( 2 )
     
     if len(ecuid)>4:
@@ -275,12 +275,12 @@ class ScanEcus:
     
     if mod_globals.os == 'android':
       if mod_globals.opt_scan:
-        print pyren_encode( "\n     %-40s %s" % ("Name","Warn") )
+        print(pyren_encode( "\n     %-40s %s" % ("Name","Warn") ))
       else:
-        print pyren_encode( "\n     %-40s %s" % ("Name","Type") )
+        print(pyren_encode( "\n     %-40s %s" % ("Name","Type") ))
       
       for row in self.detectedEcus:
-        if families[row['idf']] in mod_globals.language_dict.keys():
+        if families[row['idf']] in list(mod_globals.language_dict.keys()):
           fmlyn = mod_globals.language_dict[families[row['idf']]]
           if mod_globals.opt_scan:
             line = "%-40s %s" % (fmlyn,row['rerr'])
@@ -294,17 +294,17 @@ class ScanEcus:
         listecu.append( line )
     else:
       if mod_globals.opt_scan:
-        print pyren_encode( "\n     %-7s %-6s %-5s %-40s %s" % ("Addr","Family","Index","Name","Warn") )
+        print(pyren_encode( "\n     %-7s %-6s %-5s %-40s %s" % ("Addr","Family","Index","Name","Warn") ))
       else:
-        print pyren_encode( "\n     %-7s %-6s %-5s %-40s %s" % ("Addr","Family","Index","Name","Type") )
+        print(pyren_encode( "\n     %-7s %-6s %-5s %-40s %s" % ("Addr","Family","Index","Name","Type") ))
     
       for row in self.detectedEcus:
-        if 'idf' not in row.keys():
+        if 'idf' not in list(row.keys()):
           row['idf'] = ''
-        if row['dst'] not in m_elm.dnat.keys():
+        if row['dst'] not in list(m_elm.dnat.keys()):
           m_elm.dnat[row['dst']] = '000'
           m_elm.snat[row['dst']] = '000'
-        if row['idf'] in families.keys() and families[row['idf']] in mod_globals.language_dict.keys():
+        if row['idf'] in list(families.keys()) and families[row['idf']] in list(mod_globals.language_dict.keys()):
           fmlyn = mod_globals.language_dict[families[row['idf']]]
           if mod_globals.opt_scan:
             line = "%-2s(%3s) %-6s %-5s %-40s %s" % (row['dst'], m_elm.dnat[row['dst']], row['idf'],row['ecuname'],fmlyn,row['rerr'])
@@ -423,7 +423,7 @@ class ScanEcus:
     if EcuDatas:
       for EcuData in EcuDatas:
         name = EcuData.getAttribute("name")
-        if name in self.allecus.keys() or all:
+        if name in list(self.allecus.keys()) or all:
         
           if all:
             self.allecus[name] = {}
@@ -527,12 +527,12 @@ class ScanEcus:
               candst = addr.item(0).getAttribute("targetAddress")
               src = addr.item(0).getAttribute("toolAddress")
              
-            if candst in self.idTxT.keys():
+            if candst in list(self.idTxT.keys()):
               self.allecus[name]["idTx"] = self.idTxT[candst] 
             else:
               self.allecus[name]["idTx"] = ""
               
-            if candst in self.idRxT.keys():
+            if candst in list(self.idRxT.keys()):
               self.allecus[name]["idRx"] = self.idRxT[candst] 
             else:
               self.allecus[name]["idRx"] = ""
@@ -621,7 +621,7 @@ class ScanEcus:
     model = choice[0]
     tcomfilename = choice[1]
       
-    print "Loading data for :", model, tcomfilename,
+    print("Loading data for :", model, tcomfilename, end=' ')
     sys.stdout.flush()
     
     self.allecus = {}
@@ -632,11 +632,11 @@ class ScanEcus:
 
     #self.load_model_ECUs( "../Vehicles/"+tcomfilename )
     self.load_model_ECUs( tcomfilename )
-    print "  - "+str(len(self.allecus))+" ecus loaded"
+    print("  - "+str(len(self.allecus))+" ecus loaded")
     
   def compare_ecu( self, row, rrsp, req ):
 
-    if len( req )/2==3: rrsp = rrsp[3:]
+    if len( req ) // 2==3: rrsp = rrsp[3:]
     
     base = 0
     res = 0
@@ -653,7 +653,7 @@ class ScanEcus:
         ttrrsp = rrsp.replace(' ','')
         if not all(c in string.hexdigits for c in ttrrsp): return False
         
-        if len( req )/2==3: rrsp = rrsp[3:]
+        if len( req ) // 2==3: rrsp = rrsp[3:]
 
       byte = int(rrsp[int(row[base+3])*3:int(row[base+3])*3+2],16)
       mask = int(row[base+4],16)
@@ -793,9 +793,9 @@ class ScanEcus:
       if row['stdType']=='STD_A':
         rerr = (str (int (rerr[3:5], 16)) if len (rerr) > 5 and rerr[:2] == '57' else '0')
       if row['stdType']=='STD_B':
-        rerr = (str ((len (rerr) - 8) / 12) if len (rerr) > 8 and rerr[:2] == '59' else '0')
+        rerr = (str ((len (rerr) - 8) // 12) if len (rerr) > 8 and rerr[:2] == '59' else '0')
       if row['stdType']=='UDS':
-        rerr = (str ((len (rerr) - 8) / 12) if len (rerr) > 8 and rerr[:2] == '59' else '0')
+        rerr = (str ((len (rerr) - 8) // 12) if len (rerr) > 8 and rerr[:2] == '59' else '0')
       if row['stdType']=='FAILFLAG':
         rerr = 'N/A'
 
@@ -845,9 +845,9 @@ class ScanEcus:
       if row['stdType']=='STD_A':
         rerr = (str(int(rerr[3:5],16)) if len(rerr)>5 and rerr[:2]=='57' else '0')  
       if row['stdType']=='STD_B':
-        rerr = (str((len(rerr)-8)/12) if len(rerr)>8 and rerr[:2]=='59' else '0')
+        rerr = (str((len(rerr)-8) // 12) if len(rerr)>8 and rerr[:2]=='59' else '0')
       if row['stdType']=='UDS':
-        rerr = (str((len(rerr)-8)/12) if len(rerr)>8 and rerr[:2]=='59' else '0')
+        rerr = (str((len(rerr)-8) // 12) if len(rerr)>8 and rerr[:2]=='59' else '0')
       if row['stdType']=='FAILFLAG':
         rerr = 'N/A'
         
@@ -940,7 +940,7 @@ def readECUIds( elm ):
   if len(IdRsp) > 59:
 
     DiagVersion = str(int(IdRsp[21:23], 16))
-    Supplier = IdRsp[24:32].replace(' ', '').strip().decode('hex').decode('ASCII', errors='ignore')
+    Supplier = bytes.fromhex(IdRsp[24:32].replace(' ', '').strip()).decode('ASCII', errors='ignore')
     Soft = IdRsp[48:53].strip().replace(' ', '')
     Version = IdRsp[54:59].strip().replace(' ', '')
 
@@ -950,7 +950,7 @@ def readECUIds( elm ):
     # debug
     # vinRsp = '61 81 56 46 31 30 30 30 30 30 30 30 30 30 30 30 30 30 30 00 00 00 00 00 00 00 00'
     if len(vinRsp)>55 and 'NR' not in vinRsp:
-      VIN = vinRsp[6:56].strip().replace('00', '30').replace(' ', '').decode('hex').decode('ASCII', errors='ignore')
+      VIN = bytes.fromhex(vinRsp[6:56].strip().replace('00', '30').replace(' ', '')).decode('ASCII', errors='ignore')
 
   else:
     try:
@@ -962,24 +962,24 @@ def readECUIds( elm ):
       # Supplier F18A
       IdRsp_F18A = elm.request(req='22F18A', positive='62', cache=False)
       if len(IdRsp_F18A) > 8 and 'NR' not in IdRsp_F18A and 'BUS' not in IdRsp_F18A:
-        Supplier = IdRsp_F18A[9:].strip().replace(' ', '').decode('hex').decode('ASCII', errors='ignore')
+        Supplier = bytes.fromhex(IdRsp_F18A[9:].strip().replace(' ', '')).decode('ASCII', errors='ignore')
 
       # Soft F194
       IdRsp_F194 = elm.request(req='22F194', positive='62', cache=False)
       if len(IdRsp_F194) > 8 and 'NR' not in IdRsp_F194 and 'BUS' not in IdRsp_F194:
-        Soft = IdRsp_F194[9:].strip().replace(' ', '').decode('hex').decode('ASCII', errors='ignore')
+        Soft = bytes.fromhex(IdRsp_F194[9:].strip().replace(' ', '')).decode('ASCII', errors='ignore')
 
       # Version F195
       IdRsp_F195 = elm.request(req='22F195', positive='62', cache=False)
       if len(IdRsp_F195) > 8 and 'NR' not in IdRsp_F195 and 'BUS' not in IdRsp_F195:
-        Version = IdRsp_F195[9:].strip().replace(' ', '').decode('hex').decode('ASCII', errors='ignore')
+        Version = bytes.fromhex(IdRsp_F195[9:].strip().replace(' ', '')).decode('ASCII', errors='ignore')
 
       Std = 'STD_B'
 
       # Vin F190
       vinRsp = elm.request(req='22F190', positive='62', cache=False)
       if len(vinRsp) > 58:
-        VIN = vinRsp[9:59].strip().replace('00', '30').replace(' ', '').decode('hex').decode('ASCII', errors='ignore')
+        VIN = bytes.fromhex(vinRsp[9:59].strip().replace('00', '30').replace(' ', '')).decode('ASCII', errors='ignore')
     except:
       pass
 
@@ -989,7 +989,7 @@ def readECUIds( elm ):
 def findTCOM( addr, cmd, rsp ):
   ecuvhc = {}
   vehicle = ''
-  print 'Read models'
+  print('Read models')
   file_list = mod_db_manager.get_file_list_from_clip('Vehicles/TCOM_*.[Xx]ml')
   for file in file_list:
     vehicle = ''
@@ -1014,7 +1014,7 @@ def findTCOM( addr, cmd, rsp ):
             ecuref = ek.getElementsByTagName("EcuRef")
             for er in ecuref:
               ecuname = er.getAttribute("name")
-              if ecuname in ecuvhc.keys():
+              if ecuname in list(ecuvhc.keys()):
                 ecuvhc[ecuname].append(vehicle)
               else:
                 ecuvhc[ecuname] = [vehicle]                
@@ -1026,30 +1026,30 @@ def findTCOM( addr, cmd, rsp ):
             ecuref = ek.getElementsByTagName("EcuRef")
             for er in ecuref:
               ecuname = er.getAttribute("name")
-              if ecuname in ecuvhc.keys():
+              if ecuname in list(ecuvhc.keys()):
                 ecuvhc[ecuname].append(vehicle)
               else:
                 ecuvhc[ecuname] = [vehicle]
 
   se = ScanEcus( None )
-  print 'Loading Uces.xml'
+  print('Loading Uces.xml')
   se.read_Uces_file(True)
   #print ecuvhc
-  for r in se.allecus.keys():
+  for r in list(se.allecus.keys()):
     if se.allecus[r]['dst']!=addr: continue
     if se.allecus[r]['ids'][0]!=cmd: continue
     if se.compare_ecu( se.allecus[r]['ids'], rsp, cmd ):
       try:
-        print r, se.allecus[r]['doc'], se.allecus[r]['ids'], ecuvhc[r]
+        print(r, se.allecus[r]['doc'], se.allecus[r]['ids'], ecuvhc[r])
       except:
-        print
+        print()
 def generateSavedEcus( eculist, fileName ):  
   se  = ScanEcus( 0 )
   se.read_Uces_file( all = True )
   
   se.detectedEcus = []
   for i in eculist.split(','):
-    if  i in se.allecus.keys():
+    if  i in list(se.allecus.keys()):
       se.allecus[i]['ecuname']=i
       se.allecus[i]['idf']=se.allecus[i]['ModelId'][2:4]
       if se.allecus[i]['idf'][0]=='0': 
@@ -1057,7 +1057,7 @@ def generateSavedEcus( eculist, fileName ):
       se.allecus[i]['pin'] = 'can' 
       se.detectedEcus.append( se.allecus[i] )
   #se.detectedEcus = sorted(se.detectedEcus, key=lambda k: int(k['idf']))
-  print se.detectedEcus
+  print(se.detectedEcus)
   if (len(se.detectedEcus)): pickle.dump( se.detectedEcus, open( fileName, "wb" ) )
   
   

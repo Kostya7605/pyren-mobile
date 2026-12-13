@@ -29,18 +29,18 @@ class DataItem:
   def __init__(self, di, defaultEndian ):
     self.Name  = di.attrib["Name"]
 
-    if "Endian" in di.attrib.keys():
+    if "Endian" in list(di.attrib.keys()):
       self.Endian = di.attrib["Endian"]
     else:
       self.Endian=defaultEndian
 
-    if "FirstByte" in di.attrib.keys ():
+    if "FirstByte" in list(di.attrib.keys ()):
       self.FirstByte = int(di.attrib["FirstByte"])
 
-    if "BitOffset" in di.attrib.keys ():
+    if "BitOffset" in list(di.attrib.keys ()):
       self.BitOffset = int(di.attrib["BitOffset"])
 
-    if "Ref" in di.attrib.keys ():
+    if "Ref" in list(di.attrib.keys ()):
       Ref = di.attrib["Ref"]
       if Ref=='1': self.Ref=True
       else:        self.Ref=False
@@ -64,12 +64,12 @@ class decu_request:
   def __str__(self):
   
     sd = ''
-    for s in sorted(self.SentDI.values(), key=operator.attrgetter("FirstByte","BitOffset")):
+    for s in sorted(list(self.SentDI.values()), key=operator.attrgetter("FirstByte","BitOffset")):
       sd = sd + '\n'+str(s)
     sd = pyren_decode(sd)
     
     rd = ''
-    for r in sorted(self.ReceivedDI.values(), key=operator.attrgetter("FirstByte","BitOffset")): 
+    for r in sorted(list(self.ReceivedDI.values()), key=operator.attrgetter("FirstByte","BitOffset")): 
       rd = rd + '\n'+str(r)
     rd = pyren_decode(rd)
     
@@ -171,7 +171,7 @@ class decu_requests:
     tmpdoc = xdoc.findall('ns0:Target/ns0:Requests', ns) #getElementsByTagName("Requests")
     defaultEndian = ''
     
-    if tmpdoc and ('Endian' in tmpdoc[0].attrib.keys()):
+    if tmpdoc and ('Endian' in list(tmpdoc[0].attrib.keys())):
       defaultEndian = tmpdoc[0].attrib["Endian"]
     else:
       defaultEndian = "Big"

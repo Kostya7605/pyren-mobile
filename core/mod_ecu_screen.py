@@ -38,7 +38,7 @@ class ecu_screen_subfunction:
     defaultText = sfu.getAttribute("defaultText")
     self.text = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.text = tran[codetext]
       elif defaultText:
         self.text = defaultText
@@ -62,7 +62,7 @@ class ecu_screen_function:
     defaultText = fu.getAttribute("defaultText")
     self.text = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.text = tran[codetext]
       elif defaultText:
         self.text = defaultText
@@ -96,7 +96,7 @@ class ecu_screen:
     defaultText = sc.getAttribute("defaultText")
     self.text = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.text = tran[codetext]
       elif defaultText:
         self.text = defaultText

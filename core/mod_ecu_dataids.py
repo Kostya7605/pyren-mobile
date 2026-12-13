@@ -16,7 +16,7 @@ class ecu_dataid:
   def __str__(self):
  
     ml = ''
-    for k in self.mnemolocations.keys():
+    for k in list(self.mnemolocations.keys()):
       ml = ml + str(self.mnemolocations[k])
 
     out = '''

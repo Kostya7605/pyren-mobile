@@ -53,7 +53,7 @@ class ecu_identification:
     defaultText = Label.item(0).getAttribute("defaultText")
     self.label = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.label = tran[codetext]
       elif defaultText:
         self.label = defaultText
@@ -72,7 +72,7 @@ class ecu_identification:
                 codetext = la.getAttribute("codetext")
                 defaultText = la.getAttribute("defaultText")
                 if codetext:
-                  if codetext in tran.keys():
+                  if codetext in list(tran.keys()):
                     line = line + tran[codetext]
                   elif defaultText:
                     line = line + defaultText

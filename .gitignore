@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# Renault databases are user-supplied and must never be committed
+pyrendata*.zip
+DDT2000data*.zip
+DDT2000data/
+cache/
+logs/
+savedEcus*.p

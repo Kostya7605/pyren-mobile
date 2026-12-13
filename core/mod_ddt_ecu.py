@@ -5,7 +5,7 @@ import sys, os
 import pickle
 import string
 import time
-import Queue
+import queue
 import threading
 from datetime import datetime
 from string import printable
@@ -31,8 +31,8 @@ if mod_globals.os != 'android':
   import mod_ddt_screen
   try:
       # Python2
-      import Tkinter as tk
-      import ttk
+      import tkinter as tk
+      import tkinter.ttk
   except ImportError:
       # Python3
       import tkinter as tk
@@ -42,7 +42,7 @@ if mod_globals.os != 'android':
 eculist = None 
 ecudump = {} # {'request':'response'}
 
-class CommandQueue(Queue.Queue):
+class CommandQueue(queue.Queue):
     def _init(self, maxsize):
         self.queue = set()
     def _put(self, item):
@@ -188,13 +188,13 @@ class DDTECU():
   def translate(self, data):
     
     #get data instance
-    if data in self.datas.keys():
+    if data in list(self.datas.keys()):
       d = self.datas[data]
     else:
       return data    
 
     # find appropriate request r
-    if data in self.req4data.keys() and self.req4data[data] in self.requests.keys():
+    if data in list(self.req4data.keys()) and self.req4data[data] in list(self.requests.keys()):
       r = self.requests[self.req4data[data]]
     else: return data
     
@@ -212,7 +212,7 @@ class DDTECU():
     
     key = "%s:%s:%s:%s"%(sentBytes,str(startByte), str(startBit), str(bitLength))
     
-    if key in self.langmap.keys():
+    if key in list(self.langmap.keys()):
       return self.langmap[key]
     else:
       return data
@@ -231,10 +231,10 @@ class DDTECU():
     hash        = ''
 
     #try to get response on 2180 command
-    print "Getting ID from 2180"
+    print("Getting ID from 2180")
     self.clearELMcache()
     IdRsp = self.elm.request( req = '2180', positive = '61', cache = False )
-    print 'IdRsp:',IdRsp
+    print('IdRsp:',IdRsp)
     
     '''      0         1         2         3         4         5         6         7      '''
     '''      01234567890123456789012345678901234567890123456789012345678901234567890123456'''
@@ -245,17 +245,17 @@ class DDTECU():
 
     Address = self.cecu['dst']
 
-    if "vehTypeCode" in self.cecu.keys():
+    if "vehTypeCode" in list(self.cecu.keys()):
       vehTypeCode = self.cecu['vehTypeCode']
 
     if len(IdRsp)>59:
       DiagVersion = str(int(IdRsp[21:23],16))
       #if len(DiagVersion)==1 : DiagVersion = '0'+DiagVersion
-      Supplier    = trim(IdRsp[24:32].replace(' ','').decode('hex'))
+      Supplier    = trim(bytes.fromhex(IdRsp[24:32].replace(' ','')).decode('latin-1'))
       Soft        = trim(IdRsp[48:53].replace(' ',''))
       Version     = trim(IdRsp[54:59].replace(' ',''))
     else:
-      print "Getting ID from 22xx"
+      print("Getting ID from 22xx")
       self.clearELMcache ()
 
       #DiagVersion F1A0
@@ -267,21 +267,21 @@ class DDTECU():
       #Supplier F18A
       IdRsp_F18A = self.elm.request( req = '22F18A', positive = '62', cache = False )
       if len(IdRsp_F18A)>8 and 'NR' not in IdRsp_F18A:
-        Supplier = trim(IdRsp_F18A[9:].replace(' ','').decode('hex').decode('ASCII', errors='ignore'))
+        Supplier = trim(bytes.fromhex(IdRsp_F18A[9:].replace(' ','')).decode('ASCII', errors='ignore'))
 
       #Soft F194
       IdRsp_F194 = self.elm.request( req = '22F194', positive = '62', cache = False )
       if len(IdRsp_F194)>8 and 'NR' not in IdRsp_F194:
-        Soft = trim(IdRsp_F194[9:].replace(' ','').decode('hex').decode('ASCII', errors='ignore'))
+        Soft = trim(bytes.fromhex(IdRsp_F194[9:].replace(' ','')).decode('ASCII', errors='ignore'))
       
       #Version F195
       IdRsp_F195 = self.elm.request( req = '22F195', positive = '62', cache = False )
       if len(IdRsp_F195)>8 and 'NR' not in IdRsp_F195:
-        Version = trim(IdRsp_F195[9:].replace(' ','').decode('hex').decode('ASCII', errors='ignore'))
+        Version = trim(bytes.fromhex(IdRsp_F195[9:].replace(' ','')).decode('ASCII', errors='ignore'))
         
     hash = Address+DiagVersion+Supplier+Soft+Version
 
-    print 'Address:"%s" DiagVersion:"%s" Supplier:"%s" Soft:"%s" Version:"%s"'%( Address, DiagVersion, Supplier, Soft, Version)
+    print('Address:"%s" DiagVersion:"%s" Supplier:"%s" Soft:"%s" Version:"%s"'%( Address, DiagVersion, Supplier, Soft, Version))
 
     eculist = mod_ddt_utils.loadECUlist()
 
@@ -294,11 +294,11 @@ class DDTECU():
       problist = ecuSearch(vehTypeCode, Address, DiagVersion, Supplier, Soft, Version, eculist)
 
       while 1:
-        print "You may enter the file name by yourself or left empty to exit"
+        print("You may enter the file name by yourself or left empty to exit")
         if len(problist)!=1:
-          fname = raw_input("File name:")
+          fname = input("File name:")
         else:
-          fname = raw_input("File name ["+problist[0]+"]:")
+          fname = input("File name ["+problist[0]+"]:")
           if len(fname)==0:
               fname = problist[0]
         
@@ -308,9 +308,9 @@ class DDTECU():
           if mod_db_manager.file_in_ddt(self.ecufname):
             break
           else:
-            print "No such file :",self.ecufname
+            print("No such file :",self.ecufname)
         else:
-          print 'Empty file name'
+          print('Empty file name')
           return
         
     self.loadXml()  
@@ -321,7 +321,7 @@ class DDTECU():
       self.ecufname = xmlfile
     
     if not mod_db_manager.file_in_ddt(self.ecufname):
-      print "No such file:", self.ecufname
+      print("No such file:", self.ecufname)
       return
 
     #Load XML
@@ -339,18 +339,18 @@ class DDTECU():
         self.BaudRate = can.attrib["BaudRate"] #can.attrib["BaudRate")
         self.Multipoint = can.attrib["Multipoint"] #can.attrib["Multipoint")
     
-    print "Loading requests"
+    print("Loading requests")
     rq_class = decu_requests(self.requests, root)
-    print "Loading datas"
+    print("Loading datas")
     dt_class = decu_datas(self.datas, root)
     
-    for r in self.requests.values():
+    for r in list(self.requests.values()):
       self.req4sent[r.SentBytes] = r.Name
-      for di in r.ReceivedDI.values():
-        if di.Ref or di.Name not in self.req4data.keys():
+      for di in list(r.ReceivedDI.values()):
+        if di.Ref or di.Name not in list(self.req4data.keys()):
           self.req4data[di.Name] = r.Name
-      for di in r.SentDI.values():
-        if di.Name not in self.cmd4data.keys():
+      for di in list(r.SentDI.values()):
+        if di.Name not in list(self.cmd4data.keys()):
           self.cmd4data[di.Name] = r.Name
 
   def saveDump( self ):
@@ -365,11 +365,11 @@ class DDTECU():
 
     self.elm.clear_cache()
 
-    im = ' from ' + str(len(self.requests.keys()))
+    im = ' from ' + str(len(list(self.requests.keys())))
     i = 0
-    for request in self.requests.values():
+    for request in list(self.requests.values()):
       i = i + 1
-      print '\r\t\t\t\r', str(i)+im,
+      print('\r\t\t\t\r', str(i)+im, end=' ')
       sys.stdout.flush()
       if request.SentBytes[:2] in AllowedList + ['17','19']:
         if request.SentBytes[:2] == '19' and request.SentBytes[:2] != '1902':
@@ -379,7 +379,7 @@ class DDTECU():
         if ':' in rsp: continue
         df.write('%s:%s\n'%(request.SentBytes,rsp))
 
-    print
+    print()
     df.close()
 
   def loadDump( self, dumpname='' ):
@@ -406,7 +406,7 @@ class DDTECU():
       dumpname = os.path.join("./dumps/", flist[-1])
 
     #debug
-    print "Dump name:",dumpname
+    print("Dump name:",dumpname)
 
     mod_globals.dumpName = dumpname
     df = open(dumpname,'rt')
@@ -464,16 +464,16 @@ class DDTECU():
       return mod_globals.none_val
     
     # get data instance
-    if data in self.datas.keys():
+    if data in list(self.datas.keys()):
       d = self.datas[data]
     else:
       return hv
       #return 'NoDatasItem'    
     
     # list
-    if len(d.List.keys()):
+    if len(list(d.List.keys())):
       listIndex = int(hv,16)
-      if listIndex in d.List.keys():
+      if listIndex in list(d.List.keys()):
         hv = hex(listIndex)[2:]
         return hv+':'+d.List[listIndex]
       else:
@@ -501,7 +501,7 @@ class DDTECU():
     
     # just bytes 
     if d.BytesASCII:
-      res = hv.decode('hex')
+      res = bytes.fromhex(hv).decode('latin-1')
       
       if not all(c in string.printable for c in res): 
         res = hv
@@ -523,18 +523,18 @@ class DDTECU():
     #print 'getHex entry point : ', '\n\tdata:', data, '\n\tauto:',  auto, '\n\treq:', request, '\n\tres:', responce
     
     # d will be a data instace
-    if data in self.datas.keys():
+    if data in list(self.datas.keys()):
       d = self.datas[data]
     else:
-      if data not in self.requests.keys():  #special case when no DataName in Display
+      if data not in list(self.requests.keys()):  #special case when no DataName in Display
         return mod_globals.none_val
 
     # find appropriate request r
     if request==None:
-      if data in self.req4data.keys() and self.req4data[data] in self.requests.keys():
+      if data in list(self.req4data.keys()) and self.req4data[data] in list(self.requests.keys()):
         r = self.requests[self.req4data[data]]
       else:
-        if data in self.requests.keys():  #special case when no DataName in Display
+        if data in list(self.requests.keys()):  #special case when no DataName in Display
           r = self.requests[data]
         else: 
           return mod_globals.none_val
@@ -542,11 +542,11 @@ class DDTECU():
       r = request
     
     #check if command only for manual send or require parameters
-    if auto and (r.ManuelSend or len(r.SentDI.keys())>0) and data not in r.SentDI.keys():
+    if auto and (r.ManuelSend or len(list(r.SentDI.keys()))>0) and data not in list(r.SentDI.keys()):
       return mod_globals.none_val
       
     #protect not expert mode
-    if (r.SentBytes[:2] not in AllowedList) and not mod_globals.opt_exp and data not in r.SentDI.keys(): 
+    if (r.SentBytes[:2] not in AllowedList) and not mod_globals.opt_exp and data not in list(r.SentDI.keys()): 
       return mod_globals.none_val
 
     #if response not defined as an argument
@@ -556,7 +556,7 @@ class DDTECU():
     else:
       resp = responce
 
-    if data not in self.datas.keys(): #special case when no DataName in Display
+    if data not in list(self.datas.keys()): #special case when no DataName in Display
       return resp
     
     #format and check the response
@@ -565,7 +565,7 @@ class DDTECU():
     resp = ' '.join(a+b for a,b in zip(resp[::2], resp[1::2]))
       
     #prepare parameters for extraction
-    if data in r.ReceivedDI.keys():
+    if data in list(r.ReceivedDI.keys()):
       littleEndian = True if r.ReceivedDI[data].Endian=="Little" else False
       sb    = r.ReceivedDI[data].FirstByte - 1 
       sbit  = r.ReceivedDI[data].BitOffset
@@ -575,7 +575,7 @@ class DDTECU():
       sbit  = r.SentDI[data].BitOffset
           
     bits  = d.BitsCount
-    bytes = (bits+sbit-1)/8 + 1
+    bytes = (bits+sbit-1) // 8 + 1
     if littleEndian:
       rshift = sbit
     else:
@@ -603,8 +603,8 @@ class DDTECU():
       hexval = '0'+hexval
 
     #check bytescount
-    if len(hexval)/2 < d.BytesCount:
-      hexval = '00'*(d.BytesCount-len(hexval)/2) + hexval
+    if len(hexval) // 2 < d.BytesCount:
+      hexval = '00'*(d.BytesCount-len(hexval)//2) + hexval
       #debug
       #print '#', d.BytesCount, ':', hexval
 
@@ -624,7 +624,7 @@ class DDTECU():
     result = '\nTerminal command hint\n\n'
 
     # get DataItem instance
-    if parName not in self.datas.keys():
+    if parName not in list(self.datas.keys()):
       return 'Error finding datas'
 
     # get data
@@ -632,8 +632,8 @@ class DDTECU():
 
     # finding read request
     rr = None
-    for r in self.requests.values():
-      if parName in r.ReceivedDI.keys() and r.SentBytes[:2] in ['21','22']:
+    for r in list(self.requests.values()):
+      if parName in list(r.ReceivedDI.keys()) and r.SentBytes[:2] in ['21','22']:
         rr = r
         break
 
@@ -647,8 +647,8 @@ class DDTECU():
 
     # finding write request
     wr = None
-    for r in self.requests.values():
-      if parName in r.SentDI.keys() and r.SentBytes.upper().startswith(wcm):
+    for r in list(self.requests.values()):
+      if parName in list(r.SentDI.keys()) and r.SentBytes.upper().startswith(wcm):
         wr = r
         break
 
@@ -662,16 +662,16 @@ class DDTECU():
     if wr!=None:
       sdi = wr.SentDI[parName]
 
-      if rr.MinBytes != len(wr.SentBytes) / 2:
+      if rr.MinBytes != len(wr.SentBytes) // 2:
         result += "Commands for DataRead and DataWrite have different length"
 
       if rdi.FirstByte!=sdi.FirstByte or rdi.BitOffset!=sdi.BitOffset or rdi.Endian!=sdi.Endian:
         result += "Data not in the same place in DataRead and DataWrite"
 
     # get value
-    if d.Name in iValues.keys():
+    if d.Name in list(iValues.keys()):
       value = iValues[d.Name].get().strip()
-    elif d.Name in dValues.keys():
+    elif d.Name in list(dValues.keys()):
       value = dValues[d.Name].get().strip()
     else:
       value = 0
@@ -682,7 +682,7 @@ class DDTECU():
     sb = rdi.FirstByte - 1
     bits = d.BitsCount
     sbit = rdi.BitOffset
-    bytes = (bits + sbit - 1) / 8 + 1
+    bytes = (bits + sbit - 1) // 8 + 1
     if littleEndian:
       lshift = sbit
     else:
@@ -729,7 +729,7 @@ class DDTECU():
   def getValueFromInput(self, d, value ):
 
     # list
-    if len(d.List.keys()) and ':' in value:
+    if len(list(d.List.keys())) and ':' in value:
       value = value.split(':')[0]
 
     # scaled
@@ -750,8 +750,8 @@ class DDTECU():
     # ascii
     if d.BytesASCII:
       hst = ''
-      if len(value)<(d.BitsCount/8):
-        value += ' '*(d.BitsCount/8 - len(value))
+      if len(value)<(d.BitsCount // 8):
+        value += ' '*(d.BitsCount//8 - len(value))
       for c in value:
         hst = hst + hex(ord(c))[2:].zfill(2)
       value = hst
@@ -771,12 +771,12 @@ class DDTECU():
     cmdPatt = r.SentBytes
     
     # for every DataItem
-    for sdi in r.SentDI.values():
+    for sdi in list(r.SentDI.values()):
     
       #get DataItem instance 
       d = self.datas[sdi.Name]
-      if d.Name not in iValues.keys():
-        print 'WARNING: not defined value:%s' % d.Name
+      if d.Name not in list(iValues.keys()):
+        print('WARNING: not defined value:%s' % d.Name)
         continue
         #return 'ERROR: not defined value:%s' % d.Name
       
@@ -814,7 +814,7 @@ class DDTECU():
       sb    = sdi.FirstByte - 1 
       bits  = d.BitsCount
       sbit  = sdi.BitOffset
-      bytes = (bits+sbit-1)/8 + 1
+      bytes = (bits+sbit-1) // 8 + 1
       if littleEndian:
         lshift = sbit
       else:
@@ -865,9 +865,9 @@ class DDTECU():
 
     res = 'ERROR'
     rcmd = ''
-    for c in self.requests.keys():
+    for c in list(self.requests.keys()):
       if c == first_cmd: continue
-      if d in self.requests[c].ReceivedDI.keys():
+      if d in list(self.requests[c].ReceivedDI.keys()):
         rcmd = c
         break
 
@@ -894,7 +894,7 @@ class DDTECU():
 
     res = 'ERROR'
 
-    if d in self.req4data.keys ():
+    if d in list(self.req4data.keys ()):
       rcmd = self.req4data[d]
     else:
       return res
@@ -923,7 +923,7 @@ class DDTECU():
     
     sentValues = {}
     #for r in self.requests.values ():
-    for r in sorted( self.requests.values(), key = lambda x: x.SentBytes):
+    for r in sorted( list(self.requests.values()), key = lambda x: x.SentBytes):
       if not (r.SentBytes[0:2].upper () == '3B'
            or r.SentBytes[0:2].upper () == '2E') \
               or len (r.SentDI) == 0:
@@ -938,20 +938,20 @@ class DDTECU():
       
       # update all variables from SentDI
       sentValues.clear ()
-      for di in sorted(r.SentDI.values(), key = lambda x: x.FirstByte*8+x.BitOffset):
+      for di in sorted(list(r.SentDI.values()), key = lambda x: x.FirstByte*8+x.BitOffset):
         d = di.Name
         
         if indump:
-            if d in self.req4data.keys ():
+            if d in list(self.req4data.keys ()):
                 first_cmd = self.req4data[d]
                 i_r_cmd = self.requests[self.req4data[d]].SentBytes
-                if i_r_cmd not in self.elm.ecudump.keys() or \
-                        (i_r_cmd in self.elm.ecudump.keys() and self.elm.ecudump[i_r_cmd]==''):
+                if i_r_cmd not in list(self.elm.ecudump.keys()) or \
+                        (i_r_cmd in list(self.elm.ecudump.keys()) and self.elm.ecudump[i_r_cmd]==''):
                   #try to find second
                   second_is = False
-                  for c in self.requests.keys():
+                  for c in list(self.requests.keys()):
                     if c == first_cmd: continue
-                    if d in self.requests[c].ReceivedDI.keys():
+                    if d in list(self.requests[c].ReceivedDI.keys()):
                       #self.req4data[d] = c  # may be removed
                       second_is = True
                       break
@@ -974,13 +974,13 @@ class DDTECU():
       if len (sentValues) != len (r.SentDI):
         # check that there is two params and the first argument is a list
         if len (r.SentDI) == 2 and r.SentBytes[0:2].upper () == '3B':
-          SDIs = sorted(r.SentDI.values(), key=operator.attrgetter("FirstByte","BitOffset"))
+          SDIs = sorted(list(r.SentDI.values()), key=operator.attrgetter("FirstByte","BitOffset"))
           if len(self.datas[SDIs[0].Name].List)>0:
-            for list_el_key in self.datas[SDIs[0].Name].List.keys():
+            for list_el_key in list(self.datas[SDIs[0].Name].List.keys()):
               list_el_val = self.datas[SDIs[0].Name].List[list_el_key]
               found = False
               fdk = ""
-              for datas_keys in self.datas.keys():
+              for datas_keys in list(self.datas.keys()):
                 if datas_keys in list_el_val:
                   if len(datas_keys)>len(fdk):
                     fdk = datas_keys
@@ -988,10 +988,10 @@ class DDTECU():
               if found:
                 #debug
                 #print '>>>>>>>>', fdk, '(', hex(list_el_key), ') =',self.getValueForConfig( fdk )
-                if SDIs[0].Name not in sentValues.keys():
+                if SDIs[0].Name not in list(sentValues.keys()):
                   sentValues[SDIs[0].Name] = tk.StringVar ()
                 sentValues[SDIs[0].Name].set(hex(list_el_key))
-                if SDIs[1].Name not in sentValues.keys():
+                if SDIs[1].Name not in list(sentValues.keys()):
                   sentValues[SDIs[1].Name] = tk.StringVar ()
                 sentValues[SDIs[1].Name].set(self.getValueForConfig( fdk ))
                 conf_v[SDIs[1].Name] = self.getValueForConfig( fdk )
@@ -1025,7 +1025,7 @@ class DDTECU():
 
   def bukva( self, bt, l, sign=False):
     S1 = chr ((bt - l) % 26 + ord ('A'))
-    ex = int (bt - l) / 26
+    ex = int (bt - l) // 26
     if ex:
       S2 = chr ((ex - 1) % 26 + ord ('A'))
       S1 = S2 + S1
@@ -1036,11 +1036,11 @@ class DDTECU():
   def get_ddt_pid( self, l_Scaled, l_BitsCount, l_Endian, l_FirstByte, l_BitOffset, l_signed, l_Step, l_Offset, l_DivideBy, l_SentBytes ):
     #print l_Scaled, l_BitsCount, l_Endian, l_FirstByte, l_BitOffset
   
-    l = len (l_SentBytes) / 2 + 1
+    l = len (l_SentBytes) // 2 + 1
     sb = int (l_FirstByte)
     bits = int (l_BitsCount)
     sbit = int (l_BitOffset)
-    bytes = (bits + sbit - 1) / 8 + 1
+    bytes = (bits + sbit - 1) // 8 + 1
     rshift = ((bytes + 1) * 8 - (bits + sbit)) % 8
     mask = str (2 ** bits - 1)
     sign = l_signed
@@ -1127,12 +1127,12 @@ def minDist(a, b):
 
 def ecuSearch(vehTypeCode, Address, DiagVersion, Supplier, Soft, Version, el, interactive = True):
 
-  if Address not in el.keys():
+  if Address not in list(el.keys()):
     return []
 
   ela = el[Address]
   if interactive:
-    print Address, '#', pyren_encode(ela['FuncName'])
+    print(Address, '#', pyren_encode(ela['FuncName']))
 
   t = ela['targets']
   cand = {}
@@ -1140,7 +1140,7 @@ def ecuSearch(vehTypeCode, Address, DiagVersion, Supplier, Soft, Version, el, in
   kOther = ''
   minOther = 0xFFFFFFFF
 
-  for k in t.keys():
+  for k in list(t.keys()):
     for ai in t[k]['AutoIdents']:
       dist = 0
       dist = dist + minDist(DiagVersion, ai['DiagVersion']) * 1000  # weight
@@ -1149,7 +1149,7 @@ def ecuSearch(vehTypeCode, Address, DiagVersion, Supplier, Soft, Version, el, in
       dist = dist + minDist(Version, ai['Version']) * 1  # weight
 
       if vehTypeCode in t[k]['Projects'] or dist == 0:
-        if k not in cand.keys(): cand[k] = 0xFFFFFFFF
+        if k not in list(cand.keys()): cand[k] = 0xFFFFFFFF
         if dist < cand[k]: cand[k] = dist
         if dist < min: min = dist
       else:
@@ -1158,15 +1158,15 @@ def ecuSearch(vehTypeCode, Address, DiagVersion, Supplier, Soft, Version, el, in
           kOther = k
 
   if interactive:
-    print '#' * 40
-    for k in cand.keys():
-      print "%7s - %s" % (cand[k], k)
+    print('#' * 40)
+    for k in list(cand.keys()):
+      print("%7s - %s" % (cand[k], k))
       if cand[k] > min:
         del cand[k]
-    print '#' * 40
+    print('#' * 40)
 
   if len(cand) == 0 and kOther != '':
     cand[kOther] = minOther
 
-  return cand.keys()
+  return list(cand.keys())
 

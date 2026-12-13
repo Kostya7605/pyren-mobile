@@ -44,7 +44,7 @@ def find_DBs():
 
     if mod_globals.os == 'android':
         if not clip_found:
-            print "ERROR: CLIP DB not found"
+            print("ERROR: CLIP DB not found")
             exit()
         else:
             return
@@ -68,9 +68,9 @@ def find_DBs():
                 break
 
     if clip_found:
-        print 'CLIP DB :',mod_globals.cliproot
+        print('CLIP DB :',mod_globals.cliproot)
     if ddt_found:
-        print 'DDT  DB :',mod_globals.ddtroot
+        print('DDT  DB :',mod_globals.ddtroot)
         if mod_globals.os != 'android':
             mod_globals.opt_ddt = True
 
@@ -105,7 +105,7 @@ def find_DBs():
                         os.remove(full_path)
 
     if not clip_found and not ddt_found:
-        print "ERROR: Neither CLIP nor DDT DB not found"
+        print("ERROR: Neither CLIP nor DDT DB not found")
         exit()
     else:
         return
@@ -125,7 +125,7 @@ def get_file_list_from_clip( pattern ):
         fl =  glob.glob(os.path.join(mod_globals.cliproot, pattern))
     else:
         if '*' in pattern:
-            pattern = pattern.replace('*', '\d{3}')
+            pattern = pattern.replace('*', r'\d{3}')
         file_list = mod_globals.clip_arc.namelist()
         regex = re.compile(pattern)
         fl = list(filter(regex.search, file_list))
@@ -172,7 +172,7 @@ def file_in_clip( pattern ):
 
 def extract_from_clip_to_cache( filename ):
     if mod_globals.clip_arc == '':
-        print "Error in extract_from_clip_to_cache"
+        print("Error in extract_from_clip_to_cache")
     else:
         source = mod_globals.clip_arc.open(filename)
         target = open(os.path.join(mod_globals.cache_dir, os.path.basename(filename)), "wb")
@@ -195,9 +195,9 @@ def file_in_ddt( pattern ):
     else:
         file_list = mod_globals.ddt_arc.namelist()
         if '(' in pattern:
-            pattern = pattern.replace('(','\(')
+            pattern = pattern.replace('(', r'\(')
         if ')' in pattern:
-            pattern = pattern.replace(')', '\)')
+            pattern = pattern.replace(')', r'\)')
         regex = re.compile(pattern)
         li = list(filter(regex.search, file_list))
     return len(li)

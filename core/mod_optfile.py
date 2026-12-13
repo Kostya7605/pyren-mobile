@@ -7,7 +7,7 @@ import mod_globals
 import mod_db_manager
 
 try:
-    import cPickle as pickle
+    import pickle as pickle
 except:
     import pickle
 
@@ -26,12 +26,12 @@ class optfile:
     # check in cache folder
     cachename = mod_globals.cache_dir+os.path.basename(filename)[:-4]+'.p'
     if os.path.isfile(cachename):
-      self.dict = pickle.load( open( cachename, "rb" ) )
+      self.dict = pickle.load(open( cachename, "rb" ), encoding='latin1')
       return
 
     if mod_globals.clip_arc!='' and mod_db_manager.file_in_clip(filename[:-4]+'.p'):
       mod_db_manager.extract_from_clip_to_cache(filename[:-4]+'.p')
-      self.dict = pickle.load( open( cachename, "rb" ) )
+      self.dict = pickle.load(open( cachename, "rb" ), encoding='latin1')
       return
 
     lf = mod_db_manager.get_file_from_clip( filename )
@@ -54,7 +54,7 @@ class optfile:
       if self.obf: x = x ^ (i & 0xFFFF) ^ 0x5555
       j += 2
       i += 2
-      st += unichr(x)
+      st += chr(x)
 
     return st
 
@@ -93,8 +93,8 @@ class optfile:
     while i<tb:
     
       if progress and (i&0xff==0):
-        pr = (i+2-keyoff)*100/(tb-keyoff)
-        print '\r['+'X'*(pr/2)+' '*(50-pr/2)+'] '+str(int(pr))+'%',
+        pr = (i+2-keyoff)*100 // (tb-keyoff)
+        print('\r['+'X'*(pr//2)+' '*(50-pr//2)+'] '+str(int(pr))+'%', end=' ')
         sys.stdout.flush()
           
       lf.seek(i)
@@ -109,26 +109,26 @@ class optfile:
       line = self.get_string(lf,strl)
       line = line.strip()
       line = line.strip('\n')
-      line = line.replace(u'\xab','\"')
-      line = line.replace(u'\xbb','\"')
+      line = line.replace('\xab','\"')
+      line = line.replace('\xbb','\"')
 
       self.dict[key] = line 
       i=i+12+keyl*2
     
     if progress:
-      print '\r['+'X'*50+'] 100%',
+      print('\r['+'X'*50+'] 100%', end=' ')
 
 if __name__ == "__main__":
 
   os.chdir(os.path.dirname(os.path.realpath(sys.argv[0])))
   
   if len(sys.argv)==1:
-    print "Usage: mod_optfile.py <filename> [key]"
-    print "       mod_optfile.py ALLSG"
-    print "       mod_optfile.py HEX <infile> <outfile>"
-    print "Example:"
-    print "   mod_optfile.py ../Location/DiagOnCan_RU.bqm"
-    print "   mod_optfile.py ../EcuRenault/Sessions/SG0110016.XML P001"
+    print("Usage: mod_optfile.py <filename> [key]")
+    print("       mod_optfile.py ALLSG")
+    print("       mod_optfile.py HEX <infile> <outfile>")
+    print("Example:")
+    print("   mod_optfile.py ../Location/DiagOnCan_RU.bqm")
+    print("   mod_optfile.py ../EcuRenault/Sessions/SG0110016.XML P001")
     sys.exit(0)
 
   if sys.argv[1]=='ALLSG':
@@ -138,11 +138,11 @@ if __name__ == "__main__":
           sgFileName = '../EcuRenault/Sessions/S'+file[1:]
           ugFileName = '../EcuRenault/Sessions/U'+file[1:]
           if os.path.isfile(ugFileName): continue
-          print sgFileName
+          print(sgFileName)
           try:
             of = optfile(sgFileName,False,False)
           except:
-            print 'bad file'
+            print('bad file')
             continue
           rf = '<?xml version="1.0" ?><DiagOnCan>'
           for k in sorted(of.dict.keys()):
@@ -150,7 +150,7 @@ if __name__ == "__main__":
               rf = rf + of.dict[k]
           rf = rf + '</DiagOnCan>'
           rf = parseString(rf).toprettyxml(indent='  ')
-          print ugFileName
+          print(ugFileName)
           f = open(ugFileName,'wt')
           f.write( rf )
           f.close()
@@ -175,31 +175,31 @@ if __name__ == "__main__":
 
   if len(sys.argv)==2:
     for k in sorted(of.dict.keys()):
-      print '#'*60
-      print 'Key:',k
-      print '-'*60
+      print('#'*60)
+      print('Key:',k)
+      print('-'*60)
       if of.dict[k][:1]=='<' and of.dict[k][-1:]=='>':
-        print parseString(of.dict[k]).toprettyxml(indent='  ')     
+        print(parseString(of.dict[k]).toprettyxml(indent='  '))     
       else:
-        print of.dict[k]
+        print(of.dict[k])
    
   if len(sys.argv)==3:
     k = sys.argv[2]
-    if k in of.dict.keys():
+    if k in list(of.dict.keys()):
       if of.dict[k][:1]=='<' and of.dict[k][-1:]=='>':
-        print parseString(of.dict[k]).toprettyxml(indent='  ')     
+        print(parseString(of.dict[k]).toprettyxml(indent='  '))     
       else:
-       print of.dict[k]
+       print(of.dict[k])
     else:
       for i in sorted(of.dict.keys()):
         if k in i:
-          print '#'*60
-          print 'Key:',i
-          print '-'*60
+          print('#'*60)
+          print('Key:',i)
+          print('-'*60)
           if of.dict[i][:1]=='<' and of.dict[i][-1:]=='>':
-            print parseString(of.dict[i]).toprettyxml(indent='  ')    
+            print(parseString(of.dict[i]).toprettyxml(indent='  '))    
           else:
-            print of.dict[i]
+            print(of.dict[i])
       
   
    

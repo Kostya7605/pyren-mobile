@@ -36,7 +36,7 @@ class decu_data:
   def __str__(self):
     
     li = ''
-    for k in self.List.keys():
+    for k in list(self.List.keys()):
       li = li + '\n'+'%4s:%s'%(k,self.List[k])
 
     out = '''
@@ -93,13 +93,13 @@ class decu_data:
       self.Bytes = True
       
       self.BytesCount = 1
-      if "count" in by.attrib.keys():
+      if "count" in list(by.attrib.keys()):
         self.BytesCount = int(math.ceil(float(by.attrib["count"])))
       
       self.BitsCount = self.BytesCount * 8
 
       self.BytesASCII = False
-      if "ascii" in by.attrib.keys():
+      if "ascii" in list(by.attrib.keys()):
         self.BytesASCII = True
     
     Bits = dt.findall("ns0:Bits", ns)
@@ -109,13 +109,13 @@ class decu_data:
       self.Bits = True
       
       self.BitsCount = 8
-      if "count" in bi.attrib.keys():
+      if "count" in list(bi.attrib.keys()):
         self.BitsCount = int(bi.attrib["count"])
 
       self.BytesCount = int(math.ceil(self.BitsCount / 8.0))
 
       self.signed = False
-      if "signed" in bi.attrib.keys():
+      if "signed" in list(bi.attrib.keys()):
         self.signed = True
     
       self.Binary = False
@@ -127,11 +127,11 @@ class decu_data:
       if len(Items):
         for i in Items:
           Value = 0
-          if "Value" in i.attrib.keys():
+          if "Value" in list(i.attrib.keys()):
             Value = int(i.attrib["Value"])
           
           Text  = ""
-          if "Text" in i.attrib.keys():
+          if "Text" in list(i.attrib.keys()):
             Text = i.attrib["Text"]
           if ';' in Text: Text = Text.split(';')[0].strip()
           self.List[Value] = Text
@@ -144,23 +144,23 @@ class decu_data:
         self.Scaled = True
         
         self.Step = 1.0
-        if "Step" in sc.attrib.keys():
+        if "Step" in list(sc.attrib.keys()):
           self.Step = float(sc.attrib["Step"])
         
         self.Offset = 0.0
-        if "Offset" in sc.attrib.keys() and sc.attrib["Offset"]!='':
+        if "Offset" in list(sc.attrib.keys()) and sc.attrib["Offset"]!='':
           self.Offset = float (sc.attrib["Offset"])
 
         self.DivideBy = 1.0
-        if "DivideBy" in sc.attrib.keys():
+        if "DivideBy" in list(sc.attrib.keys()):
           self.DivideBy = float (sc.attrib["DivideBy"])
 
         self.Format = ""
-        if "Format" in sc.attrib.keys():
+        if "Format" in list(sc.attrib.keys()):
           self.Format = sc.attrib["Format"]
 
         self.Unit = ""
-        if "Unit" in sc.attrib.keys():
+        if "Unit" in list(sc.attrib.keys()):
           self.Unit = sc.attrib["Unit"]
 
 class decu_datas:

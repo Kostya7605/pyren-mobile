@@ -15,7 +15,7 @@ def get_mnemonicDTC( m, resp ):
   bytes = 1
   bits  = int(m.bitsLength)
   if bits>7:
-    bytes = bits/8
+    bytes = bits // 8
   
   hexval = "00"
   sb = int(m.startByte)-1
@@ -36,11 +36,11 @@ def get_mnemonicDTC( m, resp ):
 def get_mnemonic( m, se, elm, raw = False ):
 
   if not m.serviceID and mod_globals.ext_cur_DTC != "000000":
-    for sid in se.keys():
+    for sid in list(se.keys()):
       startReq = se[sid].startReq
       if startReq.startswith("12") and startReq.endswith(mod_globals.ext_cur_DTC[:4]):
-        m.startByte = se[sid].responces[se[sid].responces.keys()[0]].mnemolocations[m.name].startByte
-        m.startBit = se[sid].responces[se[sid].responces.keys()[0]].mnemolocations[m.name].startBit
+        m.startByte = se[sid].responces[list(se[sid].responces.keys())[0]].mnemolocations[m.name].startByte
+        m.startBit = se[sid].responces[list(se[sid].responces.keys())[0]].mnemolocations[m.name].startBit
         m.request = se[sid].startReq
         m.positive = se[sid].simpleRsp
         m.delay = '100' #don't know how much it should be
@@ -57,7 +57,7 @@ def get_mnemonic( m, se, elm, raw = False ):
   resp = resp.strip().replace(' ','')
   if not all(c in string.hexdigits for c in resp): resp = ''
   resp = ' '.join(a+b for a,b in zip(resp[::2], resp[1::2]))
-  if len(m.startByte)==0: m.startByte = u'01'
+  if len(m.startByte)==0: m.startByte = '01'
   
   hexval = getHexVal(m, m.startByte, m.startBit, resp, raw)
   return hexval
@@ -80,7 +80,7 @@ def get_SnapShotMnemonic(m, se, elm, dataids):
     return "00"
   
   resp = executeService( snapshotService, elm, [], "", True )
-  if ((mod_globals.opt_demo and not resp) or not resp.startswith(snapshotService.simpleRsp) or len(resp)/2 == 6):
+  if ((mod_globals.opt_demo and not resp) or not resp.startswith(snapshotService.simpleRsp) or len(resp) // 2 == 6):
     return "00"
   resp = resp.strip().replace(' ','')
   if not all(c in string.hexdigits for c in resp): resp = ''
@@ -101,7 +101,7 @@ def get_SnapShotMnemonic(m, se, elm, dataids):
     dataId = resp[posInResp:posInResp + dataIdLength].replace(" ", "")
     posInResp += dataIdLength
     
-    if dataId not in dataids.keys(): #unknown dataId in the snapShot response
+    if dataId not in list(dataids.keys()): #unknown dataId in the snapShot response
       bytePos = 1
       restOfResp = resp[posInResp:]
 
@@ -112,7 +112,7 @@ def get_SnapShotMnemonic(m, se, elm, dataids):
         if len(restOfResp) > posInRestResp + dataIdLength and restOfResp[posInRestResp] == '2':
           numberOfPossibleDataId = numberOfPossibleDataId + 1
           possibleDataId = restOfResp[posInRestResp:posInRestResp + dataIdLength].replace(" ", "")
-          if possibleDataId in dataids.keys():
+          if possibleDataId in list(dataids.keys()):
             posInResp += posInRestResp
             break
           else:
@@ -121,7 +121,7 @@ def get_SnapShotMnemonic(m, se, elm, dataids):
           bytePos += 1
       continue
 
-    didDataLength = int(dataids[dataId].dataBitLength)/8
+    didDataLength = int(dataids[dataId].dataBitLength) // 8
     didData = resp[posInResp: posInResp + didDataLength*byteLength]
     posInResp += didDataLength*byteLength
     didDict[dataId] = didData
@@ -129,15 +129,15 @@ def get_SnapShotMnemonic(m, se, elm, dataids):
   startByte = "1"
   startBit = "0"
   dataId = ""
-  for did in dataids.keys():
-    for mn in dataids[did].mnemolocations.keys():
+  for did in list(dataids.keys()):
+    for mn in list(dataids[did].mnemolocations.keys()):
       if mn == m.name:
         dataId = did
         startByte = dataids[dataId].mnemolocations[m.name].startByte
         startBit = dataids[dataId].mnemolocations[m.name].startBit
   
   if dataId not in didDict:
-    didDict[dataId] = '0' * (int(dataids[dataId].dataBitLength)/8)
+    didDict[dataId] = '0' * (int(dataids[dataId].dataBitLength)//8)
  
   hexval = getHexVal(m, startByte, startBit, didDict[dataId])
   return hexval
@@ -147,7 +147,7 @@ def getHexVal(m, startByte, startBit, resp, raw = False):
   sb     = int(startByte) - 1
   bits   = int(m.bitsLength)
   sbit   = int(startBit)
-  bytes  = (bits+sbit-1)/8+1
+  bytes  = (bits+sbit-1) // 8+1
   rshift = ((bytes+1)*8 - (bits+sbit))%8
 
   #check length of responce
@@ -175,8 +175,8 @@ def getHexVal(m, startByte, startBit, resp, raw = False):
   #add left zero if need
   if len(hexval)%2:
     hexval = '0'+hexval
-  if (len(hexval)/2)%bytes:
-    hexval = '00' * (bytes - len(hexval)/2) + hexval
+  if (len(hexval) // 2)%bytes:
+    hexval = '00' * (bytes - len(hexval)//2) + hexval
 
   #revert byte order if little endian
   if m.littleEndian == '1':
@@ -289,7 +289,7 @@ class ecu_mnemonics:
  
   def __init__(self, mnemonic_list, mdoc, opt, tran ):
     
-    for k in opt.keys():
+    for k in list(opt.keys()):
       if "Mnemonic" in k:
         xmlstr = opt[k]
         odom = xml.dom.minidom.parseString( xmlstr.encode( "utf-8" ) )

@@ -51,10 +51,10 @@ def prepareECU():
   if len(mod_globals.opt_log)==0:
     mod_globals.opt_log = 'commander_log.txt'
   
-  print 'Opening ELM'
+  print('Opening ELM')
   elm = ELM( mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )
 
-  print 'Loading ECUs list'
+  print('Loading ECUs list')
   se  = ScanEcus(elm)                    #Prepare list of all ecus
 
   if not os.path.isfile("savedEcus.p") or mod_globals.opt_scan: 
@@ -64,24 +64,24 @@ def prepareECU():
   # Do this check every time
   se.scanAllEcus()                         #First scan of all ecus
   
-  print "Loading language "
+  print("Loading language ")
   sys.stdout.flush()
                                          #loading language data
   lang = optfile("Location/DiagOnCAN_"+mod_globals.opt_lang+".bqm",True)
   mod_globals.language_dict = lang.dict
-  print "Done"
+  print("Done")
   
   #clearScreen()
 
   choosen_ecu = se.chooseECU( mod_globals.opt_ecuid )     #choose ECU among detected
   if choosen_ecu==-1:
-    print "#\n"*3,"#   Unknown ECU defined!!!\n","#\n"*3
+    print("#\n"*3,"#   Unknown ECU defined!!!\n","#\n"*3)
     exit(1)
   
   ecucashfile = "./cache/"+choosen_ecu['ModelId']+'_'+mod_globals.opt_lang+".p"
   
   if os.path.isfile(ecucashfile):                         #if cache exists
-    ecu = pickle.load( open( ecucashfile, "rb" ) )        #load it
+    ecu = pickle.load(open( ecucashfile, "rb" ), encoding='latin1')        #load it
   else:                                                   #else
     ecu = ECU(choosen_ecu, lang.dict )                    #load original data for chosen ECU
     pickle.dump( ecu, open( ecucashfile, "wb" ) )         #and save data to cache for next time
@@ -100,8 +100,8 @@ def main():
   
   # Example of using raw commands 
   
-  print elm.request( req = '2180', positive = '61', cache = False )
-  print elm.request( req = '2181', positive = '61', cache = False )
+  print(elm.request( req = '2180', positive = '61', cache = False ))
+  print(elm.request( req = '2181', positive = '61', cache = False ))
 
   #print elm.request( req = '3B815646314C4D314230483131313131313131518C', positive = '7B', cache = False )
   
@@ -116,11 +116,11 @@ def main():
     # get all values before showing them for avoid screen flickering
     
     clearScreen()
-    print
-    print "E019 ", value1
-    print "RP141", value2
-    print "PR091", value3
-    print "ID008", value4
+    print()
+    print("E019 ", value1)
+    print("RP141", value2)
+    print("PR091", value3)
+    print("ID008", value4)
     time.sleep( 0.3 ) # 300 milliseconds
   
   #ecu.run_cmd('CF125', 'B0')

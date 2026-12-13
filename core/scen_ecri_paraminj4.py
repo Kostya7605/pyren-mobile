@@ -46,11 +46,11 @@ def run( elm, ecu, command, data ):
   ScmParam = OrderedDict()
 
   def get_message( msg, encode = True ):
-    if msg in ScmParam.keys():
+    if msg in list(ScmParam.keys()):
       value = ScmParam[msg]
     else:
       value = msg
-    if value.isdigit() and value in mod_globals.language_dict.keys():
+    if value.isdigit() and value in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[value])
       else:
@@ -58,7 +58,7 @@ def run( elm, ecu, command, data ):
     return value
 
   def get_message_by_id( id, encode = True ):
-    if id.isdigit() and id in mod_globals.language_dict.keys():
+    if id.isdigit() and id in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[id])
       else:
@@ -109,7 +109,7 @@ def run( elm, ecu, command, data ):
 
   def getIdsDump():
     idsDump = OrderedDict()
-    for name, value in ScmSet['CommandIdentifications'].iteritems():
+    for name, value in ScmSet['CommandIdentifications'].items():
       idValue = ecu.get_id(ScmSet['Identifications'][value], True)
       if isHex(idValue):
         idsDump[ScmSet['Commands'][name]] = idValue
@@ -123,7 +123,7 @@ def run( elm, ecu, command, data ):
     
     if not idsDump: return
 
-    for cmd, value in idsDump.iteritems():
+    for cmd, value in idsDump.items():
       el = et.Element("ScmParam", name=cmd, value=value)
       el.tail = "\n    "
       fileRoot.insert(1,el)
@@ -139,9 +139,9 @@ def run( elm, ecu, command, data ):
     try:
       dumpData = open(mod_globals.dumps_dir + ScmParam['FileName'], 'r')
     except:
-      print get_message_by_id('2194')
-      print
-      raw_input('Press ENTER to exit')
+      print(get_message_by_id('2194'))
+      print()
+      input('Press ENTER to exit')
       return
     
     dumpDOMTree = xml.dom.minidom.parse(dumpData)
@@ -154,32 +154,32 @@ def run( elm, ecu, command, data ):
 
       dumpScmParam[name] = value
 
-    print '*'*80
-    print get_message_by_id('19802')
-    print '*'*80
-    print
+    print('*'*80)
+    print(get_message_by_id('19802'))
+    print('*'*80)
+    print()
 
-    ch = raw_input(confirm + ' <YES/NO>: ')
+    ch = input(confirm + ' <YES/NO>: ')
     while (ch.upper()!='YES') and (ch.upper()!='NO'):
-      ch = raw_input(confirm + ' <YES/NO>: ')
+      ch = input(confirm + ' <YES/NO>: ')
     if ch.upper()!='YES':
         return
 
     clearScreen()
       
     responses = ''
-    for name, value in dumpScmParam.iteritems():
+    for name, value in dumpScmParam.items():
       responses += ecu.run_cmd(name, value)
 
-    print '*'*80
-    print
+    print('*'*80)
+    print()
     if "NR" in responses:
-      print failMessage
+      print(failMessage)
     else:
-      print successMessage
+      print(successMessage)
 
-    print
-    raw_input('Press ENTER to exit')
+    print()
+    input('Press ENTER to exit')
 
   def resetValues():
     info = get_message('Informations')
@@ -188,24 +188,24 @@ def run( elm, ecu, command, data ):
 
     clearScreen()
 
-    print title
-    print '*'*80
-    print subtitle
-    print '*'*80
-    print info
-    print
-    print infoContent
-    print '*'*80
-    print
-    ch = raw_input(confirm + ' <YES/NO>: ')
+    print(title)
+    print('*'*80)
+    print(subtitle)
+    print('*'*80)
+    print(info)
+    print()
+    print(infoContent)
+    print('*'*80)
+    print()
+    ch = input(confirm + ' <YES/NO>: ')
     while (ch.upper()!='YES') and (ch.upper()!='NO'):
-      ch = raw_input(confirm + ' <YES/NO>: ')
+      ch = input(confirm + ' <YES/NO>: ')
     if ch.upper()!='YES':
         return
     
     clearScreen()
 
-    print inProgressMessage
+    print(inProgressMessage)
     if not mod_globals.opt_demo:
       makeDump()
 
@@ -213,7 +213,7 @@ def run( elm, ecu, command, data ):
 
     clearScreen()
 
-    for name, value in ScmSet['CommandParameters'].iteritems():
+    for name, value in ScmSet['CommandParameters'].items():
       if isHex(value):
         responses += ecu.run_cmd(ScmSet['Commands'][name],value)
       else:
@@ -249,28 +249,28 @@ def run( elm, ecu, command, data ):
           if isHex(idValue):
             responses += ecu.run_cmd(ScmSet['Commands'][name],idValue)
 
-    print '*'*80
-    print
+    print('*'*80)
+    print()
     if "NR" in responses:
-      print failMessage
+      print(failMessage)
     else:
-      print successMessage
+      print(successMessage)
 
-    print
-    raw_input('Press ENTER to exit')
+    print()
+    input('Press ENTER to exit')
   
   title = get_message('Title')
   subtitle = get_message('Subtitle')
   
-  print title
-  print '*'*80
-  print subtitle
-  print '*'*80
-  print
+  print(title)
+  print('*'*80)
+  print(subtitle)
+  print('*'*80)
+  print()
   
-  choice = Choice(buttons.values(), "Choose :")
+  choice = Choice(list(buttons.values()), "Choose :")
 
-  for key, value in buttons.iteritems():
+  for key, value in buttons.items():
     if choice[0] =='<exit>': return
     if value == choice[0]:
       if key == 'loadDump':

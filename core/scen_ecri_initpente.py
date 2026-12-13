@@ -23,16 +23,16 @@ def run( elm, ecu, command, data ):
 	ScmParam = {}
 
 	def get_message( msg ):
-		if msg in ScmParam.keys():
+		if msg in list(ScmParam.keys()):
 			value = ScmParam[msg]
 		else:
 			value = msg
-		if value.isdigit() and value in mod_globals.language_dict.keys():
+		if value.isdigit() and value in list(mod_globals.language_dict.keys()):
 			value = pyren_encode( mod_globals.language_dict[value] )
 		return value
 
 	def get_message_by_id( id ):
-		if id.isdigit() and id in mod_globals.language_dict.keys():
+		if id.isdigit() and id in list(mod_globals.language_dict.keys()):
 			value = pyren_encode( mod_globals.language_dict[id] )
 		return value
 
@@ -57,32 +57,32 @@ def run( elm, ecu, command, data ):
 	value2, datastr2 = ecu.get_pr(ScmParam['ParametreInclinaison'])
 
 	clearScreen()
-	print pyren_encode(header)
-	print mainText
-	print '*'*80
-	print
-	print important
-	print
+	print(pyren_encode(header))
+	print(mainText)
+	print('*'*80)
+	print()
+	print(important)
+	print()
 
-	ch = raw_input('Do you want to continue? <yes/no> ')
+	ch = input('Do you want to continue? <yes/no> ')
 	while (ch.upper() != 'YES') and (ch.upper()!= 'NO'):
-		ch = raw_input('Do you want to continue? <yes/no> ')
+		ch = input('Do you want to continue? <yes/no> ')
 	if ch.upper() != 'YES':
 		return
 	
 	clearScreen()
 	cmd = ecu.get_ref_cmd(get_message('Commande1'))
 	resVal = ScmParam['ParametreCommande1']
-	print '*'*80
+	print('*'*80)
 	responce = ecu.run_cmd(ScmParam['Commande1'], resVal)
-	print '*'*80
+	print('*'*80)
 	if 'NR' in responce:
-		print get_message('TexteProcedureInterompue')
+		print(get_message('TexteProcedureInterompue'))
 	else:
-		print get_message('TexteInitialisationEffectuee')
-	print
-	print tilt, pyren_encode(':'), value2, degreeSymbol
-	print
+		print(get_message('TexteInitialisationEffectuee'))
+	print()
+	print(tilt, pyren_encode(':'), value2, degreeSymbol)
+	print()
 
-	ch = raw_input('Press ENTER to exit')
+	ch = input('Press ENTER to exit')
 	return

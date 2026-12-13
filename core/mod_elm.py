@@ -26,9 +26,12 @@ except:
     except:
         pass
 
-if mod_globals.os != 'android':
+try:
     import serial  # sudo easy_install pyserial
     from serial.tools import list_ports
+except ImportError:  # mobile builds: no serial ports, only sockets/bridge
+    serial = None
+    list_ports = None
 
 # List of commands which may require to open another Developer session (option --dev)
 DevList = ['27', '28', '2E', '30', '31', '32', '34', '35', '36', '37', '3B', '3D']
@@ -169,8 +172,8 @@ class Port:
                 self.hdr.settimeout(10)
                 self.hdr.connect ((self.macaddr, self.channel))
                 self.hdr.setblocking (True)
-            except Exception, e:
-                print " \n\nERROR: Can not connect to Bluetooth ELM\n\n", e
+            except Exception as e:
+                print(" \n\nERROR: Can not connect to Bluetooth ELM\n\n", e)
                 mod_globals.opt_demo = True
                 sys.exit()
         elif re.match (r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}:\d{1,5}$", portName):
@@ -184,7 +187,7 @@ class Port:
                 self.hdr.connect ((self.ipaddr, self.tcpprt))
                 self.hdr.setblocking (True)
             except:
-                print " \n\nERROR: Can not connect to WiFi ELM\n\n"
+                print(" \n\nERROR: Can not connect to WiFi ELM\n\n")
                 mod_globals.opt_demo = True
                 sys.exit()
         elif mod_globals.os == 'android' and portName == 'bt':
@@ -205,13 +208,13 @@ class Port:
             try:
                 self.hdr = serial.Serial (self.portName, baudrate=speed, timeout=portTimeout)
             except:  # serial.SerialException:
-                print "ELM not connected or wrong COM port defined."
+                print("ELM not connected or wrong COM port defined.")
                 iterator = sorted (list (list_ports.comports ()))
-                print ""
-                print "Available COM ports:"
+                print("")
+                print("Available COM ports:")
                 for port, desc, hwid in iterator:
-                    print "%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode ("windows-1251"), hwid)
-                print ""
+                    print("%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode ("windows-1251"), hwid))
+                print("")
                 mod_globals.opt_demo = True
                 exit (2)
             # print self.hdr.BAUDRATES
@@ -304,15 +307,22 @@ class Port:
                         byte = self.hdr.read(inInputBuffer)
                     else:
                         byte = self.hdr.read(1)
+            if isinstance(byte, bytes):
+                byte = byte.decode('latin-1')
+            elif byte is None:
+                byte = ''
         except:
-            print '*' * 40
-            print '*       Connection to ELM was lost'
+            print('*' * 40)
+            print('*       Connection to ELM was lost')
             mod_globals.opt_demo = True
 
         return byte
     
     def write(self, data):
-        
+
+        if self.portType in (0, 1) and isinstance(data, str):
+            data = data.encode('latin-1')
+
         # dummy sync
         self.rwLock = True
         i = 0
@@ -334,8 +344,8 @@ class Port:
             else:
                 return self.hdr.write (data)
         except:
-            print '*' * 40
-            print '*       Connection to ELM was lost'
+            print('*' * 40)
+            print('*       Connection to ELM was lost')
             mod_globals.opt_demo = True
     
     def expect(self, pattern, time_out=1):
@@ -372,7 +382,7 @@ class Port:
         self.hdr.timeout = 2
         
         for s in [38400, 115200, 230400, 500000, 1000000, 2000000]:
-            print "\r\t\t\t\t\rChecking port speed:", s,
+            print("\r\t\t\t\t\rChecking port speed:", s, end=' ')
             sys.stdout.flush ()
             
             self.hdr.baudrate = s
@@ -391,12 +401,12 @@ class Port:
                 tc = time.time ()
                 if '>' in self.buff:
                     mod_globals.opt_speed = s
-                    print "\nStart COM speed: ", s
+                    print("\nStart COM speed: ", s)
                     self.hdr.timeout = self.portTimeout
                     return
                 if (tc - tb) > 1:
                     break
-        print "\nELM not responding"
+        print("\nELM not responding")
         sys.exit ()
     
     def soft_boudrate(self, boudrate):
@@ -405,7 +415,7 @@ class Port:
             return
         
         if self.portType == 1:  # wifi is not supported
-            print "ERROR - wifi/bluetooth do not support changing boud rate"
+            print("ERROR - wifi/bluetooth do not support changing boud rate")
             return
         
         # stop any read/write
@@ -414,7 +424,7 @@ class Port:
         #if self.ka_timer:
         #    self.ka_timer.cancel ()
         
-        print "Changing baud rate to:", boudrate,
+        print("Changing baud rate to:", boudrate, end=' ')
         
         if mod_globals.opt_obdlink:
             self.write("ST SBR " + str(boudrate) + "\r")
@@ -446,7 +456,7 @@ class Port:
             if 'OK' in self.buff:
                 break
             if (tc - tb) > 1:
-                print "ERROR - command not supported"
+                print("ERROR - command not supported")
                 return
         
         self.hdr.timeout = 1
@@ -468,7 +478,7 @@ class Port:
             if 'ELM' or 'STN' in self.buff:
                 break
             if (tc - tb) > 1:
-                print "ERROR - rate not supported. Let's go back."
+                print("ERROR - rate not supported. Let's go back.")
                 self.hdr.timeout = self.portTimeout
                 self.hdr.baudrate = mod_globals.opt_speed
                 self.rwLock = False
@@ -495,7 +505,7 @@ class Port:
                 mod_globals.opt_rate = mod_globals.opt_speed
                 break
             if (tc - tb) > 1:
-                print "ERROR - something went wrong. Let's back."
+                print("ERROR - something went wrong. Let's back.")
                 self.hdr.timeout = self.portTimeout
                 self.hdr.baudrate = mod_globals.opt_speed
                 self.rwLock = False
@@ -503,7 +513,7 @@ class Port:
                 #self.elm_at_KeepAlive ()
                 return
         
-        print "OK"
+        print("OK")
         self.rwLock = False
         # disable at_keepalive
         #self.elm_at_KeepAlive ()
@@ -608,12 +618,12 @@ class ELM:
             firmware_version = elm_rsp.split(" ")[-1]
             try:
                 firmware_version = firmware_version.split(".")
-                version_number = int(''.join([re.sub('\D', '', version) for version in firmware_version]))
+                version_number = int(''.join([re.sub(r'\D', '', version) for version in firmware_version]))
                 stpx_introduced_in_version_number = 420 #STN1110 got STPX last in version v4.2.0
                 if version_number >= stpx_introduced_in_version_number:
                     mod_globals.opt_obdlink = True
             except:
-                raw_input("\nCannot determine OBDLink version.\n" +
+                input("\nCannot determine OBDLink version.\n" +
                 "OBDLink performance may be decreased.\n" + 
                 "Press any key to continue...\n")
 
@@ -631,8 +641,8 @@ class ELM:
 
     def __del__(self):
         if not mod_globals.opt_demo:
-            print '*' * 40
-            print '*       RESETTING ELM'
+            print('*' * 40)
+            print('*       RESETTING ELM')
             #if self.port.ka_timer:
             #    self.port.ka_timer.cancel ()
             self.port.write ("atz\r")
@@ -641,24 +651,24 @@ class ELM:
                 self.run_allow_event.clear ()
             # if self.monitorThread:
             #     self.monitorThread.clear ()
-        print '*' * 40
-        print '* '
-        print '*       ERRORS STATISTIC'
-        print '* '
-        print '* error_frame      = ', self.error_frame
-        print '* error_bufferfull = ', self.error_bufferfull
-        print '* error_question   = ', self.error_question
-        print '* error_nodata     = ', self.error_nodata
-        print '* error_timeout    = ', self.error_timeout
-        print '* error_rx         = ', self.error_rx
-        print '* error_can        = ', self.error_can
-        print '*'
-        print '*       RESPONSE TIME (Average)'
-        print '* '
-        print '* response_time    = ', '{0:.3f}'.format(self.response_time)
-        print '* '
-        print '*' * 40
-        print self.lastMessage
+        print('*' * 40)
+        print('* ')
+        print('*       ERRORS STATISTIC')
+        print('* ')
+        print('* error_frame      = ', self.error_frame)
+        print('* error_bufferfull = ', self.error_bufferfull)
+        print('* error_question   = ', self.error_question)
+        print('* error_nodata     = ', self.error_nodata)
+        print('* error_timeout    = ', self.error_timeout)
+        print('* error_rx         = ', self.error_rx)
+        print('* error_can        = ', self.error_can)
+        print('*')
+        print('*       RESPONSE TIME (Average)')
+        print('* ')
+        print('* response_time    = ', '{0:.3f}'.format(self.response_time))
+        print('* ')
+        print('*' * 40)
+        print(self.lastMessage)
     
     def clear_cache(self):
         """ Clear L2 cache before screen update
@@ -675,7 +685,7 @@ class ELM:
 
     def loadDump(self, dumpname):
 
-        print 'Loading dump:', dumpname
+        print('Loading dump:', dumpname)
 
         df = open(dumpname, 'rt')
         lines = df.readlines()
@@ -797,9 +807,9 @@ class ELM:
         if mod_globals.opt_demo or self.monitorCallBack is None: return
         # if len(filter)!=3 or len(mask)!=3: return
         
-        print
-        print "Filter : " + filt
-        print "Mask   : " + mask
+        print()
+        print("Filter : " + filt)
+        print("Mask   : " + mask)
         sys.stdout.flush ()
         
         # stop monitor
@@ -816,7 +826,7 @@ class ELM:
     
     def startMonitor(self, callback, sendAllow=None, c_t=0.1, c_f=10):
         if self.currentprotocol != "can":
-            print "Monitor mode is possible only on CAN bus"
+            print("Monitor mode is possible only on CAN bus")
             return
         self.run_allow_event = threading.Event ()
         self.run_allow_event.set ()
@@ -910,7 +920,7 @@ class ELM:
 
     def nr78_startMonitor(self, callback, sendAllow=None, c_t=0.1, c_f=1):
         if self.currentprotocol != "can":
-            print "Monitor mode is possible only on CAN bus"
+            print("Monitor mode is possible only on CAN bus")
             return
         self.run_allow_event = threading.Event()
         self.run_allow_event.set()
@@ -954,13 +964,13 @@ class ELM:
                     self.rspLen = 1
                     self.fToWait = 0 # becouse we've recieved it
                 else:
-                    print '\n ERROR #1 in waitFramesCallBack'
+                    print('\n ERROR #1 in waitFramesCallBack')
                 self.endWaitingFrames = True
 
             elif l[:1]=='1':  #first frame
                 nBytes = int( l[1:4], 16 )
                 nBytes = nBytes - 6  # becouse we've recieved first frame
-                self.rspLen = nBytes/7 + bool( nBytes%7 )
+                self.rspLen = nBytes // 7 + bool( nBytes%7 )
                 #self.fToWait = min(self.rspLen,MaxBurst)
                 self.endWaitingFrames = True  # stop waiting and send FlowControl
 
@@ -998,16 +1008,16 @@ class ELM:
         return self.waitedFrames
 
     def getFromCache(self, req ):
-        if mod_globals.opt_demo and req in self.ecudump.keys():
+        if mod_globals.opt_demo and req in list(self.ecudump.keys()):
             return self.ecudump[req]
 
-        if req in self.rsp_cache.keys():
+        if req in list(self.rsp_cache.keys()):
             return self.rsp_cache[req]
 
         return ''
 
     def delFromCache(self, req ):
-        if not mod_globals.opt_demo and  req in self.rsp_cache.keys():
+        if not mod_globals.opt_demo and  req in list(self.rsp_cache.keys()):
             del self.rsp_cache[req]
 
     def checkIfCommandUnsupported(self, req, res):
@@ -1017,13 +1027,13 @@ class ELM:
                 if mod_globals.opt_csv_only: # all unsupported commands must be removed immediately in csv_only mode
                     self.notSupportedCommands[req] = res
                 else:
-                    if req in self.tmpNotSupportedCommands.keys():
+                    if req in list(self.tmpNotSupportedCommands.keys()):
                         del self.tmpNotSupportedCommands[req]
                         self.notSupportedCommands[req] = res
                     else:
                         self.tmpNotSupportedCommands[req] = res
         else:
-            if req in self.tmpNotSupportedCommands.keys(): # if previous response was negative and now it is positive
+            if req in list(self.tmpNotSupportedCommands.keys()): # if previous response was negative and now it is positive
                 del self.tmpNotSupportedCommands[req]  # remove it from negative commands queue, because of false negative
 
     def request(self, req, positive='', cache=True, serviceDelay="0"):
@@ -1035,10 +1045,10 @@ class ELM:
         returns response without consistency check
         """
         
-        if mod_globals.opt_demo and req in self.ecudump.keys ():
+        if mod_globals.opt_demo and req in list(self.ecudump.keys ()):
             return self.ecudump[req]
         
-        if cache and req in self.rsp_cache.keys ():
+        if cache and req in list(self.rsp_cache.keys ()):
             return self.rsp_cache[req]
         
         # send cmd
@@ -1071,7 +1081,7 @@ class ELM:
             tmstr = datetime.now ().strftime ("%H:%M:%S.%f")[:-3]
 
             tmp_addr = self.currentaddress
-            if self.currentaddress in dnat.keys():
+            if self.currentaddress in list(dnat.keys()):
                 tmp_addr = dnat[self.currentaddress]
             self.vf.write (tmstr + ";" + tmp_addr + ";" + req + ";" + rsp + "\n")
             self.vf.flush ()
@@ -1084,7 +1094,7 @@ class ELM:
         command = command.upper ()
 
         # check if command not supported
-        if command in self.notSupportedCommands.keys():
+        if command in list(self.notSupportedCommands.keys()):
             return self.notSupportedCommands[command]
         
         tb = time.time ()  # start time
@@ -1150,7 +1160,7 @@ class ELM:
             for line in cmdrsp.split ('\n'):
                 line = line.strip ().upper ()
                 nr = ''
-                if line.startswith ("7F") and len (line) == 8 and line[6:8] in negrsp.keys ():
+                if line.startswith ("7F") and len (line) == 8 and line[6:8] in list(negrsp.keys ()):
                     nr = line[6:8]
                 if line.startswith ("NR"):
                     nr = line.split (':')[1]
@@ -1188,7 +1198,7 @@ class ELM:
         # check for negative response from k-line (CAN NR processed in send_can***)
         for line in cmdrsp.split ('\n'):
             line = line.strip ().upper ()
-            if line.startswith ("7F") and len (line) == 8 and line[6:8] in negrsp.keys () and self.currentprotocol != "can":
+            if line.startswith ("7F") and len (line) == 8 and line[6:8] in list(negrsp.keys ()) and self.currentprotocol != "can":
                 # if not mod_globals.state_scan: print line, negrsp[line[6:8]]
                 if self.lf != 0:
                     # tm = str (time.time ())
@@ -1198,7 +1208,7 @@ class ELM:
                     tmstr = datetime.now ().strftime ("%H:%M:%S.%f")[:-3]
 
                     tmp_addr = self.currentaddress
-                    if self.currentaddress in dnat.keys():
+                    if self.currentaddress in list(dnat.keys()):
                         tmp_addr = dnat[self.currentaddress]
 
                     self.vf.write (tmstr + ";" + tmp_addr + ";" + command + ";" + line + ";" + negrsp[line[6:8]] + "\n")
@@ -1236,7 +1246,7 @@ class ELM:
     
     def send_can(self, command):
         command = command.strip ().replace (' ', '').upper ()
-        isCommandInCache = command in self.l1_cache.keys()
+        isCommandInCache = command in list(self.l1_cache.keys())
 
         if len(command) == 0:
             return
@@ -1247,7 +1257,7 @@ class ELM:
         
         # do framing
         raw_command = []
-        cmd_len = len (command) / 2
+        cmd_len = len (command) // 2
         if cmd_len < 8:  # single frame
             # check L1 cache here
             if isCommandInCache and int('0x' + self.l1_cache[command], 16) < 16:
@@ -1308,7 +1318,7 @@ class ELM:
         else:  # multi frame response
             if responses[0][:1] == '1':  # first frame
                 nbytes = int (responses[0][1:4], 16)
-                nframes = nbytes / 7 + 1
+                nframes = nbytes // 7 + 1
                 cframe = 1
                 result = responses[0][4:16]
             else:  # wrong response (first frame omitted)
@@ -1335,13 +1345,13 @@ class ELM:
         if noerrors and command[:2] in AllowedList and not mod_globals.opt_n1c:
             self.l1_cache[command] = str(hex(nframes))[2:].upper()
         
-        if len (result) / 2 >= nbytes and noerrors:
+        if len (result) // 2 >= nbytes and noerrors:
             # split by bytes and return
             result = ' '.join (a + b for a, b in zip (result[::2], result[1::2]))
             return result
         else:
             # check for negative response (repeat the same as in cmd())
-            if result[:2] == '7F' and result[4:6] in negrsp.keys ():
+            if result[:2] == '7F' and result[4:6] in list(negrsp.keys ()):
                 if self.vf != 0:
                     tmstr = datetime.now ().strftime ("%H:%M:%S.%f")[:-3]
 
@@ -1405,7 +1415,7 @@ class ELM:
             # check for negative response (repeat the same as in cmd())
             # debug
             # print "Size error: ", result
-            if result[:2] == '7F' and result[4:6] in negrsp.keys():
+            if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
                 if self.vf != 0:
                     tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                     self.vf.write(
@@ -1431,7 +1441,7 @@ class ELM:
 
         # do framing
         raw_command = []
-        cmd_len = len(command) / 2
+        cmd_len = len(command) // 2
         if cmd_len < 8:  # single frame
             raw_command.append(("%0.2X" % cmd_len) + command)
         else:
@@ -1454,7 +1464,7 @@ class ELM:
         Fn = len(raw_command)  # Number of frames
         frsp = ''
 
-        if raw_command[Fc].startswith('0') and init_command in self.l1_cache.keys():
+        if raw_command[Fc].startswith('0') and init_command in list(self.l1_cache.keys()):
             frsp = self.send_raw ('STPX D:' + raw_command[Fc] + ',R:' + self.l1_cache[init_command])
         elif raw_command[Fc].startswith('1'):
             frsp = self.send_raw ('STPX D:' + raw_command[Fc] + ',R:' + '1')
@@ -1508,7 +1518,7 @@ class ELM:
                 burst_size_command_last_frame = burst_size_command[len(''.join(raw_command[Fc: Fc + cf - 1])):]
                 
                 if burst_size_command_last_frame == raw_command[-1]:
-                    if init_command in self.l1_cache.keys():
+                    if init_command in list(self.l1_cache.keys()):
                         burst_size_request = 'STPX D:' + burst_size_command + ",R:"  + self.l1_cache[init_command]
                     else:
                         burst_size_request = 'STPX D:' + burst_size_command
@@ -1519,8 +1529,8 @@ class ELM:
                 tc = time.time()  # current time
                 self.screenRefreshTime += ST /1000.
                 if (tc - tb) * 1000. < ST:
-                    target_time = time.clock() + (ST / 1000. - (tc - tb))
-                    while time.clock() < target_time:
+                    target_time = time.perf_counter() + (ST / 1000. - (tc - tb))
+                    while time.perf_counter() < target_time:
                         pass
                 tb = tc
 
@@ -1555,7 +1565,7 @@ class ELM:
         elif responses[0][:1] == '1':  # first frame (ff)
             nBytes = int(responses[0][1:4], 16)
             nBytes = nBytes - 6  # we assume that it should be more then 7
-            nFrames = 1 + nBytes / 7 + bool(nBytes % 7)
+            nFrames = 1 + nBytes // 7 + bool(nBytes % 7)
             cFrame = 1
 
             result = responses[0][4:16]
@@ -1600,7 +1610,7 @@ class ELM:
         if noerrors and init_command[:2] in AllowedList:
             self.l1_cache[init_command] = str(nFrames)
 
-        if noerrors and len(result) / 2 >= nBytes:
+        if noerrors and len(result) // 2 >= nBytes:
             # split by bytes and return
             result = ' '.join(a + b for a, b in zip(result[::2], result[1::2]))
             return result
@@ -1608,7 +1618,7 @@ class ELM:
             # check for negative response (repeat the same as in cmd())
             # debug
             # print "Size error: ", result
-            if result[:2] == '7F' and result[4:6] in negrsp.keys():
+            if result[:2] == '7F' and result[4:6] in list(negrsp.keys()):
                 if self.vf != 0:
                     tmstr = datetime.now().strftime("%H:%M:%S.%f")[:-3]
                     self.vf.write(
@@ -1632,7 +1642,7 @@ class ELM:
         
         # do framing
         raw_command = []
-        cmd_len = len (command) / 2
+        cmd_len = len (command) // 2
         if cmd_len < 8:  # single frame
             raw_command.append (("%0.2X" % cmd_len) + command)
         else:
@@ -1773,7 +1783,7 @@ class ELM:
         elif responses[0][:1] == '1':  # first frame (ff)
             nBytes = int (responses[0][1:4], 16)
             nBytes = nBytes - 6 # we assume that it should be more then 7
-            nFrames = 1 + nBytes/7 + bool(nBytes%7)
+            nFrames = 1 + nBytes // 7 + bool(nBytes%7)
             cFrame = 1
 
             result = responses[0][4:16]
@@ -1819,7 +1829,7 @@ class ELM:
             self.error_frame += 1
             noErrors = False
 
-        if len (result) / 2 >= nBytes and noErrors and result[:2] != '7F':
+        if len (result) // 2 >= nBytes and noErrors and result[:2] != '7F':
             # split by bytes and return
             result = ' '.join (a + b for a, b in zip (result[::2], result[1::2]))
             return result
@@ -1827,7 +1837,7 @@ class ELM:
             # check for negative response (repeat the same as in cmd())
             #debug
             #print "Size error: ", result
-            if result[:2] == '7F' and result[4:6] in negrsp.keys ():
+            if result[:2] == '7F' and result[4:6] in list(negrsp.keys ()):
                 if self.vf != 0:
                     tmstr = datetime.now ().strftime ("%H:%M:%S.%f")[:-3]
                     self.vf.write (
@@ -2022,12 +2032,12 @@ class ELM:
         self.l1_cache = {}
         self.clear_cache()
 
-        if addr in dnat.keys():
+        if addr in list(dnat.keys()):
             TXa = dnat[addr]
         else:
             TXa = 'undefined'
 
-        if addr in snat.keys():
+        if addr in list(snat.keys()):
             RXa = snat[addr]
         else:
             RXa = 'undefined'
@@ -2045,7 +2055,7 @@ class ELM:
         self.check_answer (self.cmd ("at at 0"))  # reset adaptive timing step 2
         
         # some models of cars may have different CAN buses
-        if 'brp' in ecu.keys () and '1' in ecu['brp'] and '0' in ecu['brp']:  # double brp
+        if 'brp' in list(ecu.keys ()) and '1' in ecu['brp'] and '0' in ecu['brp']:  # double brp
             if self.lf != 0:
                 self.lf.write ('#' * 60 + "\n#    Double BRP, try CAN250 and then CAN500\n" + '#' * 60 + "\n")
                 self.lf.flush ()
@@ -2057,7 +2067,7 @@ class ELM:
             else:  # 250!
                 ecu['brp'] = '1'  # brp = 1
         else:  # not double brp
-            if 'brp' in ecu.keys () and '1' in ecu['brp']:
+            if 'brp' in list(ecu.keys ()) and '1' in ecu['brp']:
                 self.set_can_250( TXa )
             else:
                 self.set_can_500( TXa )
@@ -2159,7 +2169,7 @@ class ELM:
                 break
 
         if self.performanceModeLevel == 3 and mod_globals.opt_obdlink:
-            for level in reversed(range(4,100)): #26 - 1 = 25  parameters per page
+            for level in reversed(list(range(4,100))): #26 - 1 = 25  parameters per page
                 isLevelAccepted = self.checkPerformaceLevel(level, dataids)
                 if isLevelAccepted: 
                     return
@@ -2171,7 +2181,7 @@ class ELM:
             if level <= 3: # 3 dataids max can be send in single frame
                 frameLength = '{:02X}'.format(1 + level * 2)
                 for lvl in range(level):
-                    paramToSend += dataids.keys()[lvl]
+                    paramToSend += list(dataids.keys())[lvl]
                 
                 cmd = '22' + paramToSend
                 
@@ -2191,13 +2201,13 @@ class ELM:
             else: # send multiframe command for more than 3 dataids
                 # Some modules can return NO DATA if multi frame command is sent after some no activity time
                 # Sending anything before main command usually helps that command to be accepted
-                self.send_cmd ("22" + dataids.keys()[0] + "1")  
+                self.send_cmd ("22" + list(dataids.keys())[0] + "1")  
 
                 for lvl in range(level):
-                    resp = self.request("22" + dataids.keys()[lvl])
+                    resp = self.request("22" + list(dataids.keys())[lvl])
                     if any(s in resp for s in ['?', 'NR']):
                         continue
-                    paramToSend += dataids.keys()[lvl]
+                    paramToSend += list(dataids.keys())[lvl]
                 cmd = '22' + paramToSend
                 resp = self.send_cmd(cmd)
             if any(s in resp for s in ['?', 'NR']):

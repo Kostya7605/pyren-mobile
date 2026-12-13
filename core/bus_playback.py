@@ -38,14 +38,14 @@ if not options.port and mod_globals.os != 'android':
 
   try:
     from serial.tools import list_ports
-  except ImportError, e:
-    print >> sys.stderr, "WARNING:", e
+  except ImportError as e:
+    print("WARNING:", e, file=sys.stderr)
     exit(-1)
 
-  print "\nAvailable COM ports:"
+  print("\nAvailable COM ports:")
   for port, desc, hwid in sorted(list(list_ports.comports())):
-    print "%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode("windows-1251"), hwid)
-  print ""
+    print("%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode("windows-1251"), hwid))
+  print("")
 
   exit(2)
 
@@ -55,39 +55,39 @@ mod_globals.opt_log       = options.logfile
 
 try:
   playbackfile = open(options.log)
-except IOError, e:
-  print >> sys.stderr, "ERROR:", e
+except IOError as e:
+  print("ERROR:", e, file=sys.stderr)
   exit(2)
 
-print 'Opening ELM'
+print('Opening ELM')
 elm = mod_elm.ELM(mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )
 
 if mod_globals.opt_speed < mod_globals.opt_rate:
   elm.port.soft_boudrate( mod_globals.opt_rate)
 
-print 'Init    ELM'
-print elm.cmd("at z")
+print('Init    ELM')
+print(elm.cmd("at z"))
 #print elm.cmd("at ws")
 
-print elm.cmd("at d1")
-print elm.cmd("at h1")
-print elm.cmd("at al")
-print elm.cmd("at at 0")
-print elm.cmd("at st 10")
-print elm.cmd("at r 0")
+print(elm.cmd("at d1"))
+print(elm.cmd("at h1"))
+print(elm.cmd("at al"))
+print(elm.cmd("at at 0"))
+print(elm.cmd("at st 10"))
+print(elm.cmd("at r 0"))
 
-print elm.cmd("at cea")
-print elm.cmd("at sp 6")
-print elm.cmd("at al")
-print elm.cmd("at caf 0")
-print elm.cmd("at v1")
-print elm.cmd("at bi")
+print(elm.cmd("at cea"))
+print(elm.cmd("at sp 6"))
+print(elm.cmd("at al"))
+print(elm.cmd("at caf 0"))
+print(elm.cmd("at v1"))
+print(elm.cmd("at bi"))
 
-print 'Playing data back...'
+print('Playing data back...')
 for n, line in enumerate(open(options.log)):
   t, _, addr, len, data = line.split(None,4)
   data = data.split(None, 8)
-  print elm.cmd("at sh %s" % addr)
-  print elm.cmd(''.join(data[:8]))
+  print(elm.cmd("at sh %s" % addr))
+  print(elm.cmd(''.join(data[:8])))
 
 playbackfile.close()

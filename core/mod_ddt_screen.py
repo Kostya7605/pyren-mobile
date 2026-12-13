@@ -13,20 +13,20 @@ import mod_db_manager
 
 try:
     # Python2
-    import Tkinter as tk
-    import ttk
-    import tkFont
-    import tkMessageBox
-    import tkFileDialog
-    import tkSimpleDialog
+    import tkinter as tk
+    import tkinter.ttk
+    import tkinter.font
+    import tkinter.messagebox
+    import tkinter.filedialog
+    import tkinter.simpledialog
     
 except ImportError:
     # Python3
     import tkinter as tk
     import tkinter.ttk as ttk
-    import tkFont
-    import tkMessageBox
-    import tkFileDialog
+    import tkinter.font
+    import tkinter.messagebox
+    import tkinter.filedialog
 
 import mod_globals
 from mod_elm import AllowedList
@@ -40,7 +40,7 @@ class screenSettings ():  # for future use.
     scf = 1.0  # font scale coefficient
 
 
-class ButtonConfirmationDialog (tkSimpleDialog.Dialog):
+class ButtonConfirmationDialog (tkinter.simpledialog.Dialog):
     def __init__(self, parent, text):
         self.top = tk.Toplevel (parent)
         self.top.title ('Please confirm')
@@ -74,7 +74,7 @@ class ButtonConfirmationDialog (tkSimpleDialog.Dialog):
         self.top.wait_window ()
         return self.confirm
 
-class InfoDialog (tkSimpleDialog.Dialog):
+class InfoDialog (tkinter.simpledialog.Dialog):
 
     orig_text = ''
 
@@ -108,7 +108,7 @@ class InfoDialog (tkSimpleDialog.Dialog):
         self.top.destroy ()
 
     def save(self):
-        f = tkFileDialog.asksaveasfile(mode='w')
+        f = tkinter.filedialog.asksaveasfile(mode='w')
         if f is None:
             return
         text2save = str(self.txt.get(1.0, tk.END))
@@ -121,7 +121,7 @@ class InfoDialog (tkSimpleDialog.Dialog):
             if mod_globals.none_val not in t:
                 self.txt.insert(tk.END, t + '---\n')
 
-class ListDialog (tkSimpleDialog.Dialog):
+class ListDialog (tkinter.simpledialog.Dialog):
     def __init__(self, parent, text, arr ):
         self.top = tk.Toplevel (parent)
         self.top.title (text)
@@ -195,7 +195,7 @@ class DDTScreen (tk.Frame):
         else:
             self.root = tk.Tk()
 
-        self.root.option_add ('*Dialog.msg.font', 'Courier\ New 12')
+        self.root.option_add ('*Dialog.msg.font', r'Courier\ New 12')
         # self.root.overrideredirect(True)
         self.root.geometry ("1024x768")
         tk.Frame.__init__ (self, self.root)
@@ -238,7 +238,7 @@ class DDTScreen (tk.Frame):
             pass
         
     def update_dInputs(self):
-        for i in self.iValueNeedUpdate.keys():
+        for i in list(self.iValueNeedUpdate.keys()):
             self.iValueNeedUpdate[i] = True
 
     def updateScreenValues(self, req, rsp ):
@@ -252,39 +252,39 @@ class DDTScreen (tk.Frame):
 
         request_list = []
         # find appropriate request
-        if self.decu.req4sent[req] in self.decu.requests.keys():
+        if self.decu.req4sent[req] in list(self.decu.requests.keys()):
             r = self.decu.requests[self.decu.req4sent[req]]
-            for k in self.decu.requests.keys():
+            for k in list(self.decu.requests.keys()):
                 if self.decu.requests[k].SentBytes == req:
                     request_list.append(self.decu.requests[k])
         else:
             return
         
         for request in request_list:
-            if (any(key in request.ReceivedDI.keys() for key in self.dValue.keys()) or 
-                any(key in request.ReceivedDI.keys() for key in self.iValue.keys())):
+            if (any(key in list(request.ReceivedDI.keys()) for key in list(self.dValue.keys())) or 
+                any(key in list(request.ReceivedDI.keys()) for key in list(self.iValue.keys()))):
                 r = request
 
         tmstr = datetime.datetime.now().strftime("%H:%M:%S.%f")[:-3]
         self.addToLog(tmstr + '>' + req + '  Rcvd:' + rsp)
 
         # update all variables from ReceivedDI
-        for d in r.ReceivedDI.keys():
+        for d in list(r.ReceivedDI.keys()):
     
-            if d not in self.dValue.keys () and d not in self.iValue.keys():
+            if d not in list(self.dValue.keys ()) and d not in list(self.iValue.keys()):
                 continue
                 
             val = self.decu.getValue (d)
 
             # update variable in dValue
-            if d in self.dValue.keys():
+            if d in list(self.dValue.keys()):
                 if ':' in val:
                     self.dValue[d].set(val.split(':')[1])
                 else:
                     self.dValue[d].set(val)
             
             # update variable in dInputs
-            if d in self.iValue.keys() and self.iValueNeedUpdate[d]:
+            if d in list(self.iValue.keys()) and self.iValueNeedUpdate[d]:
                 if self.prefer_ECU.get():
                     if len(self.decu.datas[d].List) or self.decu.datas[d].BytesASCII or self.decu.datas[d].Scaled:
                         self.iValue[d].set(val)
@@ -320,7 +320,7 @@ class DDTScreen (tk.Frame):
         if self.decu.rotaryCommandsQueue.empty():
 
             # push all req with no ManuelSend to queue
-            for r in self.dReq.keys ():
+            for r in list(self.dReq.keys ()):
     
                 if self.dReq[r]:  # manualSend
                      continue
@@ -386,7 +386,7 @@ class DDTScreen (tk.Frame):
         self.decu.clearELMcache ()
         
         # prepare list of commands
-        if key in self.dBtnSend.keys ():
+        if key in list(self.dBtnSend.keys ()):
             sends = self.dBtnSend[key]
         else:
             return
@@ -434,16 +434,16 @@ class DDTScreen (tk.Frame):
                     self.addToLog ("#  Should be sent:%s Delay:%s" % (c['c'], c['d']))
                 
                 r = c['r']
-                if len (r.ReceivedDI.keys ()):
+                if len (list(r.ReceivedDI.keys ())):
                     # update relevant values
-                    for d in r.ReceivedDI.keys ():
+                    for d in list(r.ReceivedDI.keys ()):
                         val = self.decu.getValue (d, False, r, rsp)  # allow execute commands with manuelSend
-                        if d in self.dValue.keys ():
+                        if d in list(self.dValue.keys ()):
                             if ':' in val:
                                 self.dValue[d].set (val.split (':')[1])
                             else:
                                 self.dValue[d].set (val)
-                        if d in self.iValue.keys ():
+                        if d in list(self.iValue.keys ()):
                             if len (self.decu.datas[d].List) or self.decu.datas[d].BytesASCII \
                                     or self.decu.datas[d].Scaled:
                                 self.iValue[d].set (val)
@@ -492,12 +492,12 @@ class DDTScreen (tk.Frame):
                     try:
                         uda = f.split ('_')[0]
                     except:
-                        tkMessageBox.showinfo ("Wrong dump file", "No appropriate dump file in ./dumps folder")
+                        tkinter.messagebox.showinfo ("Wrong dump file", "No appropriate dump file in ./dumps folder")
                         return ""
                     fda = datetime.datetime.fromtimestamp (int (uda)).strftime ('%Y/%m/%d %H:%M:%S')
                     flist.append (fda + '\t#\t' + f)
         if len (flist) == 0:
-            tkMessageBox.showinfo ("Wrong dump file", "No appropriate dump file in ./dumps folder")
+            tkinter.messagebox.showinfo ("Wrong dump file", "No appropriate dump file in ./dumps folder")
             return ""
     
         ch = ListDialog (self.root, "Choose dump for roll back", flist).show ()
@@ -505,12 +505,12 @@ class DDTScreen (tk.Frame):
         try:
             fname = './dumps/' + ch.split ("#")[1].strip ()
         except:
-            tkMessageBox.showinfo ("Wrong dump file", "No appropriate dump file in ./dumps folder")
+            tkinter.messagebox.showinfo ("Wrong dump file", "No appropriate dump file in ./dumps folder")
             return ""
     
         # check dump file
         if self.decu.ecufname.split ('/')[-1][:-4] not in fname:
-            tkMessageBox.showinfo ("Wrong dump file", "The name of dump file should contains the name of current xml.")
+            tkinter.messagebox.showinfo ("Wrong dump file", "The name of dump file should contains the name of current xml.")
             return ""
     
         return fname
@@ -707,7 +707,7 @@ class DDTScreen (tk.Frame):
 
         flag = True
         for i in aK:
-            if i in self.decu.req4data.keys ():
+            if i in list(self.decu.req4data.keys ()):
                 i_r_cmd = self.decu.requests[self.decu.req4data[i]].SentBytes
             else:
                 continue
@@ -715,18 +715,18 @@ class DDTScreen (tk.Frame):
             #debug
             #print '>', i, i_r_cmd
 
-            if (i not in cv_1.keys()) or (i not in cv_2.keys()) or cv_1[i]!=cv_2[i]:
+            if (i not in list(cv_1.keys())) or (i not in list(cv_2.keys())) or cv_1[i]!=cv_2[i]:
                 flag = False
                 xText += ("-"*30+ "\n%s\n" % (i))
 
-                if i in cv_1.keys() and cv_1[i] != '':
+                if i in list(cv_1.keys()) and cv_1[i] != '':
                     xText += "< %s\n" % (cv_1[i])
-                elif i_r_cmd not in du_1.keys() or du_1[i_r_cmd]=='':
+                elif i_r_cmd not in list(du_1.keys()) or du_1[i_r_cmd]=='':
                     xText += "< None\n"
                 else:
                     xText += "< ERROR\n"
 
-                if i in cv_2.keys() and cv_2[i] != '':
+                if i in list(cv_2.keys()) and cv_2[i] != '':
                     xText += "> %s\n" % (cv_2[i])
                 else:
                     xText += "< ERROR\n"
@@ -885,7 +885,7 @@ class DDTScreen (tk.Frame):
     
     def OnTreeClick(self, event):
         iid = self.tree.focus ()
-        if iid in self.Screens.keys ():
+        if iid in list(self.Screens.keys ()):
             self.loadScreen (self.Screens[iid])
     
     def ddtColor(self, s):
@@ -899,7 +899,7 @@ class DDTScreen (tk.Frame):
     
     def saveLogs(self):
         fname = ''
-        fname = tkFileDialog.asksaveasfilename (defaultextension=".txt",
+        fname = tkinter.filedialog.asksaveasfilename (defaultextension=".txt",
                                                 filetypes=[("Text files", ".txt")],
                                                 initialdir="logs",
                                                 title="Save as")
@@ -908,15 +908,15 @@ class DDTScreen (tk.Frame):
                 log.write (self.eculog.get (1.0, tk.END))
     
     def readDTC(self):
-        tkMessageBox.showinfo ("Read DTC", "Under construction. Use pyren screens.")
+        tkinter.messagebox.showinfo ("Read DTC", "Under construction. Use pyren screens.")
     
     def clearDTC(self):
-        tkMessageBox.showinfo ("Clear DTC", "Under construction. Use pyren screens.")
+        tkinter.messagebox.showinfo ("Clear DTC", "Under construction. Use pyren screens.")
     
     def rightButtonClicked(self, event, tag=''):
         id = self.ddt.find_closest (event.x, event.y)[0]
         
-        if id not in self.tObj.keys () and tag == '': return
+        if id not in list(self.tObj.keys ()) and tag == '': return
         
         if tag != '':
             closest = tag
@@ -927,8 +927,8 @@ class DDTScreen (tk.Frame):
         
         d = str (self.decu.datas[closest])
         r = ''
-        if closest in self.decu.req4data.keys () and \
-                        self.decu.req4data[closest] in self.decu.requests.keys ():
+        if closest in list(self.decu.req4data.keys ()) and \
+                        self.decu.req4data[closest] in list(self.decu.requests.keys ()):
             r = str (self.decu.requests[self.decu.req4data[closest]])
 
         
@@ -950,7 +950,7 @@ class DDTScreen (tk.Frame):
     
     def torqpids(self):
         fname = ''
-        fname = tkFileDialog.asksaveasfilename (defaultextension=".csv",
+        fname = tkinter.filedialog.asksaveasfilename (defaultextension=".csv",
                                                 filetypes=[("CSV files", ".csv")],
                                                 initialdir=".",
                                                 title="Save as")
@@ -967,9 +967,9 @@ class DDTScreen (tk.Frame):
             l_header = '82'+self.decu.elm.currentaddress+'F1'
             
         usedmnemo = []
-        for dk in self.decu.datas.keys ():
-            if dk in self.decu.req4data.keys():
-                if self.decu.req4data[dk] in self.decu.requests.keys ():
+        for dk in list(self.decu.datas.keys ()):
+            if dk in list(self.decu.req4data.keys()):
+                if self.decu.req4data[dk] in list(self.decu.requests.keys ()):
                     rk = self.decu.req4data[dk]
                     r = self.decu.requests[rk]
                     d = self.decu.datas[dk]
@@ -1023,7 +1023,7 @@ class DDTScreen (tk.Frame):
             screenTitle = 'OFF-LINE: ' + screenTitle
 
         self.root.title (screenTitle)
-        self.style = ttk.Style ()
+        self.style = tkinter.ttk.Style ()
         self.style.theme_use ('classic')
         
         self.screen_width = self.root.winfo_screenwidth ()
@@ -1150,13 +1150,13 @@ class DDTScreen (tk.Frame):
         
         btnFrame = tk.Frame (self.lef_f, background='#d9d9d9')
         btnFrame.pack (side=tk.TOP, fill=tk.X)
-        self.exitButton = ttk.Button (btnFrame, text="Exit", command=self.exit)
+        self.exitButton = tkinter.ttk.Button (btnFrame, text="Exit", command=self.exit)
         self.exitButton.pack (side=tk.RIGHT, expand=True)
-        self.startStopButton = ttk.Button (btnFrame, text="Stop", command=self.startStop)
+        self.startStopButton = tkinter.ttk.Button (btnFrame, text="Stop", command=self.startStop)
         self.startStopButton.pack (side=tk.LEFT, expand=True)
         
         # add treeView on left frame
-        self.tree = ttk.Treeview (self.lef_f)
+        self.tree = tkinter.ttk.Treeview (self.lef_f)
         self.tree.heading ('#0', text='Screens', anchor='w')
         categs = self.xdoc.findall ("ns0:Target/ns1:Categories/ns1:Category", ns)
         if len(categs):
@@ -1270,7 +1270,7 @@ class DDTScreen (tk.Frame):
         self.currentscreen = scr
 
         # check if it synthetic screen
-        if type(scr) is str or type(scr) is unicode:
+        if type(scr) is str or type(scr) is str:
             self.loadSyntheticScreen(scr)
             return
 
@@ -1430,7 +1430,7 @@ class DDTScreen (tk.Frame):
                     xAlignment = 'nw'
                 
                 if '::pic:' not in xText:
-                    lFont = tkFont.Font (family=xfName, size=xfSize, weight=xfBold)
+                    lFont = tkinter.font.Font (family=xfName, size=xfSize, weight=xfBold)
                     id = self.ddt.create_text (xrLeft, xrTop, text=xText, font=lFont, width=xrWidth, anchor=xAlignment,
                                                fill=self.ddtColor (xfColor))
                 else:
@@ -1451,17 +1451,17 @@ class DDTScreen (tk.Frame):
             for dispaly in dispalys:
                 xAlignment = '0'
                 xText = ""
-                if "DataName" in dispaly.attrib.keys():
+                if "DataName" in list(dispaly.attrib.keys()):
                   xText = dispaly.attrib["DataName"]
                 xReq = ""
-                if "RequestName" in dispaly.attrib.keys():
+                if "RequestName" in list(dispaly.attrib.keys()):
                   xReq = dispaly.attrib["RequestName"]
                 self.dReq[xReq] = self.decu.requests[xReq].ManuelSend
                 xColor = ""
-                if "Color" in dispaly.attrib.keys ():
+                if "Color" in list(dispaly.attrib.keys ()):
                   xColor = dispaly.attrib["Color"]
                 xWidth = ""
-                if "Width" in dispaly.attrib.keys ():
+                if "Width" in list(dispaly.attrib.keys ()):
                   xWidth = int (dispaly.attrib["Width"]) / scx
                 
                 xRect = dispaly.findall ("ns1:Rectangle", ns)
@@ -1485,7 +1485,7 @@ class DDTScreen (tk.Frame):
                 
                 if len (xText) == 0:
                     if len (self.decu.requests[xReq].ReceivedDI) == 1:
-                        xText = self.decu.requests[xReq].ReceivedDI.keys ()[0]
+                        xText = list(self.decu.requests[xReq].ReceivedDI.keys ())[0]
                     else:
                         xText = xReq
                 
@@ -1512,7 +1512,7 @@ class DDTScreen (tk.Frame):
                 else:
                     xAlignment = 'w'
                 
-                lFont = tkFont.Font (family=xfName, size=xfSize, weight=xfBold)
+                lFont = tkinter.font.Font (family=xfName, size=xfSize, weight=xfBold)
                 
                 if xWidth > 40:
                     if self.translated.get ():
@@ -1528,7 +1528,7 @@ class DDTScreen (tk.Frame):
                 frame.place (x=xrLeft + xWidth, y=xrTop)
                 self.dFrames.append (frame)
                 
-                if xText not in self.dValue.keys ():
+                if xText not in list(self.dValue.keys ()):
                     self.dValue[xText] = tk.StringVar ()
                     self.dValue[xText].set (mod_globals.none_val)
                 
@@ -1590,7 +1590,7 @@ class DDTScreen (tk.Frame):
                 else:
                     xAlignment = 'w'
                 
-                lFont = tkFont.Font (family=xfName, size=xfSize, weight=xfBold)
+                lFont = tkinter.font.Font (family=xfName, size=xfSize, weight=xfBold)
                 if xWidth > 40:
                     if self.translated.get ():
                         tText = self.decu.translate (xText)
@@ -1605,20 +1605,20 @@ class DDTScreen (tk.Frame):
                 frame.place (x=xrLeft + xWidth, y=xrTop)
                 self.dFrames.append (frame)
                 
-                if xText not in self.iValue.keys ():
-                    if xText not in self.dValue.keys ():
+                if xText not in list(self.iValue.keys ()):
+                    if xText not in list(self.dValue.keys ()):
                         self.dValue[xText] = tk.StringVar ()
-                    if xText in self.decu.req4data.keys () and self.decu.req4data[xText] in self.decu.requests.keys ():
+                    if xText in list(self.decu.req4data.keys ()) and self.decu.req4data[xText] in list(self.decu.requests.keys ()):
                         self.dReq[self.decu.req4data[xText]] = self.decu.requests[self.decu.req4data[xText]].ManuelSend
                     self.iValue[xText] = tk.StringVar ()
                     self.iValueNeedUpdate[xText] = True
 
-                if xText in self.decu.datas.keys () and len (self.decu.datas[xText].List.keys ()):
+                if xText in list(self.decu.datas.keys ()) and len (list(self.decu.datas[xText].List.keys ())):
                     optionList = []
-                    if xText not in self.iValue.keys ():
+                    if xText not in list(self.iValue.keys ()):
                         self.iValue[xText] = tk.StringVar ()
                         self.iValueNeedUpdate[xText] = True
-                    for i in self.decu.datas[xText].List.keys ():
+                    for i in list(self.decu.datas[xText].List.keys ()):
                         optionList.append (
                             hex (int (i)).replace ("0x", "").upper () + ':' + self.decu.datas[xText].List[i])
                     self.iValue[xText].set (optionList[0])
@@ -1653,7 +1653,7 @@ class DDTScreen (tk.Frame):
                     xfSize = xFont.attrib["Size"]
                     xfBold = xFont.attrib["Bold"]
                     xfItalic = xFont.attrib["Italic"]
-                    if "Color" in xFont.attrib.keys():
+                    if "Color" in list(xFont.attrib.keys()):
                       xfColor = xFont.attrib["Color"]
                     else:
                       xfColor = '#000000'
@@ -1683,7 +1683,7 @@ class DDTScreen (tk.Frame):
                 xfBold = 'bold' if xfBold == '1' else 'normal'
                 xfItalic = 'italic' if xfItalic == '1' else 'roman'
                 
-                lFont = tkFont.Font (family=xfName, size=xfSize, weight=xfBold)
+                lFont = tkinter.font.Font (family=xfName, size=xfSize, weight=xfBold)
                 
                 frame = tk.Frame (self.ddt, width=xrWidth, height=xrHeight)
                 frame.place (x=xrLeft, y=xrTop)
@@ -1720,10 +1720,10 @@ class DDTScreen (tk.Frame):
             for send in sends:
                 #if send.parentNode.isSameNode (scr):  #minidim check for parent
                 sDelay = '0'
-                if "Delay" in send.attrib.keys():
+                if "Delay" in list(send.attrib.keys()):
                     sDelay = send.attrib["Delay"]
                 sRequestName = ''
-                if "RequestName" in send.attrib.keys ():
+                if "RequestName" in list(send.attrib.keys ()):
                     sRequestName = send.attrib["RequestName"]
                 self.sReq_dl[sRequestName] = sDelay
                 self.sReq_lst.append (sRequestName)
@@ -1744,7 +1744,7 @@ class DDTScreen (tk.Frame):
         wc = ''
         set1 = set(self.decu.requests[rq].ReceivedDI.keys())
         set2 = []
-        for r in self.decu.requests.keys():
+        for r in list(self.decu.requests.keys()):
             if self.decu.requests[r].SentBytes.startswith(write_cmd):
                 set2 = set(self.decu.requests[r].SentDI.keys())
                 if set1 == set2:
@@ -1790,7 +1790,7 @@ class DDTScreen (tk.Frame):
             os_event = "<Button-3>"
 
         xfSize = str(int(float(20) * self.scf))
-        lFont = tkFont.Font(family="Arial", size=xfSize)
+        lFont = tkinter.font.Font(family="Arial", size=xfSize)
 
         xText = self.decu.requests[rq].SentBytes + ' - ' + rq
 
@@ -1799,9 +1799,9 @@ class DDTScreen (tk.Frame):
         self.ddt.create_text(max_x/2, 50, text=xText, width=max_x, anchor='s', font=lFont)
 
         xfSize = str(int(float(10) * self.scf))
-        lFont = tkFont.Font(family="Arial", size=xfSize)
+        lFont = tkinter.font.Font(family="Arial", size=xfSize)
         pn = 0
-        for xText,zzz in sorted(self.decu.requests[rq].ReceivedDI.items(), key=lambda item: item[1].FirstByte):
+        for xText,zzz in sorted(list(self.decu.requests[rq].ReceivedDI.items()), key=lambda item: item[1].FirstByte):
 
             pn = pn + 1
 
@@ -1825,10 +1825,10 @@ class DDTScreen (tk.Frame):
             frame.place(x=max_x/2 - max_x * 0.02, y=yTop)
             self.dFrames.append(frame)
 
-            if xText not in self.dValue.keys():
+            if xText not in list(self.dValue.keys()):
                 self.dValue[xText] = tk.StringVar()
                 self.dValue[xText].set(mod_globals.none_val)
-                if xText in self.decu.req4data.keys() and self.decu.req4data[xText] in self.decu.requests.keys():
+                if xText in list(self.decu.req4data.keys()) and self.decu.req4data[xText] in list(self.decu.requests.keys()):
                     self.dReq[self.decu.req4data[xText]] = self.decu.requests[self.decu.req4data[xText]].ManuelSend
 
             obj = tk.Label(frame, text=self.dValue[xText], relief=tk.GROOVE, borderwidth=1, font=lFont,
@@ -1843,20 +1843,20 @@ class DDTScreen (tk.Frame):
                 obj.place(width=max_x / 4, height=35)
                 self.dObj.append(obj)
 
-                if xText not in self.iValue.keys():
-                    if xText not in self.dValue.keys():
+                if xText not in list(self.iValue.keys()):
+                    if xText not in list(self.dValue.keys()):
                         self.dValue[xText] = tk.StringVar()
-                    if xText in self.decu.req4data.keys() and self.decu.req4data[xText] in self.decu.requests.keys():
+                    if xText in list(self.decu.req4data.keys()) and self.decu.req4data[xText] in list(self.decu.requests.keys()):
                         self.dReq[self.decu.req4data[xText]] = self.decu.requests[self.decu.req4data[xText]].ManuelSend
                     self.iValue[xText] = tk.StringVar()
                     self.iValueNeedUpdate[xText] = True
 
-                if xText in self.decu.datas.keys() and len(self.decu.datas[xText].List.keys()):
+                if xText in list(self.decu.datas.keys()) and len(list(self.decu.datas[xText].List.keys())):
                     optionList = []
-                    if xText not in self.iValue.keys():
+                    if xText not in list(self.iValue.keys()):
                         self.iValue[xText] = tk.StringVar()
                         self.iValueNeedUpdate[xText] = True
-                    for i in self.decu.datas[xText].List.keys():
+                    for i in list(self.decu.datas[xText].List.keys()):
                         optionList.append(hex(int(i)).replace("0x", "").upper() + ':' + self.decu.datas[xText].List[i])
                     self.iValue[xText].set(optionList[0])
                     obj = tk.OptionMenu(frame, self.iValue[xText], *optionList)
@@ -1899,7 +1899,7 @@ class DDTScreen (tk.Frame):
 
 
 def main():
-    print 'exit'
+    print('exit')
 
 
 if __name__ == '__main__':

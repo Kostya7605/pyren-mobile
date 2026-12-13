@@ -18,17 +18,17 @@ def get_state( st, mn, se, elm, calc, dataids = {} ):
     comp = comp.replace(m, "0x"+hex_val) 
   tmp_val = calc.calculate(comp)
   
-  if str(tmp_val).encode("utf-8") in st.caracter.keys():
+  if str(tmp_val).encode("utf-8") in list(st.caracter.keys()):
     st.value = st.caracter[str(tmp_val).encode("utf-8")]
   else:
     st.value = str(tmp_val).encode("utf-8")
 
-  csv_val = unicode(st.value)
+  csv_val = str(st.value)
   if mod_globals.os=='android':
-    st.value = " "*(8-len(st.value)/2) + st.value
+    st.value = " "*(8-len(st.value)//2) + st.value
     return "%-6s %-41s %-16s"%(st.codeMR,st.label,st.value), st.helps, csv_val
   else:
-    st.value = " "*(16-len(st.value)/2) + st.value
+    st.value = " "*(16-len(st.value)//2) + st.value
     return "%-6s %-50s %-20s"%(st.codeMR,st.label,st.value), st.helps, csv_val
 
 class ecu_state:
@@ -51,7 +51,7 @@ class ecu_state:
     hlps += ']'
 
     chrc = '{\n'
-    for c in self.caracter.keys(): chrc += c + ' : \'' + self.caracter[c] + '\'\n'
+    for c in list(self.caracter.keys()): chrc += c + ' : \'' + self.caracter[c] + '\'\n'
     chrc += '}'
   
     out = '''
@@ -85,7 +85,7 @@ class ecu_state:
     defaultText = Label.item(0).getAttribute("defaultText")
     self.label = ""
     if codetext:
-      if codetext in tran.keys():
+      if codetext in list(tran.keys()):
         self.label = tran[codetext]
       elif defaultText:
         self.label = defaultText
@@ -104,7 +104,7 @@ class ecu_state:
                 codetext = la.getAttribute("codetext")
                 defaultText = la.getAttribute("defaultText")
                 if codetext:
-                  if codetext in tran.keys():
+                  if codetext in list(tran.keys()):
                     line = line + tran[codetext]
                   elif defaultText:
                     line = line + defaultText
@@ -122,7 +122,7 @@ class ecu_state:
             defaultText = co.getAttribute("defaultText")
             itext = ""
             if codetext:
-              if codetext in tran.keys():
+              if codetext in list(tran.keys()):
                 itext = tran[codetext]
               elif defaultText:
                 itext = defaultText

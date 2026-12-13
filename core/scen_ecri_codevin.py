@@ -43,16 +43,16 @@ def run( elm, ecu, command, data ):
   ScmParam = {}
 
   def get_message( msg ):
-    if msg in ScmParam.keys():
+    if msg in list(ScmParam.keys()):
       value = ScmParam[msg]
     else:
       value = msg
-    if value.isdigit() and value in mod_globals.language_dict.keys():
+    if value.isdigit() and value in list(mod_globals.language_dict.keys()):
       value = pyren_encode( mod_globals.language_dict[value] )
     return value
 
   def get_message_by_id( id ):
-    if id.isdigit() and id in mod_globals.language_dict.keys():
+    if id.isdigit() and id in list(mod_globals.language_dict.keys()):
       value = pyren_encode( mod_globals.language_dict[id] )
     return value
   
@@ -89,41 +89,41 @@ def run( elm, ecu, command, data ):
   #
   clearScreen()
   value1, datastr1 = ecu.get_id(ScmParam['identVIN'])
-  print pyren_encode(header)
-  print 
-  print get_message('TextTitre')  
-  print 
-  print get_message('MessageBox3')  
-  print 
-  print '*'*80
-  print 
-  print pyren_encode(datastr1)
-  print 
-  print '*'*80
-  ch = raw_input('Are you ready to change the VIN? <yes/no>:')
+  print(pyren_encode(header))
+  print() 
+  print(get_message('TextTitre'))  
+  print() 
+  print(get_message('MessageBox3'))  
+  print() 
+  print('*'*80)
+  print() 
+  print(pyren_encode(datastr1))
+  print() 
+  print('*'*80)
+  ch = input('Are you ready to change the VIN? <yes/no>:')
   if ch.lower()!='yes': return
 
   #
   #     Enter new VIN
   #
   clearScreen()
-  print pyren_encode(header)
-  print 
-  print get_message('TextTitre')  
-  print 
-  print '*'*80
-  print 
-  ch = raw_input(get_message('STextTitre1')+': ').upper()
+  print(pyren_encode(header))
+  print() 
+  print(get_message('TextTitre'))  
+  print() 
+  print('*'*80)
+  print() 
+  ch = input(get_message('STextTitre1')+': ').upper()
 
   while not (len(ch)==17 and ('I' not in ch) and ('O' not in ch)):
-    ch = raw_input(get_message('STextTitre2')+': ').upper()
+    ch = input(get_message('STextTitre2')+': ').upper()
   
   cmd = ecu.get_ref_cmd(get_message('ConfigurationName'))
   
   vin_crc = hex_VIN_plus_CRC( ch )
 
-  print 
-  ch = raw_input('Are you ready to change the VIN? <yes/no>:')
+  print() 
+  ch = input('Are you ready to change the VIN? <yes/no>:')
   if ch.lower()!='yes': return
 
   #
@@ -131,12 +131,12 @@ def run( elm, ecu, command, data ):
   #
   responce = ecu.run_cmd(ScmParam['ConfigurationName'],vin_crc)
   value1, datastr1 = ecu.get_id(ScmParam['identVIN'])
-  print
-  print '*'*80
-  print 
-  print pyren_encode(datastr1)
-  print 
-  print '*'*80
+  print()
+  print('*'*80)
+  print() 
+  print(pyren_encode(datastr1))
+  print() 
+  print('*'*80)
   
-  ch = raw_input('Press ENTER to continue')
+  ch = input('Press ENTER to continue')
 

@@ -61,11 +61,11 @@ def run( elm, ecu, command, data ):
   ncalibExists = False
 
   def get_message( msg, encode = 1 ):
-    if msg in ScmParam.keys():
+    if msg in list(ScmParam.keys()):
       value = ScmParam[msg]
     else:
       value = msg
-    if value.isdigit() and value in mod_globals.language_dict.keys():
+    if value.isdigit() and value in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[value])
       else:
@@ -73,7 +73,7 @@ def run( elm, ecu, command, data ):
     return value
 
   def get_message_by_id( id, encode = 1 ):
-    if id.isdigit() and id in mod_globals.language_dict.keys():
+    if id.isdigit() and id in list(mod_globals.language_dict.keys()):
       if encode:
         value = pyren_encode(mod_globals.language_dict[id])
       else:
@@ -110,15 +110,15 @@ def run( elm, ecu, command, data ):
         ScmSet[setname]= value
         ScmParam[name] = value
   
-  if "VDiag" in ScmParam.keys():
+  if "VDiag" in list(ScmParam.keys()):
     vdiagExists = True
-    if "Ncalib" in ScmParam.keys():
+    if "Ncalib" in list(ScmParam.keys()):
       ncalibExists = True
   
   # Get nested buttons with VDiag and Ncalib
   for vDiag in root:
     if vDiag.attrib["name"] == "VDiag":
-      if len(vDiag.keys()) == 1:
+      if len(list(vDiag.keys())) == 1:
         for vDiagName in vDiag:
           if vDiagName:
             for vDiagButtons in vDiagName:
@@ -142,7 +142,7 @@ def run( elm, ecu, command, data ):
     if not ncalibExists:
       vdiag = ''
       buttons = OrderedDict()
-      for name in ScmParam.keys():
+      for name in list(ScmParam.keys()):
         if name.startswith("InjectorsButton"):
           if buttons:
             ecusList.append(ecus(vdiag, '', buttons))
@@ -156,7 +156,7 @@ def run( elm, ecu, command, data ):
   else:                                         #Get buttons without VDiag
     buttons = OrderedDict()
     found = False
-    for name in ScmParam.keys():
+    for name in list(ScmParam.keys()):
         if name == "InjectorsButton":
           buttons[name] = ScmParam[name]
           found = True
@@ -196,14 +196,14 @@ def run( elm, ecu, command, data ):
   
   if vdiagExists:
     if not correctEcu:
-      print '*'*80
-      ch = raw_input('Unknown diagnostic version. Press ENTER to exit')
+      print('*'*80)
+      ch = input('Unknown diagnostic version. Press ENTER to exit')
       return
 
   #Prepare buttons
   buttons = OrderedDict()
 
-  for bt in correctEcu.buttons.keys():
+  for bt in list(correctEcu.buttons.keys()):
     if bt == 'InjectorsButton':
       if str(correctEcu.buttons[bt]) == 'true':
         buttons[1] = get_message("Injectors", 0)
@@ -224,7 +224,7 @@ def run( elm, ecu, command, data ):
   
   for child in root:
     if child.attrib["name"] == "Commands":
-      if len(child.keys()) == 1:
+      if len(list(child.keys())) == 1:
         for param in child:
           serviceIDs = ecu.get_ref_cmd(param.attrib["value"]).serviceID
           startReq = ""
@@ -238,7 +238,7 @@ def run( elm, ecu, command, data ):
   identsList = OrderedDict()
   identsRangeKeys = OrderedDict()
 
-  for param in ScmParam.keys():
+  for param in list(ScmParam.keys()):
     if param.startswith('Idents') and param.endswith('Begin'):
       key = param[6:-5]
       begin = int(ScmParam['Idents'+key+'Begin'])
@@ -251,7 +251,7 @@ def run( elm, ecu, command, data ):
         for idnum in range(begin ,end + 1):
           identsList['D'+str(idnum)] = ScmParam['Ident'+str(idnum)]
           if len(ecu.get_ref_id(ScmParam['Ident' + str(idnum)]).mnemolist) > 1:
-            mnemonicsLen = map(lambda bitsLen: int(ecu.Mnemonics[bitsLen].bitsLength), ecu.get_ref_id(ScmParam['Ident' + str(idnum)]).mnemolist)
+            mnemonicsLen = [int(ecu.Mnemonics[bitsLen].bitsLength) for bitsLen in ecu.get_ref_id(ScmParam['Ident' + str(idnum)]).mnemolist]
             ecu.get_ref_id(ScmParam['Ident' + str(idnum)]).mnemolist = [ecu.get_ref_id(ScmParam['Ident' + str(idnum)]).mnemolist[mnemonicsLen.index(max(mnemonicsLen))]]
         frame = ecu.Mnemonics[ecu.get_ref_id(identsList['D'+str(begin)]).mnemolist[0]].request
         identsRangeKeys[key] = {"begin": begin, "end": end, "frame": frame}
@@ -260,13 +260,13 @@ def run( elm, ecu, command, data ):
     params = {}
     for child in root:
       if child.attrib["name"] == resetItem:
-        if len(child.keys()) == 1:
+        if len(list(child.keys())) == 1:
           for param in child:
             params[param.attrib["name"].replace("D0", "D")] = param.attrib["value"]
     return params
 
   def takesParams(request):
-    for cmd in commands.values():
+    for cmd in list(commands.values()):
       if cmd['startReq'] == request:
         commandToRun = cmd['command']
         return commandToRun
@@ -278,18 +278,18 @@ def run( elm, ecu, command, data ):
     backupDict = {}
 
     try:
-      idKeyToFindInRange = int((params.keys()[0]).replace("D",""))
+      idKeyToFindInRange = int((list(params.keys())[0]).replace("D",""))
     except:
       return commandToRun, paramToSend
     else:
-      for rangeK in identsRangeKeys.keys():
+      for rangeK in list(identsRangeKeys.keys()):
         if identsRangeKeys[rangeK]['begin'] <= idKeyToFindInRange <= identsRangeKeys[rangeK]['end']:
           requestToFindInCommandsRequests = "3B" + identsRangeKeys[rangeK]['frame'][-2:]
           isTakingParams = takesParams(requestToFindInCommandsRequests)
           if isTakingParams:
-            for k,v in params.iteritems():
+            for k,v in params.items():
               backupDict[k] = ecu.get_id(identsList[k], 1)
-              if v in identsList.keys():
+              if v in list(identsList.keys()):
                 identsList[k] = ecu.get_id(identsList[v], 1)
               else:
                 identsList[k] = v
@@ -315,30 +315,30 @@ def run( elm, ecu, command, data ):
     response = ""
     clearScreen()
 
-    print mainText
-    print '*'*80
-    print pyren_encode(buttons[button])
-    print '*'*80
-    print injectorsInfoMessage
-    print '*'*80
-    print
+    print(mainText)
+    print('*'*80)
+    print(pyren_encode(buttons[button]))
+    print('*'*80)
+    print(injectorsInfoMessage)
+    print('*'*80)
+    print()
 
-    choice = Choice(injectorsList.keys(), "Choose :")
+    choice = Choice(list(injectorsList.keys()), "Choose :")
     if choice[0]=='<exit>': return
     
     clearScreen()
     
-    print
+    print()
     response = ecu.run_cmd(injectorsList[choice[0]])
-    print
+    print()
 
     if "NR" in response:
-      print failMessage
+      print(failMessage)
     else:
-      print successMessage
+      print(successMessage)
 
-    print
-    ch = raw_input('Press ENTER to exit')
+    print()
+    ch = input('Press ENTER to exit')
 
   def afterEcuChange(title, button):
     params = getValuesToChange(title)
@@ -347,41 +347,41 @@ def run( elm, ecu, command, data ):
     mileageUnit = get_message_by_id('16521')
 
     clearScreen()
-    print mainText
-    print '*'*80
-    print pyren_encode(buttons[button])
-    print '*'*80
-    print infoMessage
-    print '*'*80
-    print get_message("MessageBox2")
-    print 
-    ch = raw_input(confirm + ' <YES/NO>: ')
+    print(mainText)
+    print('*'*80)
+    print(pyren_encode(buttons[button]))
+    print('*'*80)
+    print(infoMessage)
+    print('*'*80)
+    print(get_message("MessageBox2"))
+    print() 
+    ch = input(confirm + ' <YES/NO>: ')
     if ch.upper()!='YES':
         return
-    mileage = raw_input(mileageText + ' (' + mileageUnit + ')' + ': ')
+    mileage = input(mileageText + ' (' + mileageUnit + ')' + ': ')
     while not (mileage.isdigit() and 2 <= len(mileage) <= 6 and int(mileage) >= 10):
-      print get_message("MessageBox1")
-      print
-      mileage = raw_input(mileageText + ' (' + mileageUnit + ')' + ': ')
+      print(get_message("MessageBox1"))
+      print()
+      mileage = input(mileageText + ' (' + mileageUnit + ')' + ': ')
 
     clearScreen()
 
-    print mileageText + ': ' + mileage + ' ' + mileageUnit
-    print
-    ch = raw_input(confirm + ' <YES/NO>: ')
+    print(mileageText + ': ' + mileage + ' ' + mileageUnit)
+    print()
+    ch = input(confirm + ' <YES/NO>: ')
     while (ch.upper()!='YES') and (ch.upper()!='NO'):
-      ch = raw_input(confirm + ' <YES/NO>: ')
+      ch = input(confirm + ' <YES/NO>: ')
     if ch.upper()!='YES':
         return
 
     clearScreen()
 
-    print
-    print inProgressMessage
+    print()
+    print(inProgressMessage)
 
     mileage = int(mileage)
 
-    for paramkey in params.keys():
+    for paramkey in list(params.keys()):
       if params[paramkey] == "Mileage":
         mnemonics = ecu.get_ref_id(identsList[paramkey]).mnemolist[0]
         identValue = ecu.get_id(identsList[paramkey], 1)
@@ -400,22 +400,22 @@ def run( elm, ecu, command, data ):
     command, paramToSend = getValuesFromEcu(params)
 
     if "ERROR" in paramToSend:
-      raw_input("Data downloading went wrong. Aborting.")
+      input("Data downloading went wrong. Aborting.")
       return
     
     clearScreen()
       
-    print
+    print()
     response = ecu.run_cmd(command,paramToSend)
-    print
+    print()
 
     if "NR" in response:
-      print failMessage
+      print(failMessage)
     else:
-      print successMessage
+      print(successMessage)
 
-    print
-    ch = raw_input('Press ENTER to exit')
+    print()
+    ch = input('Press ENTER to exit')
 
   def setGlowPlugsType(title, button):
     params = getValuesToChange(title)
@@ -435,27 +435,27 @@ def run( elm, ecu, command, data ):
     typesButtons['<exit>'] = ""
 
     clearScreen()
-    print mainText
-    print '*'*80
-    print pyren_encode(buttons[button])
-    print '*'*80
-    print message2
-    print '*'*80
-    print
+    print(mainText)
+    print('*'*80)
+    print(pyren_encode(buttons[button]))
+    print('*'*80)
+    print(message2)
+    print('*'*80)
+    print()
     if currentType == slowTypeValue:
-      print currentMessage + ': ' + slowMessage
+      print(currentMessage + ': ' + slowMessage)
     elif currentType == fastTypeValue:
-      print currentMessage + ': ' + fastMessage
+      print(currentMessage + ': ' + fastMessage)
     else:
-      print currentMessage + ': ' + notDefinedMessage
-    print
+      print(currentMessage + ': ' + notDefinedMessage)
+    print()
 
-    choice = Choice(typesButtons.keys(), "Choose :")
+    choice = Choice(list(typesButtons.keys()), "Choose :")
     if choice[0]=='<exit>': return
 
     clearScreen()
-    print
-    print inProgressMessage
+    print()
+    print(inProgressMessage)
 
     params[params["IdentToBeDisplayed"].replace("Ident", "D")] = typesButtons[choice[0]]
     params.pop("IdentToBeDisplayed")
@@ -463,22 +463,22 @@ def run( elm, ecu, command, data ):
     command, paramToSend = getValuesFromEcu(params)
 
     if "ERROR" in paramToSend:
-      raw_input("Data downloading went wrong. Aborting.")
+      input("Data downloading went wrong. Aborting.")
       return
     
     clearScreen()
       
-    print
+    print()
     response = ecu.run_cmd(command,paramToSend)
-    print
+    print()
 
     if "NR" in response:
-      print failMessage
+      print(failMessage)
     else:
-      print successMessage
+      print(successMessage)
 
-    print
-    ch = raw_input('Press ENTER to exit')
+    print()
+    ch = input('Press ENTER to exit')
 
   def resetValues(title, button, defaultCommand):
     paramToSend = ""
@@ -487,49 +487,49 @@ def run( elm, ecu, command, data ):
     
     clearScreen()
 
-    print mainText
-    print '*'*80
-    print pyren_encode(buttons[button])
-    print '*'*80
+    print(mainText)
+    print('*'*80)
+    print(pyren_encode(buttons[button]))
+    print('*'*80)
     if button == 4:
-      print get_message_by_id('55662')
-      print '*'*80
+      print(get_message_by_id('55662'))
+      print('*'*80)
     if button == 5:
-      print get_message_by_id('55663')
-      print '*'*80
-    print
-    ch = raw_input(confirm + ' <YES/NO>: ')
+      print(get_message_by_id('55663'))
+      print('*'*80)
+    print()
+    ch = input(confirm + ' <YES/NO>: ')
     while (ch.upper()!='YES') and (ch.upper()!='NO'):
-      ch = raw_input(confirm + ' <YES/NO>: ')
+      ch = input(confirm + ' <YES/NO>: ')
     if ch.upper()!='YES':
         return
 
     clearScreen()
-    print
-    print inProgressMessage
+    print()
+    print(inProgressMessage)
       
     command, paramToSend = getValuesFromEcu(params)
 
     if "ERROR" in paramToSend:
-      raw_input("Data downloading went wrong. Aborting.")
+      input("Data downloading went wrong. Aborting.")
       return
 
     clearScreen()
       
-    print
+    print()
     if command:
       response = ecu.run_cmd(command,paramToSend)
     else:
       response = ecu.run_cmd(defaultCommand)
-    print
+    print()
 
     if "NR" in response:
-      print failMessage
+      print(failMessage)
     else:
-      print successMessage
+      print(successMessage)
 
-    print
-    ch = raw_input('Press ENTER to exit')
+    print()
+    ch = input('Press ENTER to exit')
 
   def makeDump(cmd, idents):
     fileRoot = et.Element("ScmRoot")
@@ -555,8 +555,8 @@ def run( elm, ecu, command, data ):
     try:
       dumpData = open(mod_globals.dumps_dir + ScmParam['FileName'], 'r')
     except:
-      print get_message_by_id('2194')
-      raw_input()
+      print(get_message_by_id('2194'))
+      input()
       return
     
     dumpDOMTree = xml.dom.minidom.parse(dumpData)
@@ -574,37 +574,37 @@ def run( elm, ecu, command, data ):
         paramToSend += dumpScmParam[k]
 
     if "ERROR" in paramToSend:
-      raw_input("Data downloading went wrong. Aborting.")
+      input("Data downloading went wrong. Aborting.")
       return
 
-    print '*'*80
-    print get_message_by_id('19802')
-    print '*'*80
-    print
+    print('*'*80)
+    print(get_message_by_id('19802'))
+    print('*'*80)
+    print()
 
-    ch = raw_input(confirm + ' <YES/NO>: ')
+    ch = input(confirm + ' <YES/NO>: ')
     while (ch.upper()!='YES') and (ch.upper()!='NO'):
-      ch = raw_input(confirm + ' <YES/NO>: ')
+      ch = input(confirm + ' <YES/NO>: ')
     if ch.upper()!='YES':
         return
 
     clearScreen()
       
-    print
+    print()
     response = ecu.run_cmd(dumpScmParam['Command'],paramToSend)
-    print
+    print()
 
     if "NR" in response:
-      print failMessage
+      print(failMessage)
     else:
-      print successMessage
+      print(successMessage)
 
-    print
-    ch = raw_input('Press ENTER to exit')
+    print()
+    ch = input('Press ENTER to exit')
 
 
   functions = OrderedDict()
-  for cmdKey in commands.keys():
+  for cmdKey in list(commands.keys()):
     if cmdKey == 'Cmd1':
       injectorsDict = OrderedDict()
       injectorsDict[get_message('Cylinder1', 0)] = commands['Cmd1']['command']
@@ -626,20 +626,20 @@ def run( elm, ecu, command, data ):
 
   infoMessage = get_message('Message1')
   
-  print mainText
-  print
-  print infoMessage
-  print
+  print(mainText)
+  print()
+  print(infoMessage)
+  print()
 
   notSupported = [7]
 
-  choice = Choice(buttons.values(), "Choose :")
+  choice = Choice(list(buttons.values()), "Choose :")
 
-  for key, value in buttons.iteritems():
+  for key, value in buttons.items():
     if choice[0] =='<exit>': return
     if value == choice[0]:
       if key in notSupported:
-        ch = raw_input("\nNot Supported yet. Press ENTER to exit")
+        ch = input("\nNot Supported yet. Press ENTER to exit")
       elif key == 'loadDump':
         loadDump()
       elif key == 1:
