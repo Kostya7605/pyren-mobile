@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+import sys
 
 import csv
 import os
@@ -193,7 +194,7 @@ def acf_getMTC( VIN, preferFile=False ):
   
   if vindata=='' or vindir=='':
     print("\n\nVIN has not found in databse\n\n")
-    exit()
+    sys.exit()
   vindir = vindir[:-3]
   platform = vindir[-4:-1]
   

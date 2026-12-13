@@ -210,7 +210,7 @@ class DDT_MON():
         d_type = ';SCALED;'+self.decu.datas[d].Unit
       of.write(d+d_type+'\n')
     of.close()
-    exit()
+    sys.exit()
   
   def loadInFile( self, infile ):
     print("Loading show list:"+infile+'\n')
@@ -356,7 +356,7 @@ def optParser():
     for port, desc, hwid in iterator:
       print("%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid))
     print("")
-    exit(2)
+    sys.exit(2)
   else:
     mod_globals.opt_port      = options.port
     mod_globals.opt_rate      = int(options.rate)
