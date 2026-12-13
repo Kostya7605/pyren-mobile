@@ -287,9 +287,18 @@ def main():
   if mod_globals.opt_can2:
     SEFname = "savedEcus2.p" 
 
+  demo_model_loaded = False
+  if mod_globals.opt_demo and len(mod_globals.opt_ecuid)==0:
+    # demo mode without an ECU list: choose a model and show all its ECUs
+    se.chooseModel( mod_globals.opt_car )
+    mod_globals.opt_ecuid = ','.join(sorted(se.allecus.keys()))
+    demo_model_loaded = True
+
   if mod_globals.opt_demo and len(mod_globals.opt_ecuid)>0:
     # demo mode with predefined ecu list
-    if 'tcom' in mod_globals.opt_ecuid.lower() or len(mod_globals.opt_ecuid)<4:
+    if demo_model_loaded:
+        pass
+    elif 'tcom' in mod_globals.opt_ecuid.lower() or len(mod_globals.opt_ecuid)<4:
         tcomid = ''.join([i for i in mod_globals.opt_ecuid if i.isdigit()])
         se.load_model_ECUs('Vehicles/TCOM_'+tcomid+'.xml')
         mod_globals.opt_ecuid = ','.join(sorted(se.allecus.keys()))
