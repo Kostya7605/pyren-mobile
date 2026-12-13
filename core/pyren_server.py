@@ -147,7 +147,11 @@ def main():
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind(('127.0.0.1', port))
     srv.listen(1)
-    sys.__stderr__.write('pyren_server listening on 127.0.0.1:%d\n' % port)
+    # On Android/iOS sys.stderr may be None: never let logging kill the server
+    try:
+        sys.__stderr__.write('pyren_server listening on 127.0.0.1:%d\n' % port)
+    except Exception:
+        pass
     while True:
         conn, _ = srv.accept()
         conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)

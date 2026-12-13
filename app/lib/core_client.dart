@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:serious_python/serious_python.dart';
 
 /// Talks to the embedded Python pyren core (core/pyren_server.py).
@@ -12,6 +13,7 @@ class PyrenCore {
   static const int uiPort = 8765;
 
   bool _started = false;
+  String? _runError;
   Socket? _sock;
   final _events = StreamController<Map<String, dynamic>>.broadcast();
 
@@ -24,13 +26,13 @@ class PyrenCore {
     if (!_started) {
       _started = true;
       // runs main.py / main.pyc from the packaged core (see core/main.py)
-      await SeriousPython.run(
+      _runError = await SeriousPython.run(
         environmentVariables: {'PYREN_UI_PORT': '$uiPort'},
       );
     }
     // Python needs a moment to boot on the first launch (unpacking on Android).
     Object? lastErr;
-    for (var i = 0; i < 120; i++) {
+    for (var i = 0; i < 60; i++) {
       try {
         final s = await Socket.connect(InternetAddress.loopbackIPv4, uiPort,
             timeout: const Duration(seconds: 1));
@@ -54,7 +56,13 @@ class PyrenCore {
         await Future.delayed(const Duration(milliseconds: 500));
       }
     }
-    throw Exception('Не вдалося запустити ядро pyren: $lastErr');
+    var log = '';
+    try {
+      final base = await getApplicationSupportDirectory();
+      final f = File('${base.path}/data/pyren_startup.log');
+      if (await f.exists()) log = await f.readAsString();
+    } catch (_) {}
+    throw Exception('Не вдалося запустити ядро pyren: $lastErr\n${_runError ?? ''}\n$log');
   }
 
   void _send(Map<String, dynamic> m) {
