@@ -154,7 +154,7 @@ if __name__ == "__main__":
           f = open(ugFileName,'wt')
           f.write( rf )
           f.close()
-    exit(0)
+    sys.exit(0)
 
   if sys.argv[1]=='HEX':
       lf = open(sys.argv[2], "rb")
@@ -164,7 +164,7 @@ if __name__ == "__main__":
         i = lf.tell()
         bytes = lf.read(2)
         if len(bytes)<2:
-          exit()
+          sys.exit()
 
         x = 0
         x = struct.unpack('<H', bytes)[0]

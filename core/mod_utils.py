@@ -19,6 +19,7 @@ import signal
 import atexit
 import subprocess
 import mod_globals
+import mod_ui
 try:
     import webbrowser
 except:
@@ -46,6 +47,9 @@ class KBHit:
         '''Creates a KBHit object that you can call to do various keyboard things.
         '''
 
+        if mod_ui.active():
+            return
+
         if os.name == 'nt':
             pass
         
@@ -69,6 +73,9 @@ class KBHit:
     def set_normal_term(self):
         ''' Resets to normal terminal.  On Windows this is a no-op.
         '''
+
+        if mod_ui.active():
+            return
         
         if os.name == 'nt':
             pass
@@ -82,6 +89,9 @@ class KBHit:
         ''' Returns a keyboard character after kbhit() has been called.
             Should not be called in the same program as getarrow().
         '''
+
+        if mod_ui.active():
+            return mod_ui.bridge().getch()
         
         s = ''
         
@@ -123,6 +133,8 @@ class KBHit:
     def kbhit(self):
         ''' Returns True if keyboard character was hit, False otherwise.
         '''
+        if mod_ui.active():
+            return mod_ui.bridge().kbhit()
         if os.name == 'nt':
             return msvcrt.kbhit()
         
@@ -133,8 +145,24 @@ class KBHit:
                 pass
             return dr != []
      
+def _ui_items(list):
+  items = []
+  c = 1
+  for s in list:
+    if s.lower()=='<up>' or s.lower()=='<exit>':
+      items.append(('Q', s))
+    else:
+      items.append((str(c), s))
+    c = c+1
+  return items
+
 def Choice(list, question ):
   '''Util for make simple choice'''
+  if mod_ui.active():
+    items = _ui_items(list)
+    ch = mod_ui.bridge().menu(items, question)
+    if ch=='cmd': mod_globals.opt_cmd = True
+    return [dict(items)[ch], ch]
   d = {};
   c = 1
   exitNumber = 0
@@ -162,6 +190,10 @@ def Choice(list, question ):
 
 def ChoiceLong(list, question, header = '' ):
   '''Util for make choice from long list'''
+  if mod_ui.active():
+    items = _ui_items(list)
+    ch = mod_ui.bridge().menu(items, question, header, long_list=True)
+    return [dict(items)[ch], ch]
   d = {};
   c = 1
   exitNumber = 0
@@ -223,6 +255,19 @@ def ChoiceLong(list, question, header = '' ):
 
 def ChoiceFromDict(dict, question, showId = True ):
   '''Util for make choice from dictionary'''
+  if mod_ui.active():
+    items = []
+    keymap = {}
+    c = 1
+    for k in sorted(dict.keys()):
+      if k.lower()=='<up>' or k.lower()=='<exit>':
+        items.append(('Q', dict[k])); keymap['Q'] = k
+      else:
+        label = ("(%s) %s" % (k, dict[k])) if showId else dict[k]
+        items.append((str(c), label)); keymap[str(c)] = k
+      c = c+1
+    ch = mod_ui.bridge().menu(items, question)
+    return [keymap[ch], ch]
   d = {};
   c = 1
   exitNumber = 0
@@ -252,23 +297,21 @@ def ChoiceFromDict(dict, question, showId = True ):
       return [d[ch],ch]
       
 def pyren_encode( inp ):
-  if mod_globals.os == 'android':
-    return inp.encode('utf-8', errors='replace')
-  else:
-    return inp.encode(sys.stdout.encoding, errors='replace')
+  # Python 3: text is always str; keep the helper for compatibility
+  if isinstance(inp, bytes):
+    return inp.decode('utf-8', errors='replace')
+  return inp
 
 def pyren_decode( inp ):
-  if mod_globals.os == 'android':
+  if isinstance(inp, bytes):
     return inp.decode('utf-8', errors='replace')
-  else:
-    return inp.decode(sys.stdout.encoding, errors='replace')
-    
+  return inp
+
 def pyren_decode_i( inp ):
-  if mod_globals.os == 'android':
+  if isinstance(inp, bytes):
     return inp.decode('utf-8', errors='ignore')
-  else:
-    return inp.decode(sys.stdout.encoding, errors='ignore')
-    
+  return inp
+
 def clearScreen():
   # https://docs.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences
   # [2J   - clear entire screen
@@ -450,7 +493,7 @@ def getVIN( de, elm, getFirst = False ):
 
   if len(l_vin)==0 and not getFirst:
     print("ERROR!!! Can't find any VIN. Check connection")
-    exit()
+    sys.exit()
   
   if len(l_vin)<2:
     try:

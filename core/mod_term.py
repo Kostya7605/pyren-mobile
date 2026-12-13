@@ -270,7 +270,7 @@ def optParser():
     for port, desc, hwid in iterator:
       print("%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid))
     print("")
-    exit(2)
+    sys.exit(2)
   else:
     mod_globals.opt_port      = options.port
     mod_globals.opt_rate      = int(options.rate)
@@ -398,15 +398,16 @@ class FileChooser():
 
         if mod_globals.os != 'android':
             try:
-                # Python2
-                import tkinter as tk
-                import tkinter.ttk
-                import tkinter.filedialog as filedialog
-            except ImportError:
-                # Python3
                 import tkinter as tk
                 import tkinter.ttk as ttk
-                import tkinter.filedialog as filedialog
+                import tkinter.font
+                import tkinter.messagebox
+                import tkinter.filedialog
+                import tkinter.simpledialog
+            except ImportError:
+                # no Tk on mobile: DDT graphical screens are unavailable
+                tk = None
+                ttk = None
 
             root = tk.Tk()
             root.withdraw()

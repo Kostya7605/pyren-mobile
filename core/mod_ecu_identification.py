@@ -17,7 +17,7 @@ def get_identification( id, mn, se, elm, calc, raw = False ):
     comp = comp.replace(m, hex_val)
   id.value = calc.calculate(comp)
   ######
-  if id.type=='CSTRING' and type(id.value) is str:
+  if id.type=='CSTRING' and type(id.value) is bytes:
     id.value = id.value.decode('ascii', 'ignore')
   ###### 
   if mod_globals.os=='android':

@@ -49,7 +49,7 @@ def playScenario(command, ecu, elm):
   if not mod_db_manager.file_in_clip(os.path.join(path,scenarioData)):
     return
     
-  lines = [line.rstrip('\n') for line in mod_db_manager.get_file_from_clip(os.path.join(path,scenarioData))]
+  lines = [line.decode('utf-8', errors='replace').rstrip('\r\n') for line in mod_db_manager.get_file_from_clip(os.path.join(path,scenarioData))]
   
   for l in lines:
     pa = re.compile(r'name=\"(\w+)\"\s+value=\"(\w+)\"')

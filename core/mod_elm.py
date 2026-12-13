@@ -216,7 +216,7 @@ class Port:
                     print("%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode ("windows-1251"), hwid))
                 print("")
                 mod_globals.opt_demo = True
-                exit (2)
+                sys.exit(2)
             # print self.hdr.BAUDRATES
             self.check_elm ()
         

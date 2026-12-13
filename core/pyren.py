@@ -6,7 +6,11 @@ import mod_db_manager
 
 mod_globals.os = os.name
 
-os.chdir(os.path.dirname(os.path.realpath(sys.argv[0])))
+# PYREN_WORKDIR: writable folder with databases, cache and logs (mobile app)
+if os.environ.get('PYREN_WORKDIR'):
+  os.chdir(os.environ['PYREN_WORKDIR'])
+else:
+  os.chdir(os.path.dirname(os.path.realpath(sys.argv[0])))
 
 import pickle
 
@@ -46,10 +50,8 @@ if mod_globals.os != 'android':
     from serial.tools  import list_ports
     #import ply
   except ImportError:
-    print("\n\n\n\tPleas install additional modules")
-    print("\t\t>sudo easy_install pyserial")
-    #print "\t\t>sudo easy_install ply"
-    sys.exit()
+    # no pyserial: only WiFi/Bluetooth sockets are available (mobile app)
+    list_ports = None
     
 import mod_utils
 import mod_ddt_utils
@@ -68,10 +70,11 @@ def optParser():
 
   parser = argparse.ArgumentParser(
     #usage = "%prog -p <port> [options]",
-    version="pyRen Version 0.9.q",
     description = "pyRen - python program for diagnostic Renault cars"
   )
   
+  parser.add_argument('--version', action='version', version="pyRen Version 0.9.q")
+
   parser.add_argument('-p',
       help="ELM327 com port name",
       dest="port",
@@ -218,13 +221,15 @@ def optParser():
   
   if not options.port and mod_globals.os != 'android':
     parser.print_help()
+    if list_ports is None:
+      sys.exit(2)
     iterator = sorted(list(list_ports.comports()))
     print("")
     print("Available COM ports:")
     for port, desc, hwid in iterator:
       print("%-30s \n\tdesc: %s \n\thwid: %s" % (port,desc.decode("windows-1251"),hwid))
     print("")
-    exit(2)
+    sys.exit(2)
   else:
     mod_globals.opt_port      = options.port
     mod_globals.opt_ecuid     = options.ecuid
@@ -282,9 +287,18 @@ def main():
   if mod_globals.opt_can2:
     SEFname = "savedEcus2.p" 
 
+  demo_model_loaded = False
+  if mod_globals.opt_demo and len(mod_globals.opt_ecuid)==0:
+    # demo mode without an ECU list: choose a model and show all its ECUs
+    se.chooseModel( mod_globals.opt_car )
+    mod_globals.opt_ecuid = ','.join(sorted(se.allecus.keys()))
+    demo_model_loaded = True
+
   if mod_globals.opt_demo and len(mod_globals.opt_ecuid)>0:
     # demo mode with predefined ecu list
-    if 'tcom' in mod_globals.opt_ecuid.lower() or len(mod_globals.opt_ecuid)<4:
+    if demo_model_loaded:
+        pass
+    elif 'tcom' in mod_globals.opt_ecuid.lower() or len(mod_globals.opt_ecuid)<4:
         tcomid = ''.join([i for i in mod_globals.opt_ecuid if i.isdigit()])
         se.load_model_ECUs('Vehicles/TCOM_'+tcomid+'.xml')
         mod_globals.opt_ecuid = ','.join(sorted(se.allecus.keys()))

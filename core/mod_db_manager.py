@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+import sys
 
 import os
 import re
@@ -45,7 +46,7 @@ def find_DBs():
     if mod_globals.os == 'android':
         if not clip_found:
             print("ERROR: CLIP DB not found")
-            exit()
+            sys.exit()
         else:
             return
 
@@ -75,7 +76,7 @@ def find_DBs():
             mod_globals.opt_ddt = True
 
     #check cache version
-    verfilename = "./cache/version09r_fix#2.txt"
+    verfilename = "./cache/version09r_py3.txt"
     if not os.path.isfile(verfilename):
         #if the cache has old version then we should clear it
         for root, dirs, files in os.walk("./cache"):
@@ -106,13 +107,13 @@ def find_DBs():
 
     if not clip_found and not ddt_found:
         print("ERROR: Neither CLIP nor DDT DB not found")
-        exit()
+        sys.exit()
     else:
         return
 
 def saveDBver(verfilename):
     # create new version file
-    verfile = open(verfilename, "wb")
+    verfile = open(verfilename, "w")
     verfile.write(':'.join([mod_globals.cliproot, mod_globals.ddtroot]) + '\n')
     verfile.write("Do not remove me if you have v0.9.q or above.\n")
     verfile.close()
@@ -137,16 +138,8 @@ def get_file_list_from_clip( pattern ):
     return res
 
 def get_file_from_clip( filename ):
-    if (filename.lower().endswith('bqm')
-            or '/sg' in filename.lower() \
-            or '\\sg' in filename.lower()):
-        mode = 'rb'
-    else:
-        mode = 'r'
-
-    if (mod_globals.os == 'android'
-            or mod_globals.clip_arc != ''):
-        mode = 'r'
+    # Python 3: always binary; XML parsers and optfile read bytes
+    mode = 'rb'
 
     if mod_globals.clip_arc=='':
         return open(os.path.join(mod_globals.cliproot, filename), mode)
@@ -154,13 +147,13 @@ def get_file_from_clip( filename ):
         if filename.startswith('../'):
             filename = filename[3:]
         try:
-            f = mod_globals.clip_arc.open(filename, mode)
+            f = mod_globals.clip_arc.open(filename, 'r')
             return f
         except:
             fn = filename.split('/')[-1]
             lfn = fn.lower()
             filename = filename.replace(fn,lfn)
-            return mod_globals.clip_arc.open(filename, mode)
+            return mod_globals.clip_arc.open(filename, 'r')
 
 def file_in_clip( pattern ):
     if mod_globals.clip_arc=='':
@@ -216,7 +209,7 @@ def path_in_ddt( pattern ):
 
 def get_file_from_ddt( filename ):
     if mod_globals.ddt_arc=='':
-        return open(os.path.join(mod_globals.ddtroot, filename), 'r')
+        return open(os.path.join(mod_globals.ddtroot, filename), 'rb')
     else:
         return mod_globals.ddt_arc.open(filename, 'r')
 

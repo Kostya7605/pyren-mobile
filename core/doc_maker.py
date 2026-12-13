@@ -762,7 +762,7 @@ def main():
 
   if allvin!="":
     acf_buildFull(allvin)
-    exit()
+    sys.exit()
 
   '''If MTC database does not exists then demo mode'''
   if  not os.path.exists('../BVMEXTRACTION'):
