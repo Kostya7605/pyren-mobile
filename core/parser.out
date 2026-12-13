@@ -1,0 +1,2464 @@
+Created by PLY version 3.8 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> statement
+Rule 1     statement -> expression
+Rule 2     expression -> expression MINUS expression
+Rule 3     expression -> expression TIMES expression
+Rule 4     expression -> expression DIVIDE expression
+Rule 5     expression -> expression EXP expression
+Rule 6     expression -> expression BAND expression
+Rule 7     expression -> expression PLUS expression
+Rule 8     expression -> MINUS expression
+Rule 9     expression -> expression EQUALS expression
+Rule 10    expression -> expression NEQ expression
+Rule 11    expression -> expression LE expression
+Rule 12    expression -> expression LT expression
+Rule 13    expression -> expression GE expression
+Rule 14    expression -> expression GT expression
+Rule 15    expression -> expression OR expression
+Rule 16    expression -> expression AND expression
+Rule 17    expression -> expression SHIFT expression
+Rule 18    expression -> expression QUEST expression DOTS expression
+Rule 19    expression -> STRCONST
+Rule 20    expression -> HEXTODEC
+Rule 21    expression -> HEXTOSTR
+Rule 22    expression -> HEXTOASCII
+Rule 23    expression -> LPAREN expression RPAREN
+Rule 24    expression -> NUMBER
+Rule 25    expression -> HEX
+Rule 26    expression -> HEXSTR
+Rule 27    expression -> FLOAT
+Rule 28    expression -> NAME
+
+Terminals, with rules where they appear
+
+AND                  : 16
+BAND                 : 6
+DIVIDE               : 4
+DOTS                 : 18
+EQUALS               : 9
+EXP                  : 5
+FLOAT                : 27
+GE                   : 13
+GT                   : 14
+HEX                  : 25
+HEXSTR               : 26
+HEXTOASCII           : 22
+HEXTODEC             : 20
+HEXTOSTR             : 21
+LE                   : 11
+LPAREN               : 23
+LT                   : 12
+MINUS                : 2 8
+NAME                 : 28
+NEQ                  : 10
+NUMBER               : 24
+OR                   : 15
+PLUS                 : 7
+QUEST                : 18
+RPAREN               : 23
+SHIFT                : 17
+STRCONST             : 19
+TIMES                : 3
+error                : 
+
+Nonterminals, with rules where they appear
+
+expression           : 1 2 2 3 3 4 4 5 5 6 6 7 7 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15 16 16 17 17 18 18 18 23
+statement            : 0
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . statement
+    (1) statement -> . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    statement                      shift and go to state 1
+    expression                     shift and go to state 2
+
+state 1
+
+    (0) S' -> statement .
+
+
+
+state 2
+
+    (1) statement -> expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    $end            reduce using rule 1 (statement -> expression .)
+    MINUS           shift and go to state 14
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    BAND            shift and go to state 18
+    PLUS            shift and go to state 19
+    EQUALS          shift and go to state 20
+    NEQ             shift and go to state 21
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+    QUEST           shift and go to state 29
+
+
+state 3
+
+    (8) expression -> MINUS . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 30
+
+state 4
+
+    (19) expression -> STRCONST .
+
+    MINUS           reduce using rule 19 (expression -> STRCONST .)
+    TIMES           reduce using rule 19 (expression -> STRCONST .)
+    DIVIDE          reduce using rule 19 (expression -> STRCONST .)
+    EXP             reduce using rule 19 (expression -> STRCONST .)
+    BAND            reduce using rule 19 (expression -> STRCONST .)
+    PLUS            reduce using rule 19 (expression -> STRCONST .)
+    EQUALS          reduce using rule 19 (expression -> STRCONST .)
+    NEQ             reduce using rule 19 (expression -> STRCONST .)
+    LE              reduce using rule 19 (expression -> STRCONST .)
+    LT              reduce using rule 19 (expression -> STRCONST .)
+    GE              reduce using rule 19 (expression -> STRCONST .)
+    GT              reduce using rule 19 (expression -> STRCONST .)
+    OR              reduce using rule 19 (expression -> STRCONST .)
+    AND             reduce using rule 19 (expression -> STRCONST .)
+    SHIFT           reduce using rule 19 (expression -> STRCONST .)
+    QUEST           reduce using rule 19 (expression -> STRCONST .)
+    $end            reduce using rule 19 (expression -> STRCONST .)
+    RPAREN          reduce using rule 19 (expression -> STRCONST .)
+    DOTS            reduce using rule 19 (expression -> STRCONST .)
+
+
+state 5
+
+    (20) expression -> HEXTODEC .
+
+    MINUS           reduce using rule 20 (expression -> HEXTODEC .)
+    TIMES           reduce using rule 20 (expression -> HEXTODEC .)
+    DIVIDE          reduce using rule 20 (expression -> HEXTODEC .)
+    EXP             reduce using rule 20 (expression -> HEXTODEC .)
+    BAND            reduce using rule 20 (expression -> HEXTODEC .)
+    PLUS            reduce using rule 20 (expression -> HEXTODEC .)
+    EQUALS          reduce using rule 20 (expression -> HEXTODEC .)
+    NEQ             reduce using rule 20 (expression -> HEXTODEC .)
+    LE              reduce using rule 20 (expression -> HEXTODEC .)
+    LT              reduce using rule 20 (expression -> HEXTODEC .)
+    GE              reduce using rule 20 (expression -> HEXTODEC .)
+    GT              reduce using rule 20 (expression -> HEXTODEC .)
+    OR              reduce using rule 20 (expression -> HEXTODEC .)
+    AND             reduce using rule 20 (expression -> HEXTODEC .)
+    SHIFT           reduce using rule 20 (expression -> HEXTODEC .)
+    QUEST           reduce using rule 20 (expression -> HEXTODEC .)
+    $end            reduce using rule 20 (expression -> HEXTODEC .)
+    RPAREN          reduce using rule 20 (expression -> HEXTODEC .)
+    DOTS            reduce using rule 20 (expression -> HEXTODEC .)
+
+
+state 6
+
+    (21) expression -> HEXTOSTR .
+
+    MINUS           reduce using rule 21 (expression -> HEXTOSTR .)
+    TIMES           reduce using rule 21 (expression -> HEXTOSTR .)
+    DIVIDE          reduce using rule 21 (expression -> HEXTOSTR .)
+    EXP             reduce using rule 21 (expression -> HEXTOSTR .)
+    BAND            reduce using rule 21 (expression -> HEXTOSTR .)
+    PLUS            reduce using rule 21 (expression -> HEXTOSTR .)
+    EQUALS          reduce using rule 21 (expression -> HEXTOSTR .)
+    NEQ             reduce using rule 21 (expression -> HEXTOSTR .)
+    LE              reduce using rule 21 (expression -> HEXTOSTR .)
+    LT              reduce using rule 21 (expression -> HEXTOSTR .)
+    GE              reduce using rule 21 (expression -> HEXTOSTR .)
+    GT              reduce using rule 21 (expression -> HEXTOSTR .)
+    OR              reduce using rule 21 (expression -> HEXTOSTR .)
+    AND             reduce using rule 21 (expression -> HEXTOSTR .)
+    SHIFT           reduce using rule 21 (expression -> HEXTOSTR .)
+    QUEST           reduce using rule 21 (expression -> HEXTOSTR .)
+    $end            reduce using rule 21 (expression -> HEXTOSTR .)
+    RPAREN          reduce using rule 21 (expression -> HEXTOSTR .)
+    DOTS            reduce using rule 21 (expression -> HEXTOSTR .)
+
+
+state 7
+
+    (22) expression -> HEXTOASCII .
+
+    MINUS           reduce using rule 22 (expression -> HEXTOASCII .)
+    TIMES           reduce using rule 22 (expression -> HEXTOASCII .)
+    DIVIDE          reduce using rule 22 (expression -> HEXTOASCII .)
+    EXP             reduce using rule 22 (expression -> HEXTOASCII .)
+    BAND            reduce using rule 22 (expression -> HEXTOASCII .)
+    PLUS            reduce using rule 22 (expression -> HEXTOASCII .)
+    EQUALS          reduce using rule 22 (expression -> HEXTOASCII .)
+    NEQ             reduce using rule 22 (expression -> HEXTOASCII .)
+    LE              reduce using rule 22 (expression -> HEXTOASCII .)
+    LT              reduce using rule 22 (expression -> HEXTOASCII .)
+    GE              reduce using rule 22 (expression -> HEXTOASCII .)
+    GT              reduce using rule 22 (expression -> HEXTOASCII .)
+    OR              reduce using rule 22 (expression -> HEXTOASCII .)
+    AND             reduce using rule 22 (expression -> HEXTOASCII .)
+    SHIFT           reduce using rule 22 (expression -> HEXTOASCII .)
+    QUEST           reduce using rule 22 (expression -> HEXTOASCII .)
+    $end            reduce using rule 22 (expression -> HEXTOASCII .)
+    RPAREN          reduce using rule 22 (expression -> HEXTOASCII .)
+    DOTS            reduce using rule 22 (expression -> HEXTOASCII .)
+
+
+state 8
+
+    (23) expression -> LPAREN . expression RPAREN
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 31
+
+state 9
+
+    (24) expression -> NUMBER .
+
+    MINUS           reduce using rule 24 (expression -> NUMBER .)
+    TIMES           reduce using rule 24 (expression -> NUMBER .)
+    DIVIDE          reduce using rule 24 (expression -> NUMBER .)
+    EXP             reduce using rule 24 (expression -> NUMBER .)
+    BAND            reduce using rule 24 (expression -> NUMBER .)
+    PLUS            reduce using rule 24 (expression -> NUMBER .)
+    EQUALS          reduce using rule 24 (expression -> NUMBER .)
+    NEQ             reduce using rule 24 (expression -> NUMBER .)
+    LE              reduce using rule 24 (expression -> NUMBER .)
+    LT              reduce using rule 24 (expression -> NUMBER .)
+    GE              reduce using rule 24 (expression -> NUMBER .)
+    GT              reduce using rule 24 (expression -> NUMBER .)
+    OR              reduce using rule 24 (expression -> NUMBER .)
+    AND             reduce using rule 24 (expression -> NUMBER .)
+    SHIFT           reduce using rule 24 (expression -> NUMBER .)
+    QUEST           reduce using rule 24 (expression -> NUMBER .)
+    $end            reduce using rule 24 (expression -> NUMBER .)
+    RPAREN          reduce using rule 24 (expression -> NUMBER .)
+    DOTS            reduce using rule 24 (expression -> NUMBER .)
+
+
+state 10
+
+    (25) expression -> HEX .
+
+    MINUS           reduce using rule 25 (expression -> HEX .)
+    TIMES           reduce using rule 25 (expression -> HEX .)
+    DIVIDE          reduce using rule 25 (expression -> HEX .)
+    EXP             reduce using rule 25 (expression -> HEX .)
+    BAND            reduce using rule 25 (expression -> HEX .)
+    PLUS            reduce using rule 25 (expression -> HEX .)
+    EQUALS          reduce using rule 25 (expression -> HEX .)
+    NEQ             reduce using rule 25 (expression -> HEX .)
+    LE              reduce using rule 25 (expression -> HEX .)
+    LT              reduce using rule 25 (expression -> HEX .)
+    GE              reduce using rule 25 (expression -> HEX .)
+    GT              reduce using rule 25 (expression -> HEX .)
+    OR              reduce using rule 25 (expression -> HEX .)
+    AND             reduce using rule 25 (expression -> HEX .)
+    SHIFT           reduce using rule 25 (expression -> HEX .)
+    QUEST           reduce using rule 25 (expression -> HEX .)
+    $end            reduce using rule 25 (expression -> HEX .)
+    RPAREN          reduce using rule 25 (expression -> HEX .)
+    DOTS            reduce using rule 25 (expression -> HEX .)
+
+
+state 11
+
+    (26) expression -> HEXSTR .
+
+    MINUS           reduce using rule 26 (expression -> HEXSTR .)
+    TIMES           reduce using rule 26 (expression -> HEXSTR .)
+    DIVIDE          reduce using rule 26 (expression -> HEXSTR .)
+    EXP             reduce using rule 26 (expression -> HEXSTR .)
+    BAND            reduce using rule 26 (expression -> HEXSTR .)
+    PLUS            reduce using rule 26 (expression -> HEXSTR .)
+    EQUALS          reduce using rule 26 (expression -> HEXSTR .)
+    NEQ             reduce using rule 26 (expression -> HEXSTR .)
+    LE              reduce using rule 26 (expression -> HEXSTR .)
+    LT              reduce using rule 26 (expression -> HEXSTR .)
+    GE              reduce using rule 26 (expression -> HEXSTR .)
+    GT              reduce using rule 26 (expression -> HEXSTR .)
+    OR              reduce using rule 26 (expression -> HEXSTR .)
+    AND             reduce using rule 26 (expression -> HEXSTR .)
+    SHIFT           reduce using rule 26 (expression -> HEXSTR .)
+    QUEST           reduce using rule 26 (expression -> HEXSTR .)
+    $end            reduce using rule 26 (expression -> HEXSTR .)
+    RPAREN          reduce using rule 26 (expression -> HEXSTR .)
+    DOTS            reduce using rule 26 (expression -> HEXSTR .)
+
+
+state 12
+
+    (27) expression -> FLOAT .
+
+    MINUS           reduce using rule 27 (expression -> FLOAT .)
+    TIMES           reduce using rule 27 (expression -> FLOAT .)
+    DIVIDE          reduce using rule 27 (expression -> FLOAT .)
+    EXP             reduce using rule 27 (expression -> FLOAT .)
+    BAND            reduce using rule 27 (expression -> FLOAT .)
+    PLUS            reduce using rule 27 (expression -> FLOAT .)
+    EQUALS          reduce using rule 27 (expression -> FLOAT .)
+    NEQ             reduce using rule 27 (expression -> FLOAT .)
+    LE              reduce using rule 27 (expression -> FLOAT .)
+    LT              reduce using rule 27 (expression -> FLOAT .)
+    GE              reduce using rule 27 (expression -> FLOAT .)
+    GT              reduce using rule 27 (expression -> FLOAT .)
+    OR              reduce using rule 27 (expression -> FLOAT .)
+    AND             reduce using rule 27 (expression -> FLOAT .)
+    SHIFT           reduce using rule 27 (expression -> FLOAT .)
+    QUEST           reduce using rule 27 (expression -> FLOAT .)
+    $end            reduce using rule 27 (expression -> FLOAT .)
+    RPAREN          reduce using rule 27 (expression -> FLOAT .)
+    DOTS            reduce using rule 27 (expression -> FLOAT .)
+
+
+state 13
+
+    (28) expression -> NAME .
+
+    MINUS           reduce using rule 28 (expression -> NAME .)
+    TIMES           reduce using rule 28 (expression -> NAME .)
+    DIVIDE          reduce using rule 28 (expression -> NAME .)
+    EXP             reduce using rule 28 (expression -> NAME .)
+    BAND            reduce using rule 28 (expression -> NAME .)
+    PLUS            reduce using rule 28 (expression -> NAME .)
+    EQUALS          reduce using rule 28 (expression -> NAME .)
+    NEQ             reduce using rule 28 (expression -> NAME .)
+    LE              reduce using rule 28 (expression -> NAME .)
+    LT              reduce using rule 28 (expression -> NAME .)
+    GE              reduce using rule 28 (expression -> NAME .)
+    GT              reduce using rule 28 (expression -> NAME .)
+    OR              reduce using rule 28 (expression -> NAME .)
+    AND             reduce using rule 28 (expression -> NAME .)
+    SHIFT           reduce using rule 28 (expression -> NAME .)
+    QUEST           reduce using rule 28 (expression -> NAME .)
+    $end            reduce using rule 28 (expression -> NAME .)
+    RPAREN          reduce using rule 28 (expression -> NAME .)
+    DOTS            reduce using rule 28 (expression -> NAME .)
+
+
+state 14
+
+    (2) expression -> expression MINUS . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 32
+
+state 15
+
+    (3) expression -> expression TIMES . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 33
+
+state 16
+
+    (4) expression -> expression DIVIDE . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 34
+
+state 17
+
+    (5) expression -> expression EXP . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 35
+
+state 18
+
+    (6) expression -> expression BAND . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 36
+
+state 19
+
+    (7) expression -> expression PLUS . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 37
+
+state 20
+
+    (9) expression -> expression EQUALS . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 38
+
+state 21
+
+    (10) expression -> expression NEQ . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 39
+
+state 22
+
+    (11) expression -> expression LE . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 40
+
+state 23
+
+    (12) expression -> expression LT . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 41
+
+state 24
+
+    (13) expression -> expression GE . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 42
+
+state 25
+
+    (14) expression -> expression GT . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 43
+
+state 26
+
+    (15) expression -> expression OR . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 44
+
+state 27
+
+    (16) expression -> expression AND . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 45
+
+state 28
+
+    (17) expression -> expression SHIFT . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 46
+
+state 29
+
+    (18) expression -> expression QUEST . expression DOTS expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 47
+
+state 30
+
+    (8) expression -> MINUS expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 8 (expression -> MINUS expression .)
+    TIMES           reduce using rule 8 (expression -> MINUS expression .)
+    DIVIDE          reduce using rule 8 (expression -> MINUS expression .)
+    EXP             reduce using rule 8 (expression -> MINUS expression .)
+    BAND            reduce using rule 8 (expression -> MINUS expression .)
+    PLUS            reduce using rule 8 (expression -> MINUS expression .)
+    EQUALS          reduce using rule 8 (expression -> MINUS expression .)
+    NEQ             reduce using rule 8 (expression -> MINUS expression .)
+    LE              reduce using rule 8 (expression -> MINUS expression .)
+    LT              reduce using rule 8 (expression -> MINUS expression .)
+    GE              reduce using rule 8 (expression -> MINUS expression .)
+    GT              reduce using rule 8 (expression -> MINUS expression .)
+    OR              reduce using rule 8 (expression -> MINUS expression .)
+    AND             reduce using rule 8 (expression -> MINUS expression .)
+    SHIFT           reduce using rule 8 (expression -> MINUS expression .)
+    QUEST           reduce using rule 8 (expression -> MINUS expression .)
+    $end            reduce using rule 8 (expression -> MINUS expression .)
+    RPAREN          reduce using rule 8 (expression -> MINUS expression .)
+    DOTS            reduce using rule 8 (expression -> MINUS expression .)
+
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! LE              [ shift and go to state 22 ]
+  ! LT              [ shift and go to state 23 ]
+  ! GE              [ shift and go to state 24 ]
+  ! GT              [ shift and go to state 25 ]
+  ! OR              [ shift and go to state 26 ]
+  ! AND             [ shift and go to state 27 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 31
+
+    (23) expression -> LPAREN expression . RPAREN
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    RPAREN          shift and go to state 48
+    MINUS           shift and go to state 14
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    BAND            shift and go to state 18
+    PLUS            shift and go to state 19
+    EQUALS          shift and go to state 20
+    NEQ             shift and go to state 21
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+    QUEST           shift and go to state 29
+
+
+state 32
+
+    (2) expression -> expression MINUS expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 2 (expression -> expression MINUS expression .)
+    BAND            reduce using rule 2 (expression -> expression MINUS expression .)
+    PLUS            reduce using rule 2 (expression -> expression MINUS expression .)
+    EQUALS          reduce using rule 2 (expression -> expression MINUS expression .)
+    NEQ             reduce using rule 2 (expression -> expression MINUS expression .)
+    QUEST           reduce using rule 2 (expression -> expression MINUS expression .)
+    $end            reduce using rule 2 (expression -> expression MINUS expression .)
+    RPAREN          reduce using rule 2 (expression -> expression MINUS expression .)
+    DOTS            reduce using rule 2 (expression -> expression MINUS expression .)
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+
+  ! TIMES           [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! DIVIDE          [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! EXP             [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! LE              [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! LT              [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! GE              [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! GT              [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! OR              [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! AND             [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! SHIFT           [ reduce using rule 2 (expression -> expression MINUS expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 33
+
+    (3) expression -> expression TIMES expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 3 (expression -> expression TIMES expression .)
+    TIMES           reduce using rule 3 (expression -> expression TIMES expression .)
+    DIVIDE          reduce using rule 3 (expression -> expression TIMES expression .)
+    BAND            reduce using rule 3 (expression -> expression TIMES expression .)
+    PLUS            reduce using rule 3 (expression -> expression TIMES expression .)
+    EQUALS          reduce using rule 3 (expression -> expression TIMES expression .)
+    NEQ             reduce using rule 3 (expression -> expression TIMES expression .)
+    QUEST           reduce using rule 3 (expression -> expression TIMES expression .)
+    $end            reduce using rule 3 (expression -> expression TIMES expression .)
+    RPAREN          reduce using rule 3 (expression -> expression TIMES expression .)
+    DOTS            reduce using rule 3 (expression -> expression TIMES expression .)
+    EXP             shift and go to state 17
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+
+  ! EXP             [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! LE              [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! LT              [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! GE              [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! GT              [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! OR              [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! AND             [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! SHIFT           [ reduce using rule 3 (expression -> expression TIMES expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 34
+
+    (4) expression -> expression DIVIDE expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 4 (expression -> expression DIVIDE expression .)
+    TIMES           reduce using rule 4 (expression -> expression DIVIDE expression .)
+    DIVIDE          reduce using rule 4 (expression -> expression DIVIDE expression .)
+    BAND            reduce using rule 4 (expression -> expression DIVIDE expression .)
+    PLUS            reduce using rule 4 (expression -> expression DIVIDE expression .)
+    EQUALS          reduce using rule 4 (expression -> expression DIVIDE expression .)
+    NEQ             reduce using rule 4 (expression -> expression DIVIDE expression .)
+    QUEST           reduce using rule 4 (expression -> expression DIVIDE expression .)
+    $end            reduce using rule 4 (expression -> expression DIVIDE expression .)
+    RPAREN          reduce using rule 4 (expression -> expression DIVIDE expression .)
+    DOTS            reduce using rule 4 (expression -> expression DIVIDE expression .)
+    EXP             shift and go to state 17
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+
+  ! EXP             [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! LE              [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! LT              [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! GE              [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! GT              [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! OR              [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! AND             [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! SHIFT           [ reduce using rule 4 (expression -> expression DIVIDE expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 35
+
+    (5) expression -> expression EXP expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 5 (expression -> expression EXP expression .)
+    TIMES           reduce using rule 5 (expression -> expression EXP expression .)
+    DIVIDE          reduce using rule 5 (expression -> expression EXP expression .)
+    EXP             reduce using rule 5 (expression -> expression EXP expression .)
+    BAND            reduce using rule 5 (expression -> expression EXP expression .)
+    PLUS            reduce using rule 5 (expression -> expression EXP expression .)
+    EQUALS          reduce using rule 5 (expression -> expression EXP expression .)
+    NEQ             reduce using rule 5 (expression -> expression EXP expression .)
+    QUEST           reduce using rule 5 (expression -> expression EXP expression .)
+    $end            reduce using rule 5 (expression -> expression EXP expression .)
+    RPAREN          reduce using rule 5 (expression -> expression EXP expression .)
+    DOTS            reduce using rule 5 (expression -> expression EXP expression .)
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+
+  ! LE              [ reduce using rule 5 (expression -> expression EXP expression .) ]
+  ! LT              [ reduce using rule 5 (expression -> expression EXP expression .) ]
+  ! GE              [ reduce using rule 5 (expression -> expression EXP expression .) ]
+  ! GT              [ reduce using rule 5 (expression -> expression EXP expression .) ]
+  ! OR              [ reduce using rule 5 (expression -> expression EXP expression .) ]
+  ! AND             [ reduce using rule 5 (expression -> expression EXP expression .) ]
+  ! SHIFT           [ reduce using rule 5 (expression -> expression EXP expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 36
+
+    (6) expression -> expression BAND expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+  ! shift/reduce conflict for EXP resolved as shift
+  ! shift/reduce conflict for BAND resolved as shift
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for EQUALS resolved as shift
+  ! shift/reduce conflict for NEQ resolved as shift
+  ! shift/reduce conflict for LE resolved as shift
+  ! shift/reduce conflict for LT resolved as shift
+  ! shift/reduce conflict for GE resolved as shift
+  ! shift/reduce conflict for GT resolved as shift
+  ! shift/reduce conflict for OR resolved as shift
+  ! shift/reduce conflict for AND resolved as shift
+  ! shift/reduce conflict for SHIFT resolved as shift
+  ! shift/reduce conflict for QUEST resolved as shift
+    $end            reduce using rule 6 (expression -> expression BAND expression .)
+    RPAREN          reduce using rule 6 (expression -> expression BAND expression .)
+    DOTS            reduce using rule 6 (expression -> expression BAND expression .)
+    MINUS           shift and go to state 14
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    BAND            shift and go to state 18
+    PLUS            shift and go to state 19
+    EQUALS          shift and go to state 20
+    NEQ             shift and go to state 21
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+    QUEST           shift and go to state 29
+
+  ! MINUS           [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! TIMES           [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! DIVIDE          [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! EXP             [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! BAND            [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! PLUS            [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! EQUALS          [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! NEQ             [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! LE              [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! LT              [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! GE              [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! GT              [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! OR              [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! AND             [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! SHIFT           [ reduce using rule 6 (expression -> expression BAND expression .) ]
+  ! QUEST           [ reduce using rule 6 (expression -> expression BAND expression .) ]
+
+
+state 37
+
+    (7) expression -> expression PLUS expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 7 (expression -> expression PLUS expression .)
+    BAND            reduce using rule 7 (expression -> expression PLUS expression .)
+    PLUS            reduce using rule 7 (expression -> expression PLUS expression .)
+    EQUALS          reduce using rule 7 (expression -> expression PLUS expression .)
+    NEQ             reduce using rule 7 (expression -> expression PLUS expression .)
+    QUEST           reduce using rule 7 (expression -> expression PLUS expression .)
+    $end            reduce using rule 7 (expression -> expression PLUS expression .)
+    RPAREN          reduce using rule 7 (expression -> expression PLUS expression .)
+    DOTS            reduce using rule 7 (expression -> expression PLUS expression .)
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+
+  ! TIMES           [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! DIVIDE          [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! EXP             [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! LE              [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! LT              [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! GE              [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! GT              [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! OR              [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! AND             [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! SHIFT           [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 38
+
+    (9) expression -> expression EQUALS expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+  ! shift/reduce conflict for EXP resolved as shift
+  ! shift/reduce conflict for BAND resolved as shift
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for EQUALS resolved as shift
+  ! shift/reduce conflict for NEQ resolved as shift
+  ! shift/reduce conflict for LE resolved as shift
+  ! shift/reduce conflict for LT resolved as shift
+  ! shift/reduce conflict for GE resolved as shift
+  ! shift/reduce conflict for GT resolved as shift
+  ! shift/reduce conflict for OR resolved as shift
+  ! shift/reduce conflict for AND resolved as shift
+  ! shift/reduce conflict for SHIFT resolved as shift
+  ! shift/reduce conflict for QUEST resolved as shift
+    $end            reduce using rule 9 (expression -> expression EQUALS expression .)
+    RPAREN          reduce using rule 9 (expression -> expression EQUALS expression .)
+    DOTS            reduce using rule 9 (expression -> expression EQUALS expression .)
+    MINUS           shift and go to state 14
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    BAND            shift and go to state 18
+    PLUS            shift and go to state 19
+    EQUALS          shift and go to state 20
+    NEQ             shift and go to state 21
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+    QUEST           shift and go to state 29
+
+  ! MINUS           [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! TIMES           [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! DIVIDE          [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! EXP             [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! BAND            [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! PLUS            [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! EQUALS          [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! NEQ             [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! LE              [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! LT              [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! GE              [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! GT              [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! OR              [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! AND             [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! SHIFT           [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+  ! QUEST           [ reduce using rule 9 (expression -> expression EQUALS expression .) ]
+
+
+state 39
+
+    (10) expression -> expression NEQ expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+  ! shift/reduce conflict for EXP resolved as shift
+  ! shift/reduce conflict for BAND resolved as shift
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for EQUALS resolved as shift
+  ! shift/reduce conflict for NEQ resolved as shift
+  ! shift/reduce conflict for LE resolved as shift
+  ! shift/reduce conflict for LT resolved as shift
+  ! shift/reduce conflict for GE resolved as shift
+  ! shift/reduce conflict for GT resolved as shift
+  ! shift/reduce conflict for OR resolved as shift
+  ! shift/reduce conflict for AND resolved as shift
+  ! shift/reduce conflict for SHIFT resolved as shift
+  ! shift/reduce conflict for QUEST resolved as shift
+    $end            reduce using rule 10 (expression -> expression NEQ expression .)
+    RPAREN          reduce using rule 10 (expression -> expression NEQ expression .)
+    DOTS            reduce using rule 10 (expression -> expression NEQ expression .)
+    MINUS           shift and go to state 14
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    BAND            shift and go to state 18
+    PLUS            shift and go to state 19
+    EQUALS          shift and go to state 20
+    NEQ             shift and go to state 21
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+    QUEST           shift and go to state 29
+
+  ! MINUS           [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! TIMES           [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! DIVIDE          [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! EXP             [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! BAND            [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! PLUS            [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! EQUALS          [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! NEQ             [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! LE              [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! LT              [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! GE              [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! GT              [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! OR              [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! AND             [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! SHIFT           [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+  ! QUEST           [ reduce using rule 10 (expression -> expression NEQ expression .) ]
+
+
+state 40
+
+    (11) expression -> expression LE expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 11 (expression -> expression LE expression .)
+    TIMES           reduce using rule 11 (expression -> expression LE expression .)
+    DIVIDE          reduce using rule 11 (expression -> expression LE expression .)
+    EXP             reduce using rule 11 (expression -> expression LE expression .)
+    BAND            reduce using rule 11 (expression -> expression LE expression .)
+    PLUS            reduce using rule 11 (expression -> expression LE expression .)
+    EQUALS          reduce using rule 11 (expression -> expression LE expression .)
+    NEQ             reduce using rule 11 (expression -> expression LE expression .)
+    LE              reduce using rule 11 (expression -> expression LE expression .)
+    SHIFT           reduce using rule 11 (expression -> expression LE expression .)
+    QUEST           reduce using rule 11 (expression -> expression LE expression .)
+    $end            reduce using rule 11 (expression -> expression LE expression .)
+    RPAREN          reduce using rule 11 (expression -> expression LE expression .)
+    DOTS            reduce using rule 11 (expression -> expression LE expression .)
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+
+  ! LT              [ reduce using rule 11 (expression -> expression LE expression .) ]
+  ! GE              [ reduce using rule 11 (expression -> expression LE expression .) ]
+  ! GT              [ reduce using rule 11 (expression -> expression LE expression .) ]
+  ! OR              [ reduce using rule 11 (expression -> expression LE expression .) ]
+  ! AND             [ reduce using rule 11 (expression -> expression LE expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! LE              [ shift and go to state 22 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 41
+
+    (12) expression -> expression LT expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 12 (expression -> expression LT expression .)
+    TIMES           reduce using rule 12 (expression -> expression LT expression .)
+    DIVIDE          reduce using rule 12 (expression -> expression LT expression .)
+    EXP             reduce using rule 12 (expression -> expression LT expression .)
+    BAND            reduce using rule 12 (expression -> expression LT expression .)
+    PLUS            reduce using rule 12 (expression -> expression LT expression .)
+    EQUALS          reduce using rule 12 (expression -> expression LT expression .)
+    NEQ             reduce using rule 12 (expression -> expression LT expression .)
+    LE              reduce using rule 12 (expression -> expression LT expression .)
+    LT              reduce using rule 12 (expression -> expression LT expression .)
+    GE              reduce using rule 12 (expression -> expression LT expression .)
+    SHIFT           reduce using rule 12 (expression -> expression LT expression .)
+    QUEST           reduce using rule 12 (expression -> expression LT expression .)
+    $end            reduce using rule 12 (expression -> expression LT expression .)
+    RPAREN          reduce using rule 12 (expression -> expression LT expression .)
+    DOTS            reduce using rule 12 (expression -> expression LT expression .)
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+
+  ! GT              [ reduce using rule 12 (expression -> expression LT expression .) ]
+  ! OR              [ reduce using rule 12 (expression -> expression LT expression .) ]
+  ! AND             [ reduce using rule 12 (expression -> expression LT expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! LE              [ shift and go to state 22 ]
+  ! LT              [ shift and go to state 23 ]
+  ! GE              [ shift and go to state 24 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 42
+
+    (13) expression -> expression GE expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 13 (expression -> expression GE expression .)
+    TIMES           reduce using rule 13 (expression -> expression GE expression .)
+    DIVIDE          reduce using rule 13 (expression -> expression GE expression .)
+    EXP             reduce using rule 13 (expression -> expression GE expression .)
+    BAND            reduce using rule 13 (expression -> expression GE expression .)
+    PLUS            reduce using rule 13 (expression -> expression GE expression .)
+    EQUALS          reduce using rule 13 (expression -> expression GE expression .)
+    NEQ             reduce using rule 13 (expression -> expression GE expression .)
+    LE              reduce using rule 13 (expression -> expression GE expression .)
+    GE              reduce using rule 13 (expression -> expression GE expression .)
+    SHIFT           reduce using rule 13 (expression -> expression GE expression .)
+    QUEST           reduce using rule 13 (expression -> expression GE expression .)
+    $end            reduce using rule 13 (expression -> expression GE expression .)
+    RPAREN          reduce using rule 13 (expression -> expression GE expression .)
+    DOTS            reduce using rule 13 (expression -> expression GE expression .)
+    LT              shift and go to state 23
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+
+  ! LT              [ reduce using rule 13 (expression -> expression GE expression .) ]
+  ! GT              [ reduce using rule 13 (expression -> expression GE expression .) ]
+  ! OR              [ reduce using rule 13 (expression -> expression GE expression .) ]
+  ! AND             [ reduce using rule 13 (expression -> expression GE expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! LE              [ shift and go to state 22 ]
+  ! GE              [ shift and go to state 24 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 43
+
+    (14) expression -> expression GT expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 14 (expression -> expression GT expression .)
+    TIMES           reduce using rule 14 (expression -> expression GT expression .)
+    DIVIDE          reduce using rule 14 (expression -> expression GT expression .)
+    EXP             reduce using rule 14 (expression -> expression GT expression .)
+    BAND            reduce using rule 14 (expression -> expression GT expression .)
+    PLUS            reduce using rule 14 (expression -> expression GT expression .)
+    EQUALS          reduce using rule 14 (expression -> expression GT expression .)
+    NEQ             reduce using rule 14 (expression -> expression GT expression .)
+    LE              reduce using rule 14 (expression -> expression GT expression .)
+    LT              reduce using rule 14 (expression -> expression GT expression .)
+    GE              reduce using rule 14 (expression -> expression GT expression .)
+    GT              reduce using rule 14 (expression -> expression GT expression .)
+    SHIFT           reduce using rule 14 (expression -> expression GT expression .)
+    QUEST           reduce using rule 14 (expression -> expression GT expression .)
+    $end            reduce using rule 14 (expression -> expression GT expression .)
+    RPAREN          reduce using rule 14 (expression -> expression GT expression .)
+    DOTS            reduce using rule 14 (expression -> expression GT expression .)
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+
+  ! OR              [ reduce using rule 14 (expression -> expression GT expression .) ]
+  ! AND             [ reduce using rule 14 (expression -> expression GT expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! LE              [ shift and go to state 22 ]
+  ! LT              [ shift and go to state 23 ]
+  ! GE              [ shift and go to state 24 ]
+  ! GT              [ shift and go to state 25 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 44
+
+    (15) expression -> expression OR expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 15 (expression -> expression OR expression .)
+    TIMES           reduce using rule 15 (expression -> expression OR expression .)
+    DIVIDE          reduce using rule 15 (expression -> expression OR expression .)
+    EXP             reduce using rule 15 (expression -> expression OR expression .)
+    BAND            reduce using rule 15 (expression -> expression OR expression .)
+    PLUS            reduce using rule 15 (expression -> expression OR expression .)
+    EQUALS          reduce using rule 15 (expression -> expression OR expression .)
+    NEQ             reduce using rule 15 (expression -> expression OR expression .)
+    LE              reduce using rule 15 (expression -> expression OR expression .)
+    LT              reduce using rule 15 (expression -> expression OR expression .)
+    GE              reduce using rule 15 (expression -> expression OR expression .)
+    GT              reduce using rule 15 (expression -> expression OR expression .)
+    OR              reduce using rule 15 (expression -> expression OR expression .)
+    SHIFT           reduce using rule 15 (expression -> expression OR expression .)
+    QUEST           reduce using rule 15 (expression -> expression OR expression .)
+    $end            reduce using rule 15 (expression -> expression OR expression .)
+    RPAREN          reduce using rule 15 (expression -> expression OR expression .)
+    DOTS            reduce using rule 15 (expression -> expression OR expression .)
+    AND             shift and go to state 27
+
+  ! AND             [ reduce using rule 15 (expression -> expression OR expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! LE              [ shift and go to state 22 ]
+  ! LT              [ shift and go to state 23 ]
+  ! GE              [ shift and go to state 24 ]
+  ! GT              [ shift and go to state 25 ]
+  ! OR              [ shift and go to state 26 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 45
+
+    (16) expression -> expression AND expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 16 (expression -> expression AND expression .)
+    TIMES           reduce using rule 16 (expression -> expression AND expression .)
+    DIVIDE          reduce using rule 16 (expression -> expression AND expression .)
+    EXP             reduce using rule 16 (expression -> expression AND expression .)
+    BAND            reduce using rule 16 (expression -> expression AND expression .)
+    PLUS            reduce using rule 16 (expression -> expression AND expression .)
+    EQUALS          reduce using rule 16 (expression -> expression AND expression .)
+    NEQ             reduce using rule 16 (expression -> expression AND expression .)
+    LE              reduce using rule 16 (expression -> expression AND expression .)
+    LT              reduce using rule 16 (expression -> expression AND expression .)
+    GE              reduce using rule 16 (expression -> expression AND expression .)
+    GT              reduce using rule 16 (expression -> expression AND expression .)
+    OR              reduce using rule 16 (expression -> expression AND expression .)
+    AND             reduce using rule 16 (expression -> expression AND expression .)
+    SHIFT           reduce using rule 16 (expression -> expression AND expression .)
+    QUEST           reduce using rule 16 (expression -> expression AND expression .)
+    $end            reduce using rule 16 (expression -> expression AND expression .)
+    RPAREN          reduce using rule 16 (expression -> expression AND expression .)
+    DOTS            reduce using rule 16 (expression -> expression AND expression .)
+
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! LE              [ shift and go to state 22 ]
+  ! LT              [ shift and go to state 23 ]
+  ! GE              [ shift and go to state 24 ]
+  ! GT              [ shift and go to state 25 ]
+  ! OR              [ shift and go to state 26 ]
+  ! AND             [ shift and go to state 27 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 46
+
+    (17) expression -> expression SHIFT expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    MINUS           reduce using rule 17 (expression -> expression SHIFT expression .)
+    TIMES           reduce using rule 17 (expression -> expression SHIFT expression .)
+    DIVIDE          reduce using rule 17 (expression -> expression SHIFT expression .)
+    EXP             reduce using rule 17 (expression -> expression SHIFT expression .)
+    BAND            reduce using rule 17 (expression -> expression SHIFT expression .)
+    PLUS            reduce using rule 17 (expression -> expression SHIFT expression .)
+    EQUALS          reduce using rule 17 (expression -> expression SHIFT expression .)
+    NEQ             reduce using rule 17 (expression -> expression SHIFT expression .)
+    SHIFT           reduce using rule 17 (expression -> expression SHIFT expression .)
+    QUEST           reduce using rule 17 (expression -> expression SHIFT expression .)
+    $end            reduce using rule 17 (expression -> expression SHIFT expression .)
+    RPAREN          reduce using rule 17 (expression -> expression SHIFT expression .)
+    DOTS            reduce using rule 17 (expression -> expression SHIFT expression .)
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+
+  ! LE              [ reduce using rule 17 (expression -> expression SHIFT expression .) ]
+  ! LT              [ reduce using rule 17 (expression -> expression SHIFT expression .) ]
+  ! GE              [ reduce using rule 17 (expression -> expression SHIFT expression .) ]
+  ! GT              [ reduce using rule 17 (expression -> expression SHIFT expression .) ]
+  ! OR              [ reduce using rule 17 (expression -> expression SHIFT expression .) ]
+  ! AND             [ reduce using rule 17 (expression -> expression SHIFT expression .) ]
+  ! MINUS           [ shift and go to state 14 ]
+  ! TIMES           [ shift and go to state 15 ]
+  ! DIVIDE          [ shift and go to state 16 ]
+  ! EXP             [ shift and go to state 17 ]
+  ! BAND            [ shift and go to state 18 ]
+  ! PLUS            [ shift and go to state 19 ]
+  ! EQUALS          [ shift and go to state 20 ]
+  ! NEQ             [ shift and go to state 21 ]
+  ! SHIFT           [ shift and go to state 28 ]
+  ! QUEST           [ shift and go to state 29 ]
+
+
+state 47
+
+    (18) expression -> expression QUEST expression . DOTS expression
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+    DOTS            shift and go to state 49
+    MINUS           shift and go to state 14
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    BAND            shift and go to state 18
+    PLUS            shift and go to state 19
+    EQUALS          shift and go to state 20
+    NEQ             shift and go to state 21
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+    QUEST           shift and go to state 29
+
+
+state 48
+
+    (23) expression -> LPAREN expression RPAREN .
+
+    MINUS           reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    TIMES           reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    EXP             reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    BAND            reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    EQUALS          reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    NEQ             reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    LE              reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    LT              reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    GE              reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    GT              reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    OR              reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    AND             reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    SHIFT           reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    QUEST           reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    $end            reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+    DOTS            reduce using rule 23 (expression -> LPAREN expression RPAREN .)
+
+
+state 49
+
+    (18) expression -> expression QUEST expression DOTS . expression
+    (2) expression -> . expression MINUS expression
+    (3) expression -> . expression TIMES expression
+    (4) expression -> . expression DIVIDE expression
+    (5) expression -> . expression EXP expression
+    (6) expression -> . expression BAND expression
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . MINUS expression
+    (9) expression -> . expression EQUALS expression
+    (10) expression -> . expression NEQ expression
+    (11) expression -> . expression LE expression
+    (12) expression -> . expression LT expression
+    (13) expression -> . expression GE expression
+    (14) expression -> . expression GT expression
+    (15) expression -> . expression OR expression
+    (16) expression -> . expression AND expression
+    (17) expression -> . expression SHIFT expression
+    (18) expression -> . expression QUEST expression DOTS expression
+    (19) expression -> . STRCONST
+    (20) expression -> . HEXTODEC
+    (21) expression -> . HEXTOSTR
+    (22) expression -> . HEXTOASCII
+    (23) expression -> . LPAREN expression RPAREN
+    (24) expression -> . NUMBER
+    (25) expression -> . HEX
+    (26) expression -> . HEXSTR
+    (27) expression -> . FLOAT
+    (28) expression -> . NAME
+
+    MINUS           shift and go to state 3
+    STRCONST        shift and go to state 4
+    HEXTODEC        shift and go to state 5
+    HEXTOSTR        shift and go to state 6
+    HEXTOASCII      shift and go to state 7
+    LPAREN          shift and go to state 8
+    NUMBER          shift and go to state 9
+    HEX             shift and go to state 10
+    HEXSTR          shift and go to state 11
+    FLOAT           shift and go to state 12
+    NAME            shift and go to state 13
+
+    expression                     shift and go to state 50
+
+state 50
+
+    (18) expression -> expression QUEST expression DOTS expression .
+    (2) expression -> expression . MINUS expression
+    (3) expression -> expression . TIMES expression
+    (4) expression -> expression . DIVIDE expression
+    (5) expression -> expression . EXP expression
+    (6) expression -> expression . BAND expression
+    (7) expression -> expression . PLUS expression
+    (9) expression -> expression . EQUALS expression
+    (10) expression -> expression . NEQ expression
+    (11) expression -> expression . LE expression
+    (12) expression -> expression . LT expression
+    (13) expression -> expression . GE expression
+    (14) expression -> expression . GT expression
+    (15) expression -> expression . OR expression
+    (16) expression -> expression . AND expression
+    (17) expression -> expression . SHIFT expression
+    (18) expression -> expression . QUEST expression DOTS expression
+
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+  ! shift/reduce conflict for EXP resolved as shift
+  ! shift/reduce conflict for BAND resolved as shift
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for EQUALS resolved as shift
+  ! shift/reduce conflict for NEQ resolved as shift
+  ! shift/reduce conflict for LE resolved as shift
+  ! shift/reduce conflict for LT resolved as shift
+  ! shift/reduce conflict for GE resolved as shift
+  ! shift/reduce conflict for GT resolved as shift
+  ! shift/reduce conflict for OR resolved as shift
+  ! shift/reduce conflict for AND resolved as shift
+  ! shift/reduce conflict for SHIFT resolved as shift
+  ! shift/reduce conflict for QUEST resolved as shift
+    $end            reduce using rule 18 (expression -> expression QUEST expression DOTS expression .)
+    RPAREN          reduce using rule 18 (expression -> expression QUEST expression DOTS expression .)
+    DOTS            reduce using rule 18 (expression -> expression QUEST expression DOTS expression .)
+    MINUS           shift and go to state 14
+    TIMES           shift and go to state 15
+    DIVIDE          shift and go to state 16
+    EXP             shift and go to state 17
+    BAND            shift and go to state 18
+    PLUS            shift and go to state 19
+    EQUALS          shift and go to state 20
+    NEQ             shift and go to state 21
+    LE              shift and go to state 22
+    LT              shift and go to state 23
+    GE              shift and go to state 24
+    GT              shift and go to state 25
+    OR              shift and go to state 26
+    AND             shift and go to state 27
+    SHIFT           shift and go to state 28
+    QUEST           shift and go to state 29
+
+  ! MINUS           [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! TIMES           [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! DIVIDE          [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! EXP             [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! BAND            [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! PLUS            [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! EQUALS          [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! NEQ             [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! LE              [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! LT              [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! GE              [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! GT              [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! OR              [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! AND             [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! SHIFT           [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+  ! QUEST           [ reduce using rule 18 (expression -> expression QUEST expression DOTS expression .) ]
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: shift/reduce conflict for MINUS in state 36 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 36 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 36 resolved as shift
+WARNING: shift/reduce conflict for EXP in state 36 resolved as shift
+WARNING: shift/reduce conflict for BAND in state 36 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 36 resolved as shift
+WARNING: shift/reduce conflict for EQUALS in state 36 resolved as shift
+WARNING: shift/reduce conflict for NEQ in state 36 resolved as shift
+WARNING: shift/reduce conflict for LE in state 36 resolved as shift
+WARNING: shift/reduce conflict for LT in state 36 resolved as shift
+WARNING: shift/reduce conflict for GE in state 36 resolved as shift
+WARNING: shift/reduce conflict for GT in state 36 resolved as shift
+WARNING: shift/reduce conflict for OR in state 36 resolved as shift
+WARNING: shift/reduce conflict for AND in state 36 resolved as shift
+WARNING: shift/reduce conflict for SHIFT in state 36 resolved as shift
+WARNING: shift/reduce conflict for QUEST in state 36 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 38 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 38 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 38 resolved as shift
+WARNING: shift/reduce conflict for EXP in state 38 resolved as shift
+WARNING: shift/reduce conflict for BAND in state 38 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 38 resolved as shift
+WARNING: shift/reduce conflict for EQUALS in state 38 resolved as shift
+WARNING: shift/reduce conflict for NEQ in state 38 resolved as shift
+WARNING: shift/reduce conflict for LE in state 38 resolved as shift
+WARNING: shift/reduce conflict for LT in state 38 resolved as shift
+WARNING: shift/reduce conflict for GE in state 38 resolved as shift
+WARNING: shift/reduce conflict for GT in state 38 resolved as shift
+WARNING: shift/reduce conflict for OR in state 38 resolved as shift
+WARNING: shift/reduce conflict for AND in state 38 resolved as shift
+WARNING: shift/reduce conflict for SHIFT in state 38 resolved as shift
+WARNING: shift/reduce conflict for QUEST in state 38 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 39 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 39 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 39 resolved as shift
+WARNING: shift/reduce conflict for EXP in state 39 resolved as shift
+WARNING: shift/reduce conflict for BAND in state 39 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 39 resolved as shift
+WARNING: shift/reduce conflict for EQUALS in state 39 resolved as shift
+WARNING: shift/reduce conflict for NEQ in state 39 resolved as shift
+WARNING: shift/reduce conflict for LE in state 39 resolved as shift
+WARNING: shift/reduce conflict for LT in state 39 resolved as shift
+WARNING: shift/reduce conflict for GE in state 39 resolved as shift
+WARNING: shift/reduce conflict for GT in state 39 resolved as shift
+WARNING: shift/reduce conflict for OR in state 39 resolved as shift
+WARNING: shift/reduce conflict for AND in state 39 resolved as shift
+WARNING: shift/reduce conflict for SHIFT in state 39 resolved as shift
+WARNING: shift/reduce conflict for QUEST in state 39 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 50 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 50 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 50 resolved as shift
+WARNING: shift/reduce conflict for EXP in state 50 resolved as shift
+WARNING: shift/reduce conflict for BAND in state 50 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 50 resolved as shift
+WARNING: shift/reduce conflict for EQUALS in state 50 resolved as shift
+WARNING: shift/reduce conflict for NEQ in state 50 resolved as shift
+WARNING: shift/reduce conflict for LE in state 50 resolved as shift
+WARNING: shift/reduce conflict for LT in state 50 resolved as shift
+WARNING: shift/reduce conflict for GE in state 50 resolved as shift
+WARNING: shift/reduce conflict for GT in state 50 resolved as shift
+WARNING: shift/reduce conflict for OR in state 50 resolved as shift
+WARNING: shift/reduce conflict for AND in state 50 resolved as shift
+WARNING: shift/reduce conflict for SHIFT in state 50 resolved as shift
+WARNING: shift/reduce conflict for QUEST in state 50 resolved as shift

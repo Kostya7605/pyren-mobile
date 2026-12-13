@@ -90,7 +90,7 @@ class _SessionPageState extends State<SessionPage> {
     switch (ev['ev']) {
       case 'out':
         setState(() {
-          _screen += ev['text'] as String;
+          _screen = _appendTerminal(_screen, ev['text'] as String);
           if (_screen.length > 200000) {
             _screen = _screen.substring(_screen.length - 150000);
           }
@@ -122,6 +122,18 @@ class _SessionPageState extends State<SessionPage> {
         _bridge = null;
         break;
     }
+  }
+
+  /// Appends console text, honouring carriage returns (progress lines).
+  static String _appendTerminal(String buf, String text) {
+    final parts = text.replaceAll('\r\n', '\n').split('\r');
+    buf += parts.first;
+    for (final p in parts.skip(1)) {
+      final nl = buf.lastIndexOf('\n');
+      buf = nl < 0 ? '' : buf.substring(0, nl + 1);
+      buf += p;
+    }
+    return buf;
   }
 
   void _scrollToEnd() {

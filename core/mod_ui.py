@@ -53,6 +53,8 @@ class _UIStream(object):
             return 0
         if isinstance(s, bytes):
             s = s.decode('utf-8', errors='replace')
+        if '\x00' in s:  # empty CSTRING values from ECUs
+            s = s.replace('\x00', '')
         # ANSI clear-screen sequences produced by pyren
         if '\x1b[2J' in s:
             before, _, after = s.partition('\x1b[2J')
