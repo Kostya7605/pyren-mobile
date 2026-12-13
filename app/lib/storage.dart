@@ -36,9 +36,8 @@ class Storage {
   static Future<String?> importDatabase() async {
     final res = await FilePicker.pickFiles(
       type: FileType.any,
-      withData: false,
     );
-    final path = res?.files.single.path;
+    final path = res.isEmpty ? null : res.single.path;
     if (path == null) return null;
     var name = path.split(Platform.pathSeparator).last;
     final lower = name.toLowerCase();

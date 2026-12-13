@@ -8,7 +8,7 @@ environment:
 
 dependencies:
   archive: ^4.7.1
-  file_picker: ^11.0.3
+  file_picker: ^13.6.3
   flutter:
     sdk: flutter
   flutter_blue_plus: ^2.3.17
