@@ -87,6 +87,9 @@ class Settings {
   bool demo = false;
   bool verbose = false;
 
+  /// Free-form extra pyren options, e.g. "--minordtc --performance".
+  String extraArgs = '';
+
   static Future<Settings> load() async {
     final p = await SharedPreferences.getInstance();
     final s = Settings();
@@ -98,6 +101,7 @@ class Settings {
     s.cfc = p.getBool('cfc') ?? false;
     s.demo = p.getBool('demo') ?? false;
     s.verbose = p.getBool('verbose') ?? false;
+    s.extraArgs = p.getString('extraArgs') ?? '';
     return s;
   }
 
@@ -112,6 +116,7 @@ class Settings {
     await p.setBool('cfc', cfc);
     await p.setBool('demo', demo);
     await p.setBool('verbose', verbose);
+    await p.setString('extraArgs', extraArgs);
   }
 
   /// pyren command line options except the port.
@@ -122,5 +127,6 @@ class Settings {
         if (cfc) '--cfc',
         if (demo) '--demo',
         if (verbose) '-vv',
+        ...extraArgs.trim().split(RegExp(r'\s+')).where((a) => a.isNotEmpty),
       ];
 }

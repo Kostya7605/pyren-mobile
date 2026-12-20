@@ -235,6 +235,20 @@ class _HomePageState extends State<HomePage> {
                     value: s.demo,
                     onChanged: (v) => setState(() => s.demo = v),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                    child: TextFormField(
+                      initialValue: s.extraArgs,
+                      decoration: const InputDecoration(
+                        labelText: 'Додаткові параметри pyren',
+                        hintText: '--minordtc --performance',
+                        helperText: 'Як у командному рядку pyren, через пробіл',
+                      ),
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      onChanged: (v) => s.extraArgs = v,
+                    ),
+                  ),
                   ListTile(
                     leading: const Icon(Icons.restart_alt),
                     title: const Text('Повторно сканувати блоки'),

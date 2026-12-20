@@ -196,8 +196,10 @@ def install(br):
     _bridge = br
     _orig['input'] = builtins.input
     _orig['stdout'] = sys.stdout
+    _orig['stderr'] = sys.stderr
     builtins.input = _ui_input
     sys.stdout = br.stdout
+    sys.stderr = br.stdout  # e.g. argparse errors for wrong extra options
     if not mod_globals.os:
         mod_globals.os = 'mobile'
 
@@ -212,4 +214,5 @@ def uninstall():
         pass
     builtins.input = _orig.get('input', builtins.input)
     sys.stdout = _orig.get('stdout', sys.__stdout__)
+    sys.stderr = _orig.get('stderr', sys.__stderr__)
     _bridge = None
