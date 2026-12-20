@@ -3,19 +3,17 @@
 The current directory is a writable per-app data folder. Startup problems are
 written to pyren_startup.log there, so the app can show them to the user.
 """
-# First sign of life, using builtins only (works even if the stdlib is broken)
-try:
-    with open('pyren_startup.log', 'w') as _f:
-        _f.write('main.py started\n')
-except Exception:
-    pass
-
 import os
 import sys
 import time
 import traceback
 
-LOG = os.path.join(os.getcwd(), 'pyren_startup.log')
+# The app passes an absolute log path; fall back to the current directory
+LOG = os.environ.get('PYREN_LOG') or os.path.join(os.getcwd(), 'pyren_startup.log')
+try:
+    os.chdir(os.path.dirname(os.path.abspath(LOG)))
+except Exception:
+    pass
 
 
 def _log(msg):
@@ -52,7 +50,7 @@ try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(_here)))
     if not getattr(sys, 'argv', None):
         sys.argv = ['main.py']
-    _log('python %s, cwd %s' % (sys.version.split()[0], os.getcwd()))
+    _log('main.py: python %s, cwd %s' % (sys.version.split()[0], os.getcwd()))
     import pyren_server  # noqa: E402
     pyren_server.main()
 except BaseException:

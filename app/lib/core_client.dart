@@ -14,6 +14,49 @@ class PyrenCore {
 
   bool _started = false;
   String? _runError;
+  String? _logPath;
+
+  /// Absolute path of the core's startup log (does not depend on the cwd).
+  Future<String> logPath() async {
+    if (_logPath != null) return _logPath!;
+    final base = await getApplicationSupportDirectory();
+    final data = Directory('${base.path}/data');
+    await data.create(recursive: true);
+    return _logPath = '${data.path}/pyren_startup.log';
+  }
+
+  /// Starts the interpreter with a tiny inline bootstrap instead of running
+  /// main.py directly: the bootstrap writes to an absolute log path first and
+  /// sends Python's stdout/stderr there, so any start-up error becomes visible.
+  Future<String?> _startPython() async {
+    final appDir = await SeriousPython.prepareApp();
+    final log = await logPath();
+    final data = File(log).parent.path;
+    try {
+      await File(log).writeAsString('dart: starting python\n');
+    } catch (_) {}
+    Directory.current = data;
+    var main = '$appDir/main.py';
+    if (!await File(main).exists()) main = '$appDir/main.pyc';
+    final script = '''
+import sys
+_log = open(${jsonEncode(log)}, "a", buffering=1, encoding="utf-8", errors="replace")
+_log.write("bootstrap: python " + sys.version.split()[0] + "\\n")
+sys.stdout = sys.stderr = _log
+try:
+    sys.path.insert(0, ${jsonEncode(appDir)})
+    import runpy
+    _log.write("bootstrap: running " + ${jsonEncode(main)} + "\\n")
+    runpy.run_path(${jsonEncode(main)}, run_name="__main__")
+except BaseException:
+    import traceback
+    traceback.print_exc(file=_log)
+''';
+    return SeriousPython.runProgram(main, script: script, environmentVariables: {
+      'PYREN_UI_PORT': '$uiPort',
+      'PYREN_LOG': log,
+    });
+  }
   Socket? _sock;
   final _events = StreamController<Map<String, dynamic>>.broadcast();
 
@@ -26,9 +69,7 @@ class PyrenCore {
     if (!_started) {
       _started = true;
       // runs main.py / main.pyc from the packaged core (see core/main.py)
-      _runError = await SeriousPython.run(
-        environmentVariables: {'PYREN_UI_PORT': '$uiPort'},
-      );
+      _runError = await _startPython();
     }
     // Python needs a moment to boot on the first launch (unpacking on Android).
     Object? lastErr;
@@ -68,10 +109,13 @@ class PyrenCore {
     b.writeln('Dart: ${Platform.version}'); // includes the CPU ABI, e.g. android_arm
     try {
       final base = await getApplicationSupportDirectory();
-      final data = Directory('${base.path}/data');
-      final f = File('${data.path}/pyren_startup.log');
-      b.writeln('startup log: ${await f.exists() ? await f.readAsString() : '(none — main.py did not run)'}');
+      final f = File(await logPath());
+      b.writeln('startup log: ${await f.exists() ? await f.readAsString() : '(none)'}');
       b.writeln('support dir: ${base.listSync().map((e) => e.path.split('/').last).join(', ')}');
+      final flet = Directory('${base.path}/flet');
+      if (await flet.exists()) {
+        b.writeln('flet: ${flet.listSync().map((e) => '${e.path.split('/').last}${e is File ? '(${e.lengthSync()})' : ''}').join(', ')}');
+      }
     } catch (e) {
       b.writeln('diag error: $e');
     }

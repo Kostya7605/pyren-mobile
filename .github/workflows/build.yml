@@ -44,7 +44,7 @@ jobs:
           SERIOUS_PYTHON_SITE_PACKAGES: ${{ github.workspace }}/build/sp_site
         run: |
           flutter pub get
-          dart run serious_python:main package ../core -p Android --skip-site-packages --compile-app --cleanup-app
+          dart run serious_python:main package ../core -p Android --skip-site-packages
       - name: Build APK
         working-directory: app
         env:
@@ -74,7 +74,7 @@ jobs:
           SERIOUS_PYTHON_BUNDLE_ID: com.pyrenmobile.pyrenMobile
         run: |
           flutter pub get
-          dart run serious_python:main package ../core -p iOS --skip-site-packages --compile-app --cleanup-app
+          dart run serious_python:main package ../core -p iOS --skip-site-packages
       - name: Build iOS (unsigned)
         working-directory: app
         env:
