@@ -82,7 +82,7 @@ def chooseEcu( ecu_number ):
   choosen_ecu = se.chooseECU( ecu_number ) 
   if choosen_ecu==-1:
     print("#\n"*3,"#   Unknown ECU defined!!!\n","#\n"*3)
-    exit(1)
+    sys.exit(1)
   
   ecucashfile = "./cache/"+choosen_ecu['ModelId']+'_'+mod_globals.opt_lang+".p"
   

@@ -18,10 +18,10 @@ def get_state( st, mn, se, elm, calc, dataids = {} ):
     comp = comp.replace(m, "0x"+hex_val) 
   tmp_val = calc.calculate(comp)
   
-  if str(tmp_val).encode("utf-8") in list(st.caracter.keys()):
-    st.value = st.caracter[str(tmp_val).encode("utf-8")]
+  if str(tmp_val) in list(st.caracter.keys()):
+    st.value = st.caracter[str(tmp_val)]
   else:
-    st.value = str(tmp_val).encode("utf-8")
+    st.value = str(tmp_val)
 
   csv_val = str(st.value)
   if mod_globals.os=='android':

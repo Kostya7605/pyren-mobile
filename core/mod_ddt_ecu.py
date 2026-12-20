@@ -30,13 +30,16 @@ import mod_globals
 if mod_globals.os != 'android':
   import mod_ddt_screen
   try:
-      # Python2
-      import tkinter as tk
-      import tkinter.ttk
-  except ImportError:
-      # Python3
       import tkinter as tk
       import tkinter.ttk as ttk
+      import tkinter.font
+      import tkinter.messagebox
+      import tkinter.filedialog
+      import tkinter.simpledialog
+  except ImportError:
+      # no Tk on mobile: DDT graphical screens are unavailable
+      tk = None
+      ttk = None
 
   
 eculist = None 

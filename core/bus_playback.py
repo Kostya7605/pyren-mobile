@@ -40,14 +40,14 @@ if not options.port and mod_globals.os != 'android':
     from serial.tools import list_ports
   except ImportError as e:
     print("WARNING:", e, file=sys.stderr)
-    exit(-1)
+    sys.exit(-1)
 
   print("\nAvailable COM ports:")
   for port, desc, hwid in sorted(list(list_ports.comports())):
     print("%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode("windows-1251"), hwid))
   print("")
 
-  exit(2)
+  sys.exit(2)
 
 mod_globals.opt_port      = options.port
 mod_globals.opt_rate      = int(options.rate)
@@ -57,7 +57,7 @@ try:
   playbackfile = open(options.log)
 except IOError as e:
   print("ERROR:", e, file=sys.stderr)
-  exit(2)
+  sys.exit(2)
 
 print('Opening ELM')
 elm = mod_elm.ELM(mod_globals.opt_port, mod_globals.opt_speed, mod_globals.opt_log )

@@ -22,21 +22,16 @@ import mod_ddt_ecu
 import mod_elm
 
 try:
-    # Python2
-    import tkinter as tk
-    import tkinter.ttk
-    import tkinter.font
-    import tkinter.messagebox
-    import tkinter.filedialog
-    import tkinter.simpledialog
-
-except ImportError:
-    # Python3
     import tkinter as tk
     import tkinter.ttk as ttk
     import tkinter.font
     import tkinter.messagebox
     import tkinter.filedialog
+    import tkinter.simpledialog
+except ImportError:
+    # no Tk on mobile: DDT graphical screens are unavailable
+    tk = None
+    ttk = None
 
 from mod_ddt_ecu import DDTECU
 from mod_ddt_screen import DDTScreen
@@ -255,7 +250,7 @@ def optParser():
         for port, desc, hwid in iterator:
             print("%-30s \n\tdesc: %s \n\thwid: %s" % (port, desc.decode("windows-1251"), hwid))
         print("")
-        exit(2)
+        sys.exit(2)
     else:
         mod_globals.opt_port = options.port
         mod_globals.opt_ecuAddr = options.ecuAddr.upper()
@@ -631,7 +626,7 @@ class DDTLauncher():
                      ecu['xml'],
                      ecu['dump'],
                      ecu['ses']]
-                fout.write(str(';'.join(e)).encode("ascii", "ignore") + '\n')
+                fout.write(str(';'.join(e)) + '\n')
         fout.close()
 
         copyfile(filename, "./savedCAR_prev.csv")

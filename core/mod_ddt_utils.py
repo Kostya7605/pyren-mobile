@@ -74,7 +74,7 @@ def getPortList():
     iterator = sorted(list(serial.tools.list_ports.comports()))
     for port, desc, hwid in iterator:
         try:
-            de = str(desc.encode("ascii", "ignore"))
+            de = desc.encode("ascii", "ignore").decode("ascii")
             ret.append(port + ';' + de)
         except:
             ret.append(port + ';')

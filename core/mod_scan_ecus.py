@@ -261,7 +261,7 @@ class ScanEcus:
     
     if len(self.detectedEcus)==0:
       print("NO ECU detected. Nothing to do. (((")
-      exit( 2 )
+      sys.exit( 2 )
     
     if len(ecuid)>4:
       i = 0
@@ -326,7 +326,7 @@ class ScanEcus:
       return -1
       
     if choice[0].lower()=="<exit>": 
-      exit(1)
+      sys.exit(1)
 
     i = int(choice[1])-1
     self.selectedEcu = i

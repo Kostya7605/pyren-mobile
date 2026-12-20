@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+import sys
 # -*- coding: utf-8 -*-
 
 import gc
@@ -12,21 +13,25 @@ import mod_db_manager
 # import traceback
 
 try:
-    # Python2
-    import tkinter as tk
-    import tkinter.ttk
-    import tkinter.font
-    import tkinter.messagebox
-    import tkinter.filedialog
-    import tkinter.simpledialog
-    
-except ImportError:
-    # Python3
     import tkinter as tk
     import tkinter.ttk as ttk
     import tkinter.font
     import tkinter.messagebox
     import tkinter.filedialog
+    import tkinter.simpledialog
+except ImportError:
+    # no Tk on mobile: DDT graphical screens are unavailable
+    tk = None
+    ttk = None
+
+if tk is None:
+    # Stubs so that this module can be imported without Tk (mobile).
+    import types as _types
+    class _NoTk(object):
+        def __init__(self, *a, **kw):
+            raise RuntimeError('DDT graphical screens need Tk (desktop only)')
+    tkinter = _types.SimpleNamespace(simpledialog=_types.SimpleNamespace(Dialog=_NoTk))
+    tk = _types.SimpleNamespace(Frame=_NoTk)
 
 import mod_globals
 from mod_elm import AllowedList
@@ -1002,7 +1007,7 @@ class DDTScreen (tk.Frame):
                         cs = cs + l_Unit + '","'
                         cs = cs + l_header + '"\n'
 
-                        fcsv.write(cs.encode('utf-8'))
+                        fcsv.write(cs)
         fcsv.close()
         del(usedmnemo)
 
