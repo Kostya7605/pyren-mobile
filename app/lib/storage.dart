@@ -33,10 +33,15 @@ class Storage {
 
   /// Lets the user pick a database zip and copies it into the work folder.
   /// Returns the imported file name or null if cancelled.
-  static Future<String?> importDatabase() async {
-    final res = await FilePicker.pickFiles(
-      type: FileType.any,
-    );
+  ///
+  /// [strictZip]: ask the system picker for application/zip only. Older
+  /// Android file pickers otherwise open a .zip as a folder instead of
+  /// returning it. Some storage providers label zips differently, so the
+  /// caller can fall back to [strictZip] = false.
+  static Future<String?> importDatabase({bool strictZip = true}) async {
+    final res = strictZip
+        ? await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['zip'])
+        : await FilePicker.pickFiles(type: FileType.any);
     final path = res.isEmpty ? null : res.single.path;
     if (path == null) return null;
     var name = path.split(Platform.pathSeparator).last;

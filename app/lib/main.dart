@@ -86,9 +86,9 @@ class _HomePageState extends State<HomePage> {
   void _snack(String m) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
-  Future<void> _import() async {
+  Future<void> _import({bool strictZip = true}) async {
     try {
-      final n = await Storage.importDatabase();
+      final n = await Storage.importDatabase(strictZip: strictZip);
       if (n != null) _snack('Базу імпортовано: $n');
     } catch (e) {
       _snack('$e');
@@ -162,10 +162,16 @@ class _HomePageState extends State<HomePage> {
                   subtitle: Text(_dbs.isEmpty
                       ? 'Не імпортовано. Потрібен pyrendata*.zip (CLIP) і/або DDT2000data*.zip'
                       : '${_dbs.length} шт.'),
-                  trailing: IconButton(
+                  trailing: PopupMenuButton<bool>(
                     tooltip: 'Імпортувати',
                     icon: const Icon(Icons.add),
-                    onPressed: _import,
+                    onSelected: (strict) => _import(strictZip: strict),
+                    itemBuilder: (_) => const [
+                      PopupMenuItem(value: true, child: Text('Вибрати zip-архів бази')),
+                      PopupMenuItem(
+                          value: false,
+                          child: Text('Інший спосіб (якщо zip не видно або він відкривається як папка)')),
+                    ],
                   ),
                 ),
                 for (final f in _dbs)
