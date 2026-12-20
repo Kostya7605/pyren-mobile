@@ -3,6 +3,13 @@
 The current directory is a writable per-app data folder. Startup problems are
 written to pyren_startup.log there, so the app can show them to the user.
 """
+# First sign of life, using builtins only (works even if the stdlib is broken)
+try:
+    with open('pyren_startup.log', 'w') as _f:
+        _f.write('main.py started\n')
+except Exception:
+    pass
+
 import os
 import sys
 import time
@@ -40,8 +47,6 @@ for _name in ('stdout', 'stderr'):
         setattr(sys, '__%s__' % _name, getattr(sys, _name))
 
 try:
-    if os.path.exists(LOG):
-        os.remove(LOG)
     _here = globals().get('__file__') or (sys.argv[0] if getattr(sys, 'argv', None) else '')
     if _here:
         sys.path.insert(0, os.path.dirname(os.path.abspath(_here)))

@@ -49,7 +49,7 @@ class _SessionPageState extends State<SessionPage> {
   Future<void> _start() async {
     final st = widget.settings;
     try {
-      _log('Запуск ядра pyren…\n');
+      _log('Запуск ядра pyren… (перший запуск може тривати до хвилини)\n');
       await core.ensureStarted();
       _sub = core.events.listen(_onEvent);
 
@@ -245,7 +245,8 @@ class _SessionPageState extends State<SessionPage> {
               tooltip: 'Копіювати екран',
               icon: const Icon(Icons.copy),
               onPressed: () {
-                Clipboard.setData(ClipboardData(text: _screen));
+                Clipboard.setData(ClipboardData(
+                    text: _error == null ? _screen : '$_error\n\n$_screen'));
                 ScaffoldMessenger.of(context)
                     .showSnackBar(const SnackBar(content: Text('Скопійовано')));
               },
@@ -258,8 +259,13 @@ class _SessionPageState extends State<SessionPage> {
               if (_error != null)
                 MaterialBanner(
                   backgroundColor: theme.colorScheme.errorContainer,
-                  content: SelectableText(_error!,
-                      maxLines: 8, style: const TextStyle(fontSize: 12)),
+                  content: ConstrainedBox(
+                    constraints: BoxConstraints(
+                        maxHeight: MediaQuery.of(context).size.height * 0.4),
+                    child: SingleChildScrollView(
+                      child: SelectableText(_error!, style: const TextStyle(fontSize: 12)),
+                    ),
+                  ),
                   actions: [
                     TextButton(
                         onPressed: () => setState(() => _error = null),

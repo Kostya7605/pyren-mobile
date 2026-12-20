@@ -32,7 +32,7 @@ class PyrenCore {
     }
     // Python needs a moment to boot on the first launch (unpacking on Android).
     Object? lastErr;
-    for (var i = 0; i < 60; i++) {
+    for (var i = 0; i < 180; i++) {
       try {
         final s = await Socket.connect(InternetAddress.loopbackIPv4, uiPort,
             timeout: const Duration(seconds: 1));
@@ -56,13 +56,32 @@ class PyrenCore {
         await Future.delayed(const Duration(milliseconds: 500));
       }
     }
-    var log = '';
+    final log = await diagnostics();
+    throw Exception('Не вдалося запустити ядро pyren: $lastErr\n'
+        '${_runError ?? 'python thread started'}\n$log');
+  }
+
+  /// Information for bug reports when the Python core does not start.
+  Future<String> diagnostics() async {
+    final b = StringBuffer();
+    b.writeln('OS: ${Platform.operatingSystem} ${Platform.operatingSystemVersion}');
     try {
       final base = await getApplicationSupportDirectory();
-      final f = File('${base.path}/data/pyren_startup.log');
-      if (await f.exists()) log = await f.readAsString();
-    } catch (_) {}
-    throw Exception('Не вдалося запустити ядро pyren: $lastErr\n${_runError ?? ''}\n$log');
+      final data = Directory('${base.path}/data');
+      final f = File('${data.path}/pyren_startup.log');
+      b.writeln('startup log: ${await f.exists() ? await f.readAsString() : '(none — main.py did not run)'}');
+      b.writeln('support dir: ${base.listSync().map((e) => e.path.split('/').last).join(', ')}');
+    } catch (e) {
+      b.writeln('diag error: $e');
+    }
+    try {
+      final app = await SeriousPython.prepareApp();
+      final names = Directory(app).listSync().map((e) => e.path.split('/').last).toList()..sort();
+      b.writeln('app dir: $app (${names.length} files) ${names.where((n) => n.startsWith('main') || n.startsWith('pyren_server')).join(', ')}');
+    } catch (e) {
+      b.writeln('app dir error: $e');
+    }
+    return b.toString();
   }
 
   void _send(Map<String, dynamic> m) {
