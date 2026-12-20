@@ -65,6 +65,7 @@ class PyrenCore {
   Future<String> diagnostics() async {
     final b = StringBuffer();
     b.writeln('OS: ${Platform.operatingSystem} ${Platform.operatingSystemVersion}');
+    b.writeln('Dart: ${Platform.version}'); // includes the CPU ABI, e.g. android_arm
     try {
       final base = await getApplicationSupportDirectory();
       final data = Directory('${base.path}/data');
